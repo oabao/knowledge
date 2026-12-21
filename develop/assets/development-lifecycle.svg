@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1580" width="1280" height="1580" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+<title id="lifecycle-title">语义契约驱动的研发双循环</title>
+<desc id="lifecycle-desc">需求分析输出需求文档和 ATDD，系统需求输出系统需求文档和 BDD，技术设计输出设计方案和 TDD。设计方案完成即可沿琥珀色虚线拉草稿分支提前试写，不计正式编码周期；最终 TDD 语义确定后逐条核验草稿，可用则择用，不适用则弃用。共同评审形成最终语义基线 t0 后，开发的红绿重构循环和测试的编写核验修正循环并行启动。测试正式代码用例反馈开发。产品构建与正式用例在真实系统汇合验证，失败回对应轨道，阻塞不计通过。ATDD 和 BDD 以直接证据分层验收后交付，价值反馈及契约变更回到需求澄清与重新基线化。TDD 语义用例与正式代码实例一对一。</desc>
+<defs>
+  <radialGradient id="loop-glow"><stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#f5f9f9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gate-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#205a67"/><stop offset="1" stop-color="#173d4b"/></linearGradient>
+
+</defs><g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<path d="M0 0 H1280 V1580 H0 Z" fill="#fff"/>
+<text x="80" y="62" text-anchor="start" font-size="30" fill="#193a49" font-weight="700" >从语义契约，到可信交付</text>
+<text x="80" y="95" text-anchor="start" font-size="16" fill="#617986" font-weight="400" >需求逐层明确 · 开发测试并行 · 执行证据汇合</text>
+<text x="1190" y="65" text-anchor="end" font-size="11" fill="#617986" font-weight="600" letter-spacing="1.6">SEMANTIC-DRIVEN DELIVERY</text>
+<path d="M1186 1390 C1250 1390 1250 1540 1080 1540 C800 1540 30 1540 30 1490 C30 1190 30 535 30 305 C30 220 55 201 104 201" fill="none" stroke="#8261b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" stroke-dasharray="7 9"/>
+<path d="M104.0,201.0 L92.00,206.00 L92.00,196.00 Z" fill="#8261b6" opacity="0.65"/>
+<text x="590" y="1516" text-anchor="middle" font-size="15" fill="#8261b6" font-weight="500" >价值反馈 / 契约变更 → 影响分析 → 重新基线化</text>
+<text x="80" y="133" text-anchor="start" font-size="13" fill="#178b82" font-weight="650" >01   定义可验收的契约</text>
+<circle cx="180" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="180" cy="210" r="62" fill="#e5f4ef"/>
+<text x="180" y="201" text-anchor="middle" font-size="14" fill="#178b82" font-weight="700" letter-spacing="1">ATDD</text>
+<text x="180" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >需求分析</text>
+<text x="180" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >需求文档 + 业务验收</text>
+<circle cx="470" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="470" cy="210" r="62" fill="#eaf2fb"/>
+<text x="470" y="201" text-anchor="middle" font-size="14" fill="#548fc4" font-weight="700" letter-spacing="1">BDD</text>
+<text x="470" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >系统需求</text>
+<text x="470" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >系统需求文档 + 行为用例</text>
+<circle cx="760" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="760" cy="210" r="62" fill="#f0ebf7"/>
+<text x="760" y="201" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="700" letter-spacing="1">DESIGN</text>
+<text x="760" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >技术设计</text>
+<text x="760" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >设计方案 + TDD 语义草案</text>
+<circle cx="1090" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="1090" cy="210" r="62" fill="#e9f1f1"/>
+<text x="1090" y="201" text-anchor="middle" font-size="14" fill="#193a49" font-weight="700" letter-spacing="1">TDD / t0</text>
+<text x="1090" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >最终基线</text>
+<text x="1090" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >TDD 语义最终确定 · 开始计时</text>
+<path d="M252 202 C298 162 351 162 395 202" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M395.0,202.0 L382.76,197.63 L389.48,190.23 Z" fill="#178b82" opacity="1"/>
+<path d="M542 202 C588 162 641 162 685 202" fill="none" stroke="#548fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M685.0,202.0 L672.76,197.63 L679.48,190.23 Z" fill="#548fc4" opacity="1"/>
+<path d="M832 202 C890 151 957 151 1015 202" fill="none" stroke="#8261b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1015.0,202.0 L1002.69,197.83 L1009.29,190.32 Z" fill="#8261b6" opacity="1"/>
+<text x="325" y="162" text-anchor="middle" font-size="13" fill="#178b82" font-weight="500" >两轮生成 BDD</text>
+<text x="615" y="162" text-anchor="middle" font-size="13" fill="#548fc4" font-weight="500" >设计承接行为</text>
+<text x="924" y="154" text-anchor="middle" font-size="13" fill="#8261b6" font-weight="500" >两轮 TDD · 合并溯源</text>
+<text x="80" y="346" text-anchor="start" font-size="13" fill="#ba8527" font-weight="650" >可选探索 / 正式编码周期之外</text>
+<path d="M760 321 C760 365 690 365 643 396" fill="none" stroke="#ba8527" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M643.0,396.0 L650.26,385.22 L655.77,393.57 Z" fill="#ba8527" opacity="1"/>
+<text x="800" y="364" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >设计方案完成即可</text>
+<ellipse cx="460" cy="405" rx="180" ry="55" fill="#fcf3df" stroke="#d3b475" stroke-width="1.5" stroke-dasharray="6 7"/>
+<text x="460" y="399" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >草稿分支 · 提前试写</text>
+<text x="460" y="427" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="400" >不计正式编码周期 · 不作为正式验收</text>
+<path d="M280 405 C250 395 230 395 208 405" fill="none" stroke="#ba8527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M208.0,405.0 L216.86,395.48 L220.99,404.59 Z" fill="#ba8527" opacity="1"/>
+<text x="140" y="400" text-anchor="middle" font-size="17" fill="#ba8527" font-weight="550" >归档 / 弃用</text>
+<text x="140" y="423" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >不适用的草稿</text>
+<path d="M400 462 C350 520 260 565 315 663" fill="none" stroke="#ba8527" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M315.0,663.0 L304.77,654.98 L313.49,650.09 Z" fill="#ba8527" opacity="1"/>
+<text x="180" y="546" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >最终基线确定后</text>
+<text x="180" y="570" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >逐条核验，再择用</text>
+<path d="M1090 321 C1180 383 1160 490 1090 511" fill="none" stroke="#9ab2bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<g transform="translate(0 190)">
+<path d="M1090 321 C1090 393 790 393 654 393" fill="none" stroke="#9ab2bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M654.0,393.0 L666.00,388.00 L666.00,398.00 Z" fill="#9ab2bb" opacity="1"/>
+<circle cx="640" cy="393" r="7" fill="#178b82"/>
+<path d="M629 396 C540 415 340 400 340 464" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M340.0,464.0 L335.00,452.00 L345.00,452.00 Z" fill="#178b82" opacity="1"/>
+<path d="M650 398 C750 420 940 400 940 464" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M940.0,464.0 L935.00,452.00 L945.00,452.00 Z" fill="#178b82" opacity="1"/>
+<text x="640" y="356" text-anchor="middle" font-size="19" fill="#193a49" font-weight="650" >t0：最终 TDD 基线确定，正式 loop 开始</text>
+<text x="640" y="378" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >正式编码周期从这里开始 · 不等待正式代码用例</text>
+<text x="80" y="433" text-anchor="start" font-size="13" fill="#178b82" font-weight="650" >02   并行迭代，逐条验收</text>
+<circle cx="340" cy="700" r="228" fill="url(#loop-glow)"/>
+<circle cx="340" cy="700" r="166" fill="none" stroke="#e7eeee" stroke-width="2"/>
+<path d="M399.49,545.03 A166,166 0 0 1 504.38,723.10" fill="none" stroke="#cf5970" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M501.88,740.93 L490.23,716.06 L519.93,720.24 Z" fill="#cf5970"/>
+<path d="M444.47,829.01 A166,166 0 0 1 237.80,830.81" fill="none" stroke="#239777" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M223.62,819.73 L250.98,822.07 L232.51,845.71 Z" fill="#239777"/>
+<path d="M176.04,725.97 A166,166 0 0 1 277.82,546.09" fill="none" stroke="#548fc4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M294.50,539.34 L278.80,561.87 L267.56,534.05 Z" fill="#548fc4"/>
+<circle cx="340.0" cy="534.0" r="57" fill="#ffffff"/>
+<circle cx="340.0" cy="534.0" r="52" fill="#fbeaf0"/>
+<text x="340.0" y="517.0" text-anchor="middle" font-size="12" fill="#cf5970" font-weight="700" letter-spacing="1">RED</text>
+<text x="340.0" y="540.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >建立检查</text>
+<text x="340.0" y="562.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >观察预期失败</text>
+<circle cx="483.76" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="483.76" cy="783.0" r="52" fill="#e4f4eb"/>
+<text x="483.76" y="766.0" text-anchor="middle" font-size="12" fill="#239777" font-weight="700" letter-spacing="1">GREEN</text>
+<text x="483.76" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >最小实现</text>
+<text x="483.76" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >执行检查变绿</text>
+<circle cx="196.24" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="196.24" cy="783.0" r="52" fill="#e9f1fb"/>
+<text x="196.24" y="766.0" text-anchor="middle" font-size="12" fill="#548fc4" font-weight="700" letter-spacing="1">REFACTOR</text>
+<text x="196.24" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >重构回归</text>
+<text x="196.24" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >保持契约通过</text>
+<text x="340" y="693" text-anchor="middle" font-size="27" fill="#193a49" font-weight="700" >开发 AI loop</text>
+<text x="340" y="723" text-anchor="middle" font-size="16" fill="#617986" font-weight="400" >语义契约驱动产品实现</text>
+<text x="340" y="751" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >每条用例独立推进</text>
+<circle cx="940" cy="700" r="228" fill="url(#loop-glow)"/>
+<circle cx="940" cy="700" r="166" fill="none" stroke="#e7eeee" stroke-width="2"/>
+<path d="M999.49,545.03 A166,166 0 0 1 1104.38,723.10" fill="none" stroke="#ba8527" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1101.88,740.93 L1090.23,716.06 L1119.93,720.24 Z" fill="#ba8527"/>
+<path d="M1044.47,829.01 A166,166 0 0 1 837.80,830.81" fill="none" stroke="#8261b6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M823.62,819.73 L850.98,822.07 L832.51,845.71 Z" fill="#8261b6"/>
+<path d="M776.04,725.97 A166,166 0 0 1 877.82,546.09" fill="none" stroke="#178b82" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M894.50,539.34 L878.80,561.87 L867.56,534.05 Z" fill="#178b82"/>
+<circle cx="940.0" cy="534.0" r="57" fill="#ffffff"/>
+<circle cx="940.0" cy="534.0" r="52" fill="#fcf3df"/>
+<text x="940.0" y="517.0" text-anchor="middle" font-size="12" fill="#ba8527" font-weight="700" letter-spacing="1">CODE</text>
+<text x="940.0" y="540.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >逐条编码</text>
+<text x="940.0" y="562.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >独立实例 1 : 1</text>
+<circle cx="1083.76" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="1083.76" cy="783.0" r="52" fill="#f0ebf8"/>
+<text x="1083.76" y="766.0" text-anchor="middle" font-size="12" fill="#8261b6" font-weight="700" letter-spacing="1">VERIFY</text>
+<text x="1083.76" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >核验质量</text>
+<text x="1083.76" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >断言 + 负向对照</text>
+<circle cx="796.24" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="796.24" cy="783.0" r="52" fill="#e5f4ef"/>
+<text x="796.24" y="766.0" text-anchor="middle" font-size="12" fill="#178b82" font-weight="700" letter-spacing="1">IMPROVE</text>
+<text x="796.24" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >修正用例</text>
+<text x="796.24" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >保持语义契约</text>
+<text x="940" y="693" text-anchor="middle" font-size="27" fill="#193a49" font-weight="700" >测试 AI loop</text>
+<text x="940" y="723" text-anchor="middle" font-size="16" fill="#617986" font-weight="400" >语义契约驱动代码用例</text>
+<text x="940" y="751" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >每条用例独立推进</text>
+<path d="M766 678 C710 633 573 633 514 676" fill="none" stroke="#8261b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M514.0,676.0 L520.75,664.89 L526.64,672.97 Z" fill="#8261b6" opacity="1"/>
+<text x="640" y="608" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="650" >正式代码用例</text>
+<text x="640" y="631" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >就绪即反馈开发执行</text>
+<text x="340" y="910" text-anchor="middle" font-size="16" fill="#178b82" font-weight="600" >t1：开发轨完成 · 构建与验证证据</text>
+<text x="940" y="910" text-anchor="middle" font-size="16" fill="#8261b6" font-weight="600" >代码用例 + 映射 + 核验记录</text>
+<text x="940" y="936" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >系统未就绪：仅完成契约核验</text>
+<path d="M340 925 C340 987 456 990 496 1020" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M496.0,1020.0 L483.40,1016.80 L489.40,1008.80 Z" fill="#178b82" opacity="1"/>
+<path d="M940 952 C940 990 827 994 784 1020" fill="none" stroke="#8261b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M784.0,1020.0 L791.68,1009.51 L796.86,1018.07 Z" fill="#8261b6" opacity="1"/>
+<text x="640" y="964" text-anchor="middle" font-size="13" fill="#178b82" font-weight="650" >03   用真实执行证据汇合</text>
+<ellipse cx="640" cy="1050" rx="150" ry="65" fill="url(#gate-fill)"/>
+<text x="640" y="1039" text-anchor="middle" font-size="24" fill="#fff" font-weight="650" >真实系统汇合验证</text>
+<text x="640" y="1071" text-anchor="middle" font-size="15" fill="#cbe7e5" font-weight="400" >产品构建 × 正式代码用例</text>
+<text x="640" y="1143" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >BLOCKED / SKIP 不计为通过</text>
+<path d="M495 1068 C264 1161 96 999 105 805 C110 665 170 543 278 534" fill="none" stroke="#cf5970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M278.0,534.0 L266.46,539.98 L265.63,530.01 Z" fill="#cf5970" opacity="1"/>
+<text x="245" y="1112" text-anchor="middle" font-size="14" fill="#cf5970" font-weight="500" >实现缺陷 → 开发修复</text>
+<path d="M785 1068 C1020 1137 1210 991 1180 810 C1170 610 1090 535 1002 534" fill="none" stroke="#8261b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M1002.0,534.0 L1014.06,529.14 L1013.94,539.14 Z" fill="#8261b6" opacity="1"/>
+<text x="1060" y="1112" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="500" >用例问题 → 测试修正</text>
+<path d="M776 1081 C811 1100 816 1146 827 1170" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M827.0,1170.0 L817.45,1161.17 L826.55,1157.01 Z" fill="#178b82" opacity="1"/>
+<circle cx="885" cy="1200" r="65" fill="#e6f4ef"/>
+<text x="885" y="1195" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >分层验收</text>
+<text x="885" y="1220" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550" >直接验证</text>
+<text x="885" y="1293" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >ATDD / BDD 直接证据</text>
+<path d="M953 1189 C985 1162 1018 1162 1050 1189" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1050.0,1189.0 L1037.60,1185.08 L1044.05,1177.44 Z" fill="#178b82" opacity="1"/>
+<circle cx="1120" cy="1200" r="65" fill="#e9f0fa"/>
+<text x="1120" y="1195" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >交付反馈</text>
+<text x="1120" y="1220" text-anchor="middle" font-size="14" fill="#548fc4" font-weight="550" >价值观察</text>
+<text x="1120" y="1293" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >BVT + 约定完整验收</text>
+<text x="125" y="1202" text-anchor="start" font-size="19" fill="#193a49" font-weight="650" >一条 TDD 语义用例</text>
+<text x="125" y="1232" text-anchor="start" font-size="19" fill="#178b82" font-weight="650" >↔ 一个独立代码测试实例</text>
+<text x="125" y="1263" text-anchor="start" font-size="14" fill="#617986" font-weight="400" >输入确定 · 路径确定 · 条件全部满足</text>
+<text x="80" y="1372" text-anchor="start" font-size="13" fill="#617986" font-weight="400" >正式编码周期 = t1 − t0；琥珀虚线：可选草稿；红紫虚线：失败与变更回流。</text>
+</g></g></svg>
