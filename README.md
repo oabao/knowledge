@@ -4,11 +4,11 @@
 
 ## 立即访问
 
-- **[打开 GitHub Pages 首页门户](./index.html)**：浏览全部专题，或按标题、简介、分类和关键词搜索。
-- [AI 时代研发流程与语义用例规范](./develop/index.html)：查看研发流程、语义用例标准、分层映射、AI 执行规程和贯穿示例。
-- [知识底座交互实验室](./knowledge-interaction-lab/index.html)：交互观察文档如何形成向量、图谱事实和本体定义，并参与查询匹配。
+- **[打开 GitHub Pages 首页门户](https://oabao.github.io/knowledge/)**：浏览全部专题，或按标题、简介、分类和关键词搜索。
+- [AI 时代研发流程与语义用例规范](https://oabao.github.io/knowledge/develop/)：查看研发流程、语义用例标准、分层映射、AI 执行规程和贯穿示例。
+- [知识底座交互实验室](https://oabao.github.io/knowledge/knowledge-interaction-lab/)：交互观察文档如何形成向量、图谱事实和本体定义，并参与查询匹配。
 
-在 GitHub 仓库页面中，点击 **Settings → Pages** 可查看站点发布地址。发布源设为 `main` 分支根目录时，站点根路径会打开本仓库的 `index.html`。各专题页顶部提供返回门户首页的链接。
+站点从 `main` 分支根目录发布。各专题页顶部提供返回门户首页的链接。README 的在线访问入口使用完整的 Pages 地址；仓库内的相对 HTML 链接会进入 GitHub 源码页面。若调整站点域名或仓库名称，请同步更新上面的三个在线入口。
 
 ## 目录结构
 
