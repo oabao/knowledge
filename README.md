@@ -1,19 +1,56 @@
-## 阅读入口
+# 研发知识门户
 
-仓库根目录的 [`index.html`](index.html) 是 GitHub Pages 首页门户。GitHub Pages 从仓库根目录发布时，会自动打开它；各专题网页可以放在独立子目录（例如 `develop/`），由门户中的索引卡片链接进入。
+一个适合通过 GitHub Pages 浏览的静态知识站点，汇集研发实践规范与知识工程交互演示。页面以 HTML 为入口，尽可能自包含，便于直接阅读、分享和长期维护。
 
-### 新增网页时维护门户索引
+## 立即访问
 
-每个可浏览专题应有一个明确的 HTML 入口文件。新增专题后，在根目录 `index.html` 中的 `pages` 数组追加一条记录，字段和格式保持一致：
+- **[打开 GitHub Pages 首页门户](./index.html)**：浏览全部专题，或按标题、简介、分类和关键词搜索。
+- [AI 时代研发流程与语义用例规范](./develop/index.html)：查看研发流程、语义用例标准、分层映射、AI 执行规程和贯穿示例。
+- [知识底座交互实验室](./knowledge-interaction-lab/index.html)：交互观察文档如何形成向量、图谱事实和本体定义，并参与查询匹配。
 
-```js
-{ title: '页面标题', description: '一句话说明页面内容。', category: '分类名称', href: '子目录/index.html', keywords: ['搜索词一', '搜索词二'] }
+在 GitHub 仓库页面中，点击 **Settings → Pages** 可查看站点发布地址。发布源设为 `main` 分支根目录时，站点根路径会打开本仓库的 `index.html`。各专题页顶部提供返回门户首页的链接。
+
+## 目录结构
+
+```text
+.
+├── index.html                    # GitHub Pages 门户与专题搜索
+├── develop/
+│   ├── index.html                # 研发规范的网页入口
+│   ├── README.md                 # 研发规范的 Markdown 版本
+│   ├── 01-process.md             # 研发流程
+│   ├── 02-semantic-standard.md   # 语义用例标准
+│   ├── 03-traceability.md        # 分层与追踪映射
+│   ├── 04-ai-workflows.md        # AI 执行规程
+│   ├── 05-upload-example.md      # 文件上传贯穿示例
+│   ├── 06-templates.md           # 模板与评审清单
+│   └── assets/                   # 配套图示
+└── knowledge-interaction-lab/
+    └── index.html                # 自包含的交互实验室
 ```
 
-- `href` 必须使用相对路径，指向专题 HTML 入口；不要写本机绝对路径或以 `/` 开头的站点根路径，以兼容 GitHub Pages 项目子路径部署。
-- `title`、`description`、`category` 和 `keywords` 都参与门户搜索；填写能代表内容的关键词。
-- 新页面放入自己的子目录，入口文件命名为 `index.html`。门户继续作为仓库根目录的唯一默认首页，不要把专题入口移到仓库根目录覆盖门户。
-- 页面需要的图片、样式和脚本也使用相对路径，并随对应专题目录一起提交，确保离线或 GitHub Pages 环境都能加载。
+## 浏览方式
 
-门户支持标题、简介、分类和关键词的即时模糊检索；按 `/` 聚焦搜索框，按 `Esc` 清空并退出搜索。
+网页无需安装依赖或启动服务。可以直接打开各目录的 `index.html`；通过 Pages 发布后，也可以从门户卡片进入专题。门户搜索支持即时筛选，按 `/` 聚焦搜索框，按 `Esc` 清空并退出搜索。
 
+研发规范页支持章节页签、全文搜索和打印；知识底座实验室可按页面提示体验文档接入与问题查询流程。具体内容边界和演示假设见各专题页面及 [研发规范说明](./develop/README.md)。
+
+## 新增或维护专题
+
+每个专题放在自己的目录中，并以 `index.html` 作为网页入口。需要的脚本、样式和资源应一并放入专题目录，且通过相对路径引用，保证 Pages 项目子路径下也能正常加载。
+
+然后在根目录 `index.html` 的 `pages` 数组中新增一项：
+
+```js
+{
+  title: '页面标题',
+  description: '一句话说明页面内容。',
+  category: '分类名称',
+  href: 'topic/index.html',
+  keywords: ['搜索词一', '搜索词二']
+}
+```
+
+`href` 使用相对于站点根目录的仓库内路径，例如 `develop/index.html`；不要使用本机绝对路径，也不要以 `/` 开头。标题、简介、分类和关键词都会参与门户搜索。专题页应提供返回 `../index.html` 的链接。
+
+研发规范的 HTML 由 `develop/` 下的 Markdown 源文件生成。修改 Markdown 后，按 [专题说明](./develop/README.md)中的命令重新构建 HTML，再提交源文件和生成结果。
