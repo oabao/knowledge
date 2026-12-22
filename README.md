@@ -5,7 +5,7 @@
 ## 立即访问
 
 - **[打开 GitHub Pages 首页门户](https://oabao.github.io/knowledge/)**：浏览全部专题，或按标题、简介、分类和关键词搜索。
-- [AI 时代研发流程与语义用例规范](https://oabao.github.io/knowledge/develop/)：查看研发流程、语义用例标准、分层映射、AI 执行规程和贯穿示例。
+- [AI 时代研发流程与语义用例规范](https://oabao.github.io/knowledge/develop/)：默认进入 V2，可在页首切换 V1 / V2；查看研发流程、语义标准、执行规程与示例。
 - [知识底座交互实验室](https://oabao.github.io/knowledge/knowledge-interaction-lab/)：交互观察文档如何形成向量、图谱事实和本体定义，并参与查询匹配。
 
 站点从 `main` 分支根目录发布。各专题页顶部提供返回门户首页的链接。README 的在线访问入口使用完整的 Pages 地址；仓库内的相对 HTML 链接会进入 GitHub 源码页面。若调整站点域名或仓库名称，请同步更新上面的三个在线入口。
@@ -16,7 +16,10 @@
 .
 ├── index.html                    # GitHub Pages 门户与专题搜索
 ├── develop/
-│   ├── index.html                # 研发规范的网页入口
+│   ├── index.html                # V2 研发规范默认入口
+│   ├── v1.html                   # 保留的 V1，可在页面切换
+│   ├── v2/                       # V2 流程、AI 规范、补漏与审查模板
+│   ├── build_html.py             # 从 V2 Markdown 构建默认入口
 │   ├── README.md                 # 研发规范的 Markdown 版本
 │   ├── 01-process.md             # 研发流程
 │   ├── 02-semantic-standard.md   # 语义用例标准
@@ -53,4 +56,4 @@
 
 `href` 使用相对于站点根目录的仓库内路径，例如 `develop/index.html`；不要使用本机绝对路径，也不要以 `/` 开头。标题、简介、分类和关键词都会参与门户搜索。专题页应提供返回 `../index.html` 的链接。
 
-研发规范的 HTML 由 `develop/` 下的 Markdown 源文件生成。修改 Markdown 后，按 [专题说明](./develop/README.md)中的命令重新构建 HTML，再提交源文件和生成结果。
+研发流程默认展示 V2（开发生成正式代码用例，测试独立审查与补漏），顶部可切回 V1（测试生成正式用例）。V2 正文来自 `develop/v2/`，语义标准共享 `develop/02-semantic-standard.md`。修改后执行 `python3 develop/build_html.py`，提交 Markdown、构建脚本和生成结果。构建会使用保留的 `develop/v1.html` 页面外壳，不修改 V1 正文。

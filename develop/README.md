@@ -1,5 +1,7 @@
 # AI 时代研发流程与语义用例规范
 
+**在线阅读：[V2 · 开发生成用例](https://oabao.github.io/knowledge/develop/) · [V1 · 测试生成用例](https://oabao.github.io/knowledge/develop/v1.html)。两版均可在页首切换；下文保留 V1 规范。V2 的独立内容见 [V2 说明](v2/README.md)。**
+
 版本：v1.0（评审修订）· 更新日期：2026-12-21 · 状态：依据已对齐原则形成的规范，供团队评审与试点。
 
 本规范以语义级验收契约连接需求、设计、开发和测试。开发依据已基线化的语义用例开展 AI TDD loop；测试同步编写代码用例，并在真实系统上完成验证。所有层级用例的输入、过程和预期均禁止可选分支。
@@ -16,7 +18,7 @@
 | [04 AI 执行规程](04-ai-workflows.md) | 开发 loop、测试 loop、证据和异常处理 | 开发、测试、AI 工具维护者 |
 | [05 文件上传贯穿示例](05-upload-example.md) | 需求、系统需求、设计、完整语义记录及代码映射 | 全体成员 |
 | [06 模板与评审清单](06-templates.md) | 可复制的文档、用例、证据和评审模板 | 各产出负责人 |
-| [页签版 HTML](index.html) | 离线阅读、页签切换、全文搜索、打印 | 全体成员 |
+| [V1 页签版 HTML](v1.html) | 离线阅读、页签切换、全文搜索、打印 | 全体成员 |
 
 交付检查结果与尚未验证的范围见 [校验记录](VALIDATION.md)。
 
@@ -49,11 +51,19 @@
 
 建议先阅读 01、02，再用 05 走通一个真实需求。评审通过后，用 06 建立团队模板，并将 03 的一致性检查和 04 的执行证据要求接入日常工具。
 
-HTML 与 Markdown 来自同一批内容；HTML 无网络依赖，可以直接在浏览器打开，默认显示研发流程。研发流程使用弧线和环形箭头呈现开发、测试两个并行循环，明细表格可展开查看。打印按钮打印全部章节并展开明细。修改 Markdown 后，在本目录执行 `python3 build_html.py` 重新生成 HTML。
+V1 页面保存在 `v1.html`，保留历史流程正文和原有流程图；V2 为默认 `index.html`，两版均支持页签、搜索、打印与右上角返回首页。顶部下拉列表切换版本，保留当前章节，页面停留在顶部。
 
-流程图同时提供 [独立 SVG 大图](assets/development-lifecycle.svg)，可放大、嵌入演示或随 Markdown 分享；HTML 已内嵌该图，单独复制 HTML 仍可显示。图形源为 `build_diagram.py`，运行 HTML 构建时会自动更新。
+V2 源文档位于 `v2/`，复用本目录的 `02-semantic-standard.md`。在仓库根目录运行：
 
-配套检查：`python3 validate_artifacts.py`。示例用例收集：`python3 -m unittest discover -s examples -p 'test_*.py' -v`。未配置真实系统适配器时，示例代码明确报告 SKIP，不能视为产品验证通过。
+```sh
+python3 develop/build_html.py
+```
+
+该命令只使用 Python 标准库，以 `v1.html` 作为页面外壳，生成 V2 `index.html` 和 `assets/development-lifecycle-v2.svg`。V1 正文不会被重写；共享导航或样式需要修改外壳后重新构建 V2。
+
+两版 HTML 均内嵌各自流程图。V1 [原流程大图](assets/development-lifecycle.svg) 和 V2 [新流程大图](assets/development-lifecycle-v2.svg) 可独立打开。
+
+历史说明和校验记录曾引用 `examples/` 及其他构建、验证脚本，这些配套文件未包含在当前站点仓库中，不能按旧命令直接运行；V2 示例仅作为流程与代码写法说明，不宣称产品测试已经执行。历史 [校验记录](VALIDATION.md) 不代表新增 V2 已验收。
 
 ## 参考与方法来源
 

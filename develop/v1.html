@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AI 时代研发流程与语义用例规范 · v1.0</title><style>
+:root{--ink:#172b3b;--muted:#5a6d79;--line:#dce5e8;--paper:#fff;--bg:#f3f6f6;--teal:#006d70;--soft:#e8f4f1;--orange:#a95523;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#00484b}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #c47a30;outline-offset:4px}.skip-link{position:fixed;left:12px;top:-80px;background:#fff;padding:10px 20px;z-index:20}.skip-link:focus{top:12px}
+.shell{max-width:1440px;margin:auto;padding:0 40px}.hero{background:#132f3b;color:#f7faf9;padding:45px 0 32px;border-bottom:4px solid #60b9a7}.eyebrow{color:#9bd4c6;letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(27px,3.5vw,43px);line-height:1.35;letter-spacing:-1px;margin:12px 0 12px;font-weight:750}.hero .intro{max-width:820px;color:#c8d9dd;font-size:16px;margin:0}.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:25px}.version{flex-shrink:0;border:1px solid #49616a;border-radius:30px;padding:5px 14px;font-size:12px;color:#d4e8e3}.flow{display:flex;align-items:stretch;gap:10px;margin-top:28px}.flow-box{background:#23434e;border:1px solid #45626b;border-radius:10px;padding:11px 16px;min-width:145px}.flow-box b{display:block;font-size:16px;letter-spacing:.5px}.flow-box span{font-size:12px;color:#c0d7d5}.flow-box:last-child{background:#105754;border-color:#488e7e}.flow-arrow{align-self:center;color:#9ac4bd;font-size:13px;white-space:nowrap}.principle{margin:18px 0 0;font-size:13px;color:#d2e4e5}.principle strong{color:#9fe0cf}
+.nav-bar{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #17323b0b;border-bottom:1px solid var(--line)}.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;padding-top:8px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:13px 17px 14px;white-space:nowrap;color:var(--muted);font-weight:650}.tab[aria-selected=true]{border-color:var(--teal);color:var(--teal);background:#edf6f3;border-radius:8px 8px 0 0}.tab:hover{background:#f2f7f6}.tools{display:flex;align-items:center;gap:12px;margin:24px 0 18px}.search-box{position:relative;max-width:440px;flex:1}.search-box input{width:100%;border:1px solid #bfcfd3;border-radius:9px;background:#fff;padding:9px 15px;color:var(--ink)}.tools button,.download-link{background:#fff;border:1px solid #c8d7d9;padding:8px 14px;border-radius:9px;white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px}.tools button:hover,.download-link:hover{background:var(--soft)}.search-status{font-size:12px;color:var(--muted);flex:1}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-bottom:60px}.toc{position:sticky;top:92px;max-height:calc(100vh - 120px);overflow:auto;align-self:start;padding:10px 0;font-size:13px}.toc-label{font-size:11px;letter-spacing:1.4px;color:#7a8c95;font-weight:700;margin-bottom:12px}.toc a{display:block;text-decoration:none;color:#536b77;border-left:2px solid #d7e4e4;padding:6px 12px;margin:1px 0;line-height:1.6}.toc a:hover{background:#e6f0ed;color:var(--teal);border-color:var(--teal)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:35px 42px;min-width:0;box-shadow:0 5px 20px #17323b03;margin-bottom:22px}.panel[hidden]{display:none}.panel h1{font-size:27px;line-height:1.5;margin:0 0 25px;letter-spacing:-.5px}.panel h2{font-size:20px;line-height:1.55;margin:38px 0 16px;padding-top:15px;border-top:1px solid var(--line);color:#155c60}.panel h3{font-size:17px;margin:27px 0 13px}.panel h4{font-size:16px;background:#edf5f3;border-left:3px solid #469d8f;padding:12px 14px;margin:28px 0 14px}.panel p{margin:13px 0 17px}.panel strong{font-weight:650}.panel li{padding-left:3px;margin:6px 0}.panel ul,.panel ol{padding-left:24px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:20px 0 25px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.75}th{background:#eff5f4;text-align:left;color:#33515c;font-weight:650}th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid #e2e9eb;min-width:100px}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcfc}td:first-child{font-weight:550}code{background:#edf2f4;color:#334b60;border-radius:4px;padding:2px 5px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.code-wrap{border:1px solid #d9e3e7;border-radius:10px;overflow:hidden;margin:20px 0 26px}.code-label{background:#eaf0f3;padding:5px 15px;text-transform:uppercase;font-size:10px;letter-spacing:1px;color:#5c7280}pre{background:#f6f8fa;padding:16px 18px;overflow:auto;margin:0;line-height:1.85}pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal;font-size:12px}.check-box{color:#51837b;font-size:18px}.panel mark{background:#fff0a8;color:#43320a;border-radius:2px;padding:0 1px}.empty{display:none;padding:40px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}.searching .layout{grid-template-columns:minmax(0,1fr)}.searching .toc{display:none}.searching .panel{max-width:1080px;margin:0 auto 22px}.footer{font-size:12px;color:#75868e;border-top:1px solid var(--line);padding:20px 0 28px}.footer .shell{display:flex;justify-content:space-between;gap:15px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}noscript{display:block;background:#fff2ce;padding:15px}
+@media(min-width:1500px){.panel{padding:40px 52px}}
+@media(max-width:1000px){.shell{padding:0 22px}.layout{grid-template-columns:175px minmax(0,1fr);gap:20px}.panel{padding:28px}.flow-box{min-width:115px;padding:10px 12px}.tab{padding-left:12px;padding-right:12px}.flow-arrow{font-size:11px}}
+@media(max-width:760px){.shell{padding:0 16px}.hero{padding:28px 0 23px}.hero-top{display:block}.version{display:inline-block;margin-top:15px}.hero .intro{font-size:14px}.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}.flow-box{min-width:0}.flow-arrow:nth-child(4){display:none}.flow-box:nth-child(5){grid-column:1}.flow-box span{font-size:11px}.principle{font-size:12px}.tabs{margin:0 -16px;padding-left:12px;padding-right:12px}.tab{font-size:13px;padding:12px}.tools{flex-wrap:wrap;gap:8px;margin-top:17px}.search-box{max-width:none;flex-basis:100%;order:-1}.search-status{font-size:11px}.layout{display:block}.toc{display:none}.panel{padding:23px 18px;border-radius:10px}.panel h1{font-size:23px}.panel h2{font-size:18px}.panel p,.panel li{font-size:14px}.panel h4{font-size:14px}th,td{padding:10px;min-width:105px}.footer .shell{display:block}.download-link{padding:7px 10px}html{scroll-padding-top:75px}}
+@media print{body{background:#fff;font-size:10pt;color:#000}.hero{background:#fff;color:#000;border-bottom:2px solid #333;padding:15px 0}.hero .intro,.principle,.eyebrow,.version{color:#333}.hero h1{font-size:25pt}.hero .flow{display:none}.principle strong{color:#000}.nav-bar,.tools,.toc,.footer,.skip-link,.empty{display:none!important}.shell{max-width:none;padding:0}.layout{display:block}.panel,.panel[hidden]{display:block!important;box-shadow:none;border:0;padding:0;margin:25px 0;break-before:page}.panel h1{font-size:21pt}.panel h2{font-size:15pt;break-after:avoid}.panel h3,.panel h4{break-after:avoid}th{background:#eee!important}table{font-size:9pt}.table-wrap{overflow:visible}.code-wrap{overflow:visible}pre{white-space:pre-wrap;overflow:visible}pre code{white-space:pre-wrap;word-break:break-word}tr{break-inside:avoid}a{color:#000;text-decoration:none}.panel mark{background:transparent}p{orphans:3;widows:3}@page{size:A4;margin:16mm}}
+
+.semantic-ribbon{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:23px;color:#e7f4ef;font-size:17px;font-weight:650}.semantic-ribbon small{font-size:11px;font-weight:400;color:#a4c7c2;letter-spacing:.5px}.process-view:not(.searching) .layout{grid-template-columns:minmax(0,1fr)}.process-view:not(.searching) .toc{display:none}.lifecycle-figure{margin:22px 0 25px;border:1px solid #deebe9;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 14px 45px #163e4b08}.diagram-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;background:#f5f9f8;border-bottom:1px solid #e5efed;font-size:12px;color:#617986}.diagram-toolbar a{text-decoration:none;font-weight:550}.diagram-scroll{overflow-x:auto;scrollbar-width:thin}.diagram-scroll svg{width:100%;height:auto;display:block;min-width:860px}.lifecycle-figure figcaption{font-size:12px;line-height:1.7;color:#647d87;padding:13px 24px;background:#f9fbfb;border-top:1px solid #e9f0ef}.panel details{border-bottom:1px solid var(--line);margin:15px 0 22px}.panel summary{cursor:pointer;padding:14px 5px;color:var(--teal);font-weight:550;font-size:14px}.panel summary::marker{color:#37968a}.panel details[open] summary{margin-bottom:8px}.panel summary:focus-visible{outline:3px solid #c47a30;outline-offset:3px}.process-view #process h1{margin-bottom:18px}.process-view #process h3{font-size:21px}.searching .diagram-scroll svg{min-width:780px}
+@media(max-width:760px){.semantic-ribbon{gap:9px 13px;font-size:14px}.semantic-ribbon small{font-size:10px}.lifecycle-figure{margin-left:-9px;margin-right:-9px;border-radius:12px}.diagram-toolbar{padding:10px 13px;font-size:11px}.lifecycle-figure figcaption{padding:10px 13px;font-size:11px}.process-view #process h3{font-size:18px}}
+@media print{.semantic-ribbon{color:#222;font-size:12pt}.semantic-ribbon small{color:#555}.lifecycle-figure{break-inside:avoid;box-shadow:none;border:0;margin:15px 0;page-break-inside:avoid}.diagram-toolbar{display:none}.diagram-scroll{overflow:visible}.diagram-scroll svg,.searching .diagram-scroll svg{min-width:0;width:100%;max-height:235mm}.lifecycle-figure figcaption{font-size:8pt;background:none}.panel details{border:0}.panel summary{font-size:10pt;color:#000}}
+
+.semantic-rule{margin:23px 0 28px;padding:23px 25px 14px;border:1px solid #dce7e8;border-radius:14px;background:#fff;box-shadow:0 3px 15px #17323b03}.panel .semantic-rule h3{margin:0 0 20px;font-size:18px;color:#245d64;line-height:1.6}.panel .semantic-rule p{font-size:14px;margin:12px 0;line-height:1.85}.rule-must strong{color:#196f67}.rule-forbid strong{color:#a14846}.panel .semantic-rule .rule-positive{background:#edf8f2;border-left:3px solid #409775;border-radius:0 8px 8px 0;padding:12px 15px;margin-top:18px;color:#254e40}.panel .semantic-rule .rule-negative{background:#fcf0ed;border-left:3px solid #c26a62;border-radius:0 8px 8px 0;padding:12px 15px;color:#70413b}.panel .semantic-rule .rule-decision{border-top:1px dashed #dbe5e8;padding-top:12px;color:#546b78;font-size:13px}.semantic-rule .rule-positive strong,.semantic-rule .rule-negative strong{display:inline-block;margin-right:4px}.semantic-rule code{background:#ffffffa6}.semantic-rule h3{scroll-margin-top:85px}
+@media(max-width:760px){.semantic-rule{padding:18px 15px 10px;margin:18px 0 23px}.panel .semantic-rule h3{font-size:16px}.panel .semantic-rule .rule-positive,.panel .semantic-rule .rule-negative{padding:10px 12px}.panel .semantic-rule p{font-size:13px}}
+@media print{.semantic-rule{box-shadow:none;padding:10px 13px;margin:12px 0;break-inside:avoid}.panel .semantic-rule p,.panel .semantic-rule .rule-decision{font-size:9pt}.panel .semantic-rule h3{font-size:12pt}.panel .semantic-rule .rule-positive,.panel .semantic-rule .rule-negative{color:#000;border-color:#777;background:#f7f7f7}}
+
+.standard-view:not(.searching) .layout{grid-template-columns:minmax(0,1fr)}.standard-view:not(.searching) .toc{display:none}.standards-table table{min-width:1180px;table-layout:fixed}.standards-table th:first-child{width:12%}.standards-table th:nth-child(2),.standards-table th:nth-child(3){width:17%}.standards-table th:nth-child(4),.standards-table th:nth-child(5){width:19%}.standards-table th:last-child{width:16%}.standards-table td{font-size:13px;line-height:1.8;padding:15px 12px}.standards-table td.rule-positive{background:#edf8f2;color:#254e40}.standards-table td.rule-negative{background:#fcf0ed;color:#70413b}.standards-table td:first-child{position:sticky;left:0;background:#f3f8f7;color:#245d64;z-index:1;font-weight:650}.standards-table th:first-child{position:sticky;left:0;z-index:2}.standards-table th:nth-child(4){color:#196f67}.standards-table th:nth-child(5){color:#a14846}
+@media print{.standards-table table{min-width:0;table-layout:fixed}.standards-table td{font-size:7.5pt;padding:6px;overflow-wrap:anywhere}.standards-table th{font-size:8pt;min-width:0;padding:6px}.standards-table td:first-child,.standards-table th:first-child{position:static}}
+
+.standard-view:not(.searching) .toc{display:block;position:static;max-height:none;padding:0}.standard-view:not(.searching) #toc-links{display:flex;flex-wrap:wrap;gap:5px 13px}.standard-view:not(.searching) .toc a{border:0;padding:3px 0;font-size:12px}.standard-view:not(.searching) .toc-label{margin-bottom:5px}
+@media print{.standard-view .toc{display:none!important}}
+.portal-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border:1px solid #b9d7d1;border-radius:10px;background:#edf8f5;color:#145b55;font-size:13px;font-weight:650;line-height:1.4;text-decoration:none;white-space:nowrap;flex-shrink:0}.portal-home:hover{background:#dcefe9;color:#104b46;border-color:#76aaa0}.portal-home:focus-visible{outline:3px solid #c47a30;outline-offset:3px}@media print{.portal-home{display:none!important}}.portal-nav{display:flex;justify-content:flex-end;margin-bottom:20px}.hero{padding-top:20px}
+
+.portal-nav{justify-content:space-between;align-items:center;gap:16px;flex-wrap:nowrap}.portal-home{margin-left:auto}.version-switch{display:flex;gap:12px;align-items:center;min-width:0}.version-label{font-size:12px;color:#b8d4d5;white-space:nowrap}.version-picker{position:relative;min-width:0;max-width:100%}.version-picker::after{content:"";position:absolute;right:15px;top:17px;width:7px;height:7px;border-right:1.5px solid #b8d4d5;border-bottom:1.5px solid #b8d4d5;transform:rotate(45deg);pointer-events:none}#flow-version{appearance:none;display:block;width:218px;max-width:100%;min-height:44px;padding:10px 36px 10px 14px;border:1px solid #52717b;border-radius:9px;background:#1d3e49;color:#edf6f3;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}#flow-version:hover{border-color:#93bcb7;background:#244650}#flow-version:focus-visible{outline:3px solid #e6ab68;outline-offset:3px}.version-summary{margin:14px 0 0;color:#bbd6d2;font-size:13px;max-width:850px}@media(max-width:600px){.portal-nav{align-items:flex-end;gap:12px}.version-switch{flex:1;flex-direction:column;align-items:flex-start;gap:7px}.version-picker{width:100%}#flow-version{width:100%;font-size:12px;padding-left:11px}.portal-home{padding:8px 10px;font-size:12px}}@media print{.portal-nav{display:none!important}.version-summary{color:#333}}
+
+</style></head><body>
+<a class="skip-link" href="#content">跳到正文</a>
+<header class="hero"><div class="shell"><nav class="portal-nav" aria-label="站点导航"><div class="version-switch"><label class="version-label" for="flow-version">流程版本</label><div class="version-picker"><select id="flow-version" name="flow-version"><option value="v1.html" selected>V1 · 测试生成用例</option><option value="index.html">V2 · 开发生成用例</option></select></div></div><a class="portal-home" href="../index.html" aria-label="返回门户首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>返回首页</span></a></nav><div class="hero-top"><div><div class="eyebrow">ENGINEERING PLAYBOOK / 研发实践规范</div><h1>以语义契约驱动研发</h1><p class="intro">把需求变成确定的验收事实，让开发与测试并行推进。每一个输入、每一条路径、每一个结果，都有明确约束和执行证据。</p></div><div class="version">v1.0 修订 · 2026.12.21</div></div>
+<p class="version-summary">当前为 V1：测试 LOOP 产出正式代码用例。可切换 V2 查看开发生成、测试独立审查与补漏的流程提案。</p>
+<div class="semantic-ribbon" aria-label="ATDD 到 BDD 到 TDD 逐层细化，TDD 到代码一对一"><span>ATDD</span><small>细化与补充</small><span>BDD</span><small>细化与补充</small><span>TDD</span><small>一对一映射</small><span>代码用例</span></div>
+<p class="principle"><strong>输入、过程、结果均无可选分支</strong>　·　多个验收条件全部满足　·　上层允许共享关联，N ≥ 1</p></div></header>
+<nav class="nav-bar" aria-label="规范章节"><div class="shell"><div class="tabs" role="tablist" aria-label="章节页签"><button class="tab" id="tab-overview" type="button" role="tab" aria-controls="overview" aria-selected="true" tabindex="0">00 总览</button><button class="tab" id="tab-process" type="button" role="tab" aria-controls="process" aria-selected="false" tabindex="-1">01 研发流程</button><button class="tab" id="tab-standard" type="button" role="tab" aria-controls="standard" aria-selected="false" tabindex="-1">02 语义标准</button><button class="tab" id="tab-mapping" type="button" role="tab" aria-controls="mapping" aria-selected="false" tabindex="-1">03 分层与映射</button><button class="tab" id="tab-loops" type="button" role="tab" aria-controls="loops" aria-selected="false" tabindex="-1">04 AI 执行</button><button class="tab" id="tab-example" type="button" role="tab" aria-controls="example" aria-selected="false" tabindex="-1">05 贯穿示例</button><button class="tab" id="tab-templates" type="button" role="tab" aria-controls="templates" aria-selected="false" tabindex="-1">06 模板清单</button></div></div></nav>
+<div class="shell"><div class="tools"><div class="search-box"><label class="sr-only" for="search">全文搜索</label><input id="search" type="search" placeholder="搜索所有章节，例如：原子性、参数组合、BVT" autocomplete="off"></div><span class="search-status" id="search-status" role="status" aria-live="polite">全文离线可读</span><a class="download-link" id="download-current" href="README.md" download>本章 Markdown ↓</a><button id="print" type="button">打印全部章节</button></div>
+<noscript>当前浏览器未启用 JavaScript，全部章节已连续显示；可使用浏览器查找与打印。</noscript><div class="layout"><aside class="toc" aria-label="当前章节目录"><div class="toc-label">本章目录 / CONTENTS</div><div id="toc-links"></div></aside><main id="content"><div id="empty" class="empty">未找到匹配内容，请换一个关键词。</div><section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"><h1 id="overview-h1">AI 时代研发流程与语义用例规范</h1>
+<p>版本：v1.0（评审修订）· 更新日期：2026-12-21 · 状态：依据已对齐原则形成的规范，供团队评审与试点。</p>
+<p>本规范以语义级验收契约连接需求、设计、开发和测试。开发依据已基线化的语义用例开展 AI TDD loop；测试同步编写代码用例，并在真实系统上完成验证。所有层级用例的输入、过程和预期均禁止可选分支。</p>
+<p><strong>核心映射：ATDD → BDD → TDD 逐层细化和补充；每条上层用例由一条或多条下层用例覆盖，允许跨层共享关联；最终 TDD 语义用例与代码测试实例严格一对一。</strong></p>
+<h2 id="overview-h2">阅读入口</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">文件</th><th scope="col">用途</th><th scope="col">主要读者</th></tr></thead><tbody><tr><td><a href="#process">01 研发流程</a></td><td>双循环流程图、阶段、角色、门禁、并行与变更闭环</td><td>全体成员</td></tr><tr><td><a href="#standard">02 语义用例编写标准</a></td><td>七张标准表、38 行规则，横向对照必须、禁止、正反例和判定；两条完整用例</td><td>产品、系统分析、设计、开发、测试</td></tr><tr><td><a href="#mapping">03 分层与映射</a></td><td>ATDD/BDD/TDD 职责、逐层拆分逻辑、上传示例及追踪映射</td><td>产品、设计、开发、测试、质量负责人</td></tr><tr><td><a href="#loops">04 AI 执行规程</a></td><td>开发 loop、测试 loop、证据和异常处理</td><td>开发、测试、AI 工具维护者</td></tr><tr><td><a href="#example">05 文件上传贯穿示例</a></td><td>需求、系统需求、设计、完整语义记录及代码映射</td><td>全体成员</td></tr><tr><td><a href="#templates">06 模板与评审清单</a></td><td>可复制的文档、用例、证据和评审模板</td><td>各产出负责人</td></tr><tr><td><a href="#overview">页签版 HTML</a></td><td>离线阅读、页签切换、全文搜索、打印</td><td>全体成员</td></tr></tbody></table></div>
+<p>交付检查结果与尚未验证的范围见 <a href="VALIDATION.md">校验记录</a>。</p>
+<p>示例配套文件位于 <code>examples/</code>。<code>semantic-cases.json</code> 保存各层示例用例，<code>mapping.json</code> 保存最终 TDD 与代码实例的映射，<code>test_upload_contract.py</code> 展示代码用例写法，<code>adapter_contract.py</code> 定义接入真实系统所需的适配器契约。</p>
+<h2 id="overview-h3">已确认的原则</h2>
+<ol><li>TDD 在本文中采用广义定义，覆盖行为、接口、模块、集成和端到端验证，不局限于函数级单元测试。</li><li>ATDD 关注用户及业务验收；BDD 关注系统行为；TDD 关注最终可独立执行的验收契约，允许保留端到端用例。</li><li>三层用例均不允许在输入、执行步骤或预期中留下执行者可选分支。</li><li>一条用例可有多个联合验收条件；所有条件必须同时满足，任何一个失败均使整条用例失败。</li><li>每个需要覆盖的参数组合和边界场景均为独立用例、独立 ID、独立执行结果。不得用“任选”“或”或隐藏循环代替。</li><li>上层到下层允许一对一或一对多；确属同一验证事实时，允许一个下层用例关联多个上层来源。不得为树形结构复制相同用例。</li><li>TDD 语义用例与正式代码测试实例严格一对一。实例是测试框架可独立选择、执行和报告的单位。</li><li>上层验收不能仅根据下层用例全部通过来推定；须具有对应范围的直接执行证据。</li><li>语义基线确定后开发与测试并行。代码用例的契约核验与真实系统执行是两个不同完成状态。</li><li>AI 不得猜测需求、择一验收、根据实际实现修改预期，或以代码阅读、Mock 结果替代真实系统证据。</li><li>设计方案完成即可提前试写，草稿可择用或弃用；最终 TDD 语义基线确定后，才正式开始研发 TDD loop 和正式编码周期。探索投入单独记录，总交付耗时仍包含探索。</li><li>ATDD→BDD、BDD→TDD 均采用两轮生成、差异处理和双向溯源：先由上层用例驱动，再由相应文档独立生成候选，最后形成唯一基线。未关联上层不直接等于过度设计；先区分关联遗漏、上层缺口、公共约束和新增范围，必要决策交负责人确认，禁止反向编造上层依据。</li></ol>
+<h2 id="overview-h4">规范词与适用边界</h2>
+<p>“必须”“禁止”表示必须满足的规则；“建议”表示默认做法，可在评审中明确采用其他方案；“示例假设”仅用于说明方法，不构成任何现有产品的事实或承诺。</p>
+<p>本文定义的是组织级工程约定。ATDD、BDD、TDD 在行业中并非天然的严格三级层次；这里按已确认的工作分工定义。语义用例是行为规范，不等于自然语言描述一经生成就已具备可信执行能力。</p>
+<p>功能验收原子性适用于本文全部可执行用例。对于性能、稳定性等需重复采样的验证，必须固定负载、次数、环境与判定算法；统计过程不可隐含可选分支，原始采样须留存。真实商业收益还需上线后度量，不能以测试通过代替价值兑现。</p>
+<h2 id="overview-h5">使用方法</h2>
+<p>建议先阅读 01、02，再用 05 走通一个真实需求。评审通过后，用 06 建立团队模板，并将 03 的一致性检查和 04 的执行证据要求接入日常工具。</p>
+<p>HTML 与 Markdown 来自同一批内容；HTML 无网络依赖，可以直接在浏览器打开，默认显示研发流程。研发流程使用弧线和环形箭头呈现开发、测试两个并行循环，明细表格可展开查看。打印按钮打印全部章节并展开明细。修改 Markdown 后，在本目录执行 <code>python3 build_html.py</code> 重新生成 HTML。</p>
+<p>流程图同时提供 <a href="assets/development-lifecycle.svg">独立 SVG 大图</a>，可放大、嵌入演示或随 Markdown 分享；HTML 已内嵌该图，单独复制 HTML 仍可显示。图形源为 <code>build_diagram.py</code>，运行 HTML 构建时会自动更新。</p>
+<p>配套检查：<code>python3 validate_artifacts.py</code>。示例用例收集：<code>python3 -m unittest discover -s examples -p &#x27;test_*.py&#x27; -v</code>。未配置真实系统适配器时，示例代码明确报告 SKIP，不能视为产品验证通过。</p>
+<h2 id="overview-h6">参考与方法来源</h2>
+<ul><li><a href="https://agilealliance.org/glossary/atdd/" target="_blank" rel="noopener noreferrer">Agile Alliance：ATDD</a>：验收测试前置，以及业务、开发、测试共同澄清需求的思想。</li><li><a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener noreferrer">Cucumber：Gherkin Reference</a>：Given / When / Then 结构、场景模板及参数展开机制。</li></ul>
+<p>严格无可选分支、三层组织方式及最终一对一映射，是本次对齐确定的工程规则，不宣称为上述资料的强制标准。</p></section>
+<section class="panel" id="process" role="tabpanel" aria-labelledby="tab-process" tabindex="0"><h1 id="process-h1">01 · 研发流程规范</h1>
+<h2 id="process-h2">1. 目标与运行方式</h2>
+<p>将“需求是什么、怎样判定实现正确”提前形成明确契约，使开发和测试能够并行工作。开发无须等待测试团队交付正式代码用例；测试也无须从已实现的行为反推需求。双方使用同一版本的语义基线、设计契约和测试数据定义。</p>
+<p>建议以可交付的需求切片为单位推进，不要求整个项目完成全部设计后才开始编码。单个切片必须满足自己的阶段门禁；共享接口变更需完成影响分析。</p>
+<p><strong>设计方案完成后即可提前试写代码；最终 TDD 语义用例确定并形成基线后，才正式开始研发 TDD loop，并开始计算本规范的正式编码周期。</strong> 两个时点不同，不能把“允许试写”误解为“已经进入正式 TDD”。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">时点与状态</th><th scope="col">可进行的工作</th><th scope="col">代码和证据如何处理</th><th scope="col">周期口径</th></tr></thead><tbody><tr><td>技术方案完成，最终 TDD 语义尚未确定</td><td>拉草稿分支、做原型、验证接口、试写实现；并行完善语义用例</td><td>草稿仅为候选实现，可复用、修改、重写或弃用；不形成正式验收结论</td><td>不计入正式编码周期；探索工时与总交付耗时单独保留</td></tr><tr><td>当前需求切片的最终 TDD 语义基线确定</td><td>记录基线版本和起始时间 t0；开发与测试进入正式契约驱动循环</td><td>按最终契约逐条检查草稿，符合者择用，不符合者修正或弃用；重新取得正式证据</td><td>正式研发 TDD loop 开始，正式编码周期从 t0 计时</td></tr><tr><td>正式循环完成</td><td>提供满足当前契约的产品构建及开发验证证据，记录 t1</td><td>所有适用用例的实际结果明确，未解决项不能被隐藏</td><td>正式编码周期为 t1−t0；汇合验收与发布另记时间</td></tr></tbody></table></div>
+<p>提前试写是可选路径，不是新增的必经门禁；不必为无价值的原型耗时。草稿不得反过来决定最终验收标准。草稿复用后已经通过的行为，不需要人为破坏来制造红灯，但必须证明检查能检错，并按最终基线重新验证。基线变更记录新版本与返工，不重置 t0 来隐藏已经发生的正式工作。汇合验证发现缺陷并重新打开开发轨时，t1 更新为修复后最终满足退出条件的时刻，保留原里程碑记录。</p>
+<h3 id="process-h3">研发全流程：语义契约驱动的双循环</h3>
+<figure class="lifecycle-figure"><div class="diagram-toolbar"><span>研发全流程 · 双循环视图</span><a href="assets/development-lifecycle.svg" target="_blank" rel="noopener">打开独立大图 ↗</a></div><div class="diagram-scroll" tabindex="0" role="region" aria-label="研发流程图，可横向滚动"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1580" width="1280" height="1580" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+<title id="lifecycle-title">语义契约驱动的研发双循环</title>
+<desc id="lifecycle-desc">需求分析输出需求文档和 ATDD，系统需求输出系统需求文档和 BDD，技术设计输出设计方案和 TDD。设计方案完成即可沿琥珀色虚线拉草稿分支提前试写，不计正式编码周期；最终 TDD 语义确定后逐条核验草稿，可用则择用，不适用则弃用。共同评审形成最终语义基线 t0 后，开发的红绿重构循环和测试的编写核验修正循环并行启动。测试正式代码用例反馈开发。产品构建与正式用例在真实系统汇合验证，失败回对应轨道，阻塞不计通过。ATDD 和 BDD 以直接证据分层验收后交付，价值反馈及契约变更回到需求澄清与重新基线化。TDD 语义用例与正式代码实例一对一。</desc>
+<defs>
+  <radialGradient id="loop-glow"><stop offset="0" stop-color="#ffffff"/><stop offset=".72" stop-color="#f5f9f9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gate-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#205a67"/><stop offset="1" stop-color="#173d4b"/></linearGradient>
+
+</defs><g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<path d="M0 0 H1280 V1580 H0 Z" fill="#fff"/>
+<text x="80" y="62" text-anchor="start" font-size="30" fill="#193a49" font-weight="700" >从语义契约，到可信交付</text>
+<text x="80" y="95" text-anchor="start" font-size="16" fill="#617986" font-weight="400" >需求逐层明确 · 开发测试并行 · 执行证据汇合</text>
+<text x="1190" y="65" text-anchor="end" font-size="11" fill="#617986" font-weight="600" letter-spacing="1.6">SEMANTIC-DRIVEN DELIVERY</text>
+<path d="M1186 1390 C1250 1390 1250 1540 1080 1540 C800 1540 30 1540 30 1490 C30 1190 30 535 30 305 C30 220 55 201 104 201" fill="none" stroke="#8261b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" stroke-dasharray="7 9"/>
+<path d="M104.0,201.0 L92.00,206.00 L92.00,196.00 Z" fill="#8261b6" opacity="0.65"/>
+<text x="590" y="1516" text-anchor="middle" font-size="15" fill="#8261b6" font-weight="500" >价值反馈 / 契约变更 → 影响分析 → 重新基线化</text>
+<text x="80" y="133" text-anchor="start" font-size="13" fill="#178b82" font-weight="650" >01   定义可验收的契约</text>
+<circle cx="180" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="180" cy="210" r="62" fill="#e5f4ef"/>
+<text x="180" y="201" text-anchor="middle" font-size="14" fill="#178b82" font-weight="700" letter-spacing="1">ATDD</text>
+<text x="180" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >需求分析</text>
+<text x="180" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >需求文档 + 业务验收</text>
+<circle cx="470" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="470" cy="210" r="62" fill="#eaf2fb"/>
+<text x="470" y="201" text-anchor="middle" font-size="14" fill="#548fc4" font-weight="700" letter-spacing="1">BDD</text>
+<text x="470" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >系统需求</text>
+<text x="470" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >系统需求文档 + 行为用例</text>
+<circle cx="760" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="760" cy="210" r="62" fill="#f0ebf7"/>
+<text x="760" y="201" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="700" letter-spacing="1">DESIGN</text>
+<text x="760" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >技术设计</text>
+<text x="760" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >设计方案 + TDD 语义草案</text>
+<circle cx="1090" cy="210" r="70" fill="#f7fafa"/>
+<circle cx="1090" cy="210" r="62" fill="#e9f1f1"/>
+<text x="1090" y="201" text-anchor="middle" font-size="14" fill="#193a49" font-weight="700" letter-spacing="1">TDD / t0</text>
+<text x="1090" y="229" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >最终基线</text>
+<text x="1090" y="302" text-anchor="middle" font-size="15" fill="#617986" font-weight="400" >TDD 语义最终确定 · 开始计时</text>
+<path d="M252 202 C298 162 351 162 395 202" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M395.0,202.0 L382.76,197.63 L389.48,190.23 Z" fill="#178b82" opacity="1"/>
+<path d="M542 202 C588 162 641 162 685 202" fill="none" stroke="#548fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M685.0,202.0 L672.76,197.63 L679.48,190.23 Z" fill="#548fc4" opacity="1"/>
+<path d="M832 202 C890 151 957 151 1015 202" fill="none" stroke="#8261b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1015.0,202.0 L1002.69,197.83 L1009.29,190.32 Z" fill="#8261b6" opacity="1"/>
+<text x="325" y="162" text-anchor="middle" font-size="13" fill="#178b82" font-weight="500" >两轮生成 BDD</text>
+<text x="615" y="162" text-anchor="middle" font-size="13" fill="#548fc4" font-weight="500" >设计承接行为</text>
+<text x="924" y="154" text-anchor="middle" font-size="13" fill="#8261b6" font-weight="500" >两轮 TDD · 合并溯源</text>
+<text x="80" y="346" text-anchor="start" font-size="13" fill="#ba8527" font-weight="650" >可选探索 / 正式编码周期之外</text>
+<path d="M760 321 C760 365 690 365 643 396" fill="none" stroke="#ba8527" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M643.0,396.0 L650.26,385.22 L655.77,393.57 Z" fill="#ba8527" opacity="1"/>
+<text x="800" y="364" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >设计方案完成即可</text>
+<ellipse cx="460" cy="405" rx="180" ry="55" fill="#fcf3df" stroke="#d3b475" stroke-width="1.5" stroke-dasharray="6 7"/>
+<text x="460" y="399" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >草稿分支 · 提前试写</text>
+<text x="460" y="427" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="400" >不计正式编码周期 · 不作为正式验收</text>
+<path d="M280 405 C250 395 230 395 208 405" fill="none" stroke="#ba8527" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M208.0,405.0 L216.86,395.48 L220.99,404.59 Z" fill="#ba8527" opacity="1"/>
+<text x="140" y="400" text-anchor="middle" font-size="17" fill="#ba8527" font-weight="550" >归档 / 弃用</text>
+<text x="140" y="423" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >不适用的草稿</text>
+<path d="M400 462 C350 520 260 565 315 663" fill="none" stroke="#ba8527" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M315.0,663.0 L304.77,654.98 L313.49,650.09 Z" fill="#ba8527" opacity="1"/>
+<text x="180" y="546" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >最终基线确定后</text>
+<text x="180" y="570" text-anchor="middle" font-size="14" fill="#ba8527" font-weight="550" >逐条核验，再择用</text>
+<path d="M1090 321 C1180 383 1160 490 1090 511" fill="none" stroke="#9ab2bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<g transform="translate(0 190)">
+<path d="M1090 321 C1090 393 790 393 654 393" fill="none" stroke="#9ab2bb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M654.0,393.0 L666.00,388.00 L666.00,398.00 Z" fill="#9ab2bb" opacity="1"/>
+<circle cx="640" cy="393" r="7" fill="#178b82"/>
+<path d="M629 396 C540 415 340 400 340 464" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M340.0,464.0 L335.00,452.00 L345.00,452.00 Z" fill="#178b82" opacity="1"/>
+<path d="M650 398 C750 420 940 400 940 464" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M940.0,464.0 L935.00,452.00 L945.00,452.00 Z" fill="#178b82" opacity="1"/>
+<text x="640" y="356" text-anchor="middle" font-size="19" fill="#193a49" font-weight="650" >t0：最终 TDD 基线确定，正式 loop 开始</text>
+<text x="640" y="378" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >正式编码周期从这里开始 · 不等待正式代码用例</text>
+<text x="80" y="433" text-anchor="start" font-size="13" fill="#178b82" font-weight="650" >02   并行迭代，逐条验收</text>
+<circle cx="340" cy="700" r="228" fill="url(#loop-glow)"/>
+<circle cx="340" cy="700" r="166" fill="none" stroke="#e7eeee" stroke-width="2"/>
+<path d="M399.49,545.03 A166,166 0 0 1 504.38,723.10" fill="none" stroke="#cf5970" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M501.88,740.93 L490.23,716.06 L519.93,720.24 Z" fill="#cf5970"/>
+<path d="M444.47,829.01 A166,166 0 0 1 237.80,830.81" fill="none" stroke="#239777" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M223.62,819.73 L250.98,822.07 L232.51,845.71 Z" fill="#239777"/>
+<path d="M176.04,725.97 A166,166 0 0 1 277.82,546.09" fill="none" stroke="#548fc4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M294.50,539.34 L278.80,561.87 L267.56,534.05 Z" fill="#548fc4"/>
+<circle cx="340.0" cy="534.0" r="57" fill="#ffffff"/>
+<circle cx="340.0" cy="534.0" r="52" fill="#fbeaf0"/>
+<text x="340.0" y="517.0" text-anchor="middle" font-size="12" fill="#cf5970" font-weight="700" letter-spacing="1">RED</text>
+<text x="340.0" y="540.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >建立检查</text>
+<text x="340.0" y="562.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >观察预期失败</text>
+<circle cx="483.76" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="483.76" cy="783.0" r="52" fill="#e4f4eb"/>
+<text x="483.76" y="766.0" text-anchor="middle" font-size="12" fill="#239777" font-weight="700" letter-spacing="1">GREEN</text>
+<text x="483.76" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >最小实现</text>
+<text x="483.76" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >执行检查变绿</text>
+<circle cx="196.24" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="196.24" cy="783.0" r="52" fill="#e9f1fb"/>
+<text x="196.24" y="766.0" text-anchor="middle" font-size="12" fill="#548fc4" font-weight="700" letter-spacing="1">REFACTOR</text>
+<text x="196.24" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >重构回归</text>
+<text x="196.24" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >保持契约通过</text>
+<text x="340" y="693" text-anchor="middle" font-size="27" fill="#193a49" font-weight="700" >开发 AI loop</text>
+<text x="340" y="723" text-anchor="middle" font-size="16" fill="#617986" font-weight="400" >语义契约驱动产品实现</text>
+<text x="340" y="751" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >每条用例独立推进</text>
+<circle cx="940" cy="700" r="228" fill="url(#loop-glow)"/>
+<circle cx="940" cy="700" r="166" fill="none" stroke="#e7eeee" stroke-width="2"/>
+<path d="M999.49,545.03 A166,166 0 0 1 1104.38,723.10" fill="none" stroke="#ba8527" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1101.88,740.93 L1090.23,716.06 L1119.93,720.24 Z" fill="#ba8527"/>
+<path d="M1044.47,829.01 A166,166 0 0 1 837.80,830.81" fill="none" stroke="#8261b6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M823.62,819.73 L850.98,822.07 L832.51,845.71 Z" fill="#8261b6"/>
+<path d="M776.04,725.97 A166,166 0 0 1 877.82,546.09" fill="none" stroke="#178b82" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M894.50,539.34 L878.80,561.87 L867.56,534.05 Z" fill="#178b82"/>
+<circle cx="940.0" cy="534.0" r="57" fill="#ffffff"/>
+<circle cx="940.0" cy="534.0" r="52" fill="#fcf3df"/>
+<text x="940.0" y="517.0" text-anchor="middle" font-size="12" fill="#ba8527" font-weight="700" letter-spacing="1">CODE</text>
+<text x="940.0" y="540.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >逐条编码</text>
+<text x="940.0" y="562.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >独立实例 1 : 1</text>
+<circle cx="1083.76" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="1083.76" cy="783.0" r="52" fill="#f0ebf8"/>
+<text x="1083.76" y="766.0" text-anchor="middle" font-size="12" fill="#8261b6" font-weight="700" letter-spacing="1">VERIFY</text>
+<text x="1083.76" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >核验质量</text>
+<text x="1083.76" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >断言 + 负向对照</text>
+<circle cx="796.24" cy="783.0" r="57" fill="#ffffff"/>
+<circle cx="796.24" cy="783.0" r="52" fill="#e5f4ef"/>
+<text x="796.24" y="766.0" text-anchor="middle" font-size="12" fill="#178b82" font-weight="700" letter-spacing="1">IMPROVE</text>
+<text x="796.24" y="789.0" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650" >修正用例</text>
+<text x="796.24" y="811.0" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >保持语义契约</text>
+<text x="940" y="693" text-anchor="middle" font-size="27" fill="#193a49" font-weight="700" >测试 AI loop</text>
+<text x="940" y="723" text-anchor="middle" font-size="16" fill="#617986" font-weight="400" >语义契约驱动代码用例</text>
+<text x="940" y="751" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >每条用例独立推进</text>
+<path d="M766 678 C710 633 573 633 514 676" fill="none" stroke="#8261b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M514.0,676.0 L520.75,664.89 L526.64,672.97 Z" fill="#8261b6" opacity="1"/>
+<text x="640" y="608" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="650" >正式代码用例</text>
+<text x="640" y="631" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >就绪即反馈开发执行</text>
+<text x="340" y="910" text-anchor="middle" font-size="16" fill="#178b82" font-weight="600" >t1：开发轨完成 · 构建与验证证据</text>
+<text x="940" y="910" text-anchor="middle" font-size="16" fill="#8261b6" font-weight="600" >代码用例 + 映射 + 核验记录</text>
+<text x="940" y="936" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >系统未就绪：仅完成契约核验</text>
+<path d="M340 925 C340 987 456 990 496 1020" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M496.0,1020.0 L483.40,1016.80 L489.40,1008.80 Z" fill="#178b82" opacity="1"/>
+<path d="M940 952 C940 990 827 994 784 1020" fill="none" stroke="#8261b6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M784.0,1020.0 L791.68,1009.51 L796.86,1018.07 Z" fill="#8261b6" opacity="1"/>
+<text x="640" y="964" text-anchor="middle" font-size="13" fill="#178b82" font-weight="650" >03   用真实执行证据汇合</text>
+<ellipse cx="640" cy="1050" rx="150" ry="65" fill="url(#gate-fill)"/>
+<text x="640" y="1039" text-anchor="middle" font-size="24" fill="#fff" font-weight="650" >真实系统汇合验证</text>
+<text x="640" y="1071" text-anchor="middle" font-size="15" fill="#cbe7e5" font-weight="400" >产品构建 × 正式代码用例</text>
+<text x="640" y="1143" text-anchor="middle" font-size="13" fill="#617986" font-weight="400" >BLOCKED / SKIP 不计为通过</text>
+<path d="M495 1068 C264 1161 96 999 105 805 C110 665 170 543 278 534" fill="none" stroke="#cf5970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M278.0,534.0 L266.46,539.98 L265.63,530.01 Z" fill="#cf5970" opacity="1"/>
+<text x="245" y="1112" text-anchor="middle" font-size="14" fill="#cf5970" font-weight="500" >实现缺陷 → 开发修复</text>
+<path d="M785 1068 C1020 1137 1210 991 1180 810 C1170 610 1090 535 1002 534" fill="none" stroke="#8261b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="7 9"/>
+<path d="M1002.0,534.0 L1014.06,529.14 L1013.94,539.14 Z" fill="#8261b6" opacity="1"/>
+<text x="1060" y="1112" text-anchor="middle" font-size="14" fill="#8261b6" font-weight="500" >用例问题 → 测试修正</text>
+<path d="M776 1081 C811 1100 816 1146 827 1170" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M827.0,1170.0 L817.45,1161.17 L826.55,1157.01 Z" fill="#178b82" opacity="1"/>
+<circle cx="885" cy="1200" r="65" fill="#e6f4ef"/>
+<text x="885" y="1195" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >分层验收</text>
+<text x="885" y="1220" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550" >直接验证</text>
+<text x="885" y="1293" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >ATDD / BDD 直接证据</text>
+<path d="M953 1189 C985 1162 1018 1162 1050 1189" fill="none" stroke="#178b82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M1050.0,1189.0 L1037.60,1185.08 L1044.05,1177.44 Z" fill="#178b82" opacity="1"/>
+<circle cx="1120" cy="1200" r="65" fill="#e9f0fa"/>
+<text x="1120" y="1195" text-anchor="middle" font-size="21" fill="#193a49" font-weight="650" >交付反馈</text>
+<text x="1120" y="1220" text-anchor="middle" font-size="14" fill="#548fc4" font-weight="550" >价值观察</text>
+<text x="1120" y="1293" text-anchor="middle" font-size="14" fill="#617986" font-weight="400" >BVT + 约定完整验收</text>
+<text x="125" y="1202" text-anchor="start" font-size="19" fill="#193a49" font-weight="650" >一条 TDD 语义用例</text>
+<text x="125" y="1232" text-anchor="start" font-size="19" fill="#178b82" font-weight="650" >↔ 一个独立代码测试实例</text>
+<text x="125" y="1263" text-anchor="start" font-size="14" fill="#617986" font-weight="400" >输入确定 · 路径确定 · 条件全部满足</text>
+<text x="80" y="1372" text-anchor="start" font-size="13" fill="#617986" font-weight="400" >正式编码周期 = t1 − t0；琥珀虚线：可选草稿；红紫虚线：失败与变更回流。</text>
+</g></g></svg>
+</div><figcaption>语义契约驱动的研发全流程：需求逐层明确，开发与测试双循环并行，真实系统汇合验收。窄屏可横向滑动，或打开独立大图。</figcaption></figure>
+<p>读图顺序：从上方的需求与契约向下进入两个并行循环，再汇合到真实系统验证、分层验收和交付。实线表示正式推进及资产交付；琥珀色虚线表示可选的提前试写、草稿择用或弃用；红紫色虚线表示失败或变更回流。正式编码周期从最终 TDD 语义基线确定开始。</p>
+<ul><li><strong>前段确定契约</strong>：需求分析输出需求文档与 ATDD；系统需求输出系统需求文档与 BDD；技术设计先形成设计方案并允许草稿试写，最终 TDD 语义用例随后完成评审并形成基线。草稿阶段与正式开发阶段分开记录。</li><li><strong>开发循环</strong>：建立检查并观察预期失败（Red）→ 最小实现使检查通过（Green）→ 重构和回归保持通过（Refactor）。逐条推进，留下实际执行证据。</li><li><strong>测试循环</strong>：逐条编写唯一代码实例 → 核验断言和检错能力 → 修正代码用例、保持语义契约。正式用例就绪即反馈开发，不必等待全部用例写完。</li><li><strong>汇合与反馈</strong>：产品构建和正式代码用例必须在真实系统上汇合验证。实现缺陷回开发，用例问题回测试；契约问题回相应层级澄清、评审并重新基线化。阻塞和跳过均不计为通过。</li><li><strong>分层验收与交付</strong>：ATDD、BDD 保留相应范围的直接验证证据，结合 BVT 与约定完整验收完成交付；价值观察和新的需求变化进入下一轮。</li></ul>
+<p>图中的开发循环采用业界常见的 Red–Green–Refactor 表达方式；测试并行循环及语义基线是本文约定的流程设计。<a href="https://martinfowler.com/bliki/TestDrivenDevelopment.html" target="_blank" rel="noopener noreferrer">Martin Fowler：Test Driven Development</a></p>
+<p>说明：并行分轨与失败回流是研发协作流程，不是单条语义用例中的可选执行分支。每条用例仍必须固定输入、路径和全部验收条件。已有行为首次执行即通过时，按第 04 章核验检查的检错能力，不为制造红灯而破坏产品。</p>
+<h2 id="process-h4">2. 阶段、产出与门禁</h2>
+<p>ATDD→BDD 与 BDD→TDD 均执行“两轮生成 → 差异处理 → 双向溯源 → 必要决策 → 唯一基线”。BDD 第一轮依据 ATDD、第二轮依据需求与系统需求文档；TDD 第一轮依据 BDD 并参考设计、第二轮依据设计文档。第二轮独立形成候选后再与第一轮对比；两轮必须使用同一输入快照。完整操作与未溯源分类见第 03 章。</p>
+<details>
+<summary>展开各阶段的输入、产出与退出条件</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">阶段</th><th scope="col">必备输入</th><th scope="col">必备产出</th><th scope="col">退出条件</th></tr></thead><tbody><tr><td>需求分析</td><td>业务问题、目标用户、现有事实与约束</td><td>需求文档、ATDD 用例、待决事项</td><td>范围和非目标明确；验收场景无分支；价值口径和业务预期经确认</td></tr><tr><td>系统需求</td><td>已确认需求与 ATDD、系统需求草稿、适用公共约束</td><td>两轮 BDD 工作集、差异及溯源记录、系统需求文档、唯一 BDD 用例集</td><td>上层覆盖与文档覆盖均检查；未溯源候选已分类，影响本切片的缺口和必要决策已关闭；不能强挂 ATDD 或编造上层依据</td></tr><tr><td>技术方案形成</td><td>系统需求与 BDD</td><td>技术方案、接口与数据契约、TDD 语义草案、可观察方案</td><td>方案已可供试写探索；此时不要求最终 TDD 语义已经定稿，不视为正式 loop 开始</td></tr><tr><td>可选草稿试写</td><td>已形成的设计方案</td><td>隔离草稿分支、原型、探索记录</td><td>可随时停止或弃用；保留假设与发现，返回设计及语义澄清；不阻塞语义评审</td></tr><tr><td>最终 TDD 语义定稿</td><td>同版本设计、BDD、系统要求、参数边界清单、探索反馈</td><td>两轮 TDD 工作集、差异及溯源记录、唯一最终 TDD 用例集</td><td>行为与设计覆盖均检查；符合 38 条适用标准；未溯源候选、疑似过度设计及冲突有明确处置，无阻塞当前切片的未决预期</td></tr><tr><td>语义基线</td><td>评审后的文档、用例及关联</td><td>不可变版本、内容摘要、责任人、测试数据版本</td><td>产品或需求负责人确认目标；设计确认实现约束；开发和测试确认可执行、可判定</td></tr><tr><td>开发轨</td><td>语义基线、技术设计</td><td>产品代码、开发验证脚本、逐条执行证据</td><td>每条适用用例有真实执行结果；代码完成相应回归；未解决项透明可见</td></tr><tr><td>测试轨</td><td>同一语义基线、接口契约、样本</td><td>一对一代码用例、映射表、质量核验记录</td><td>映射完整；断言覆盖全部条件；负向对照有效；真实系统执行状态明确</td></tr><tr><td>汇合验证</td><td>可部署构建、正式代码用例、相同基线</td><td>执行报告、缺陷及处理记录、覆盖报告</td><td>正式代码用例在目标构建运行；无未处置失败、阻塞、缺失或失效证据</td></tr><tr><td>分层验收</td><td>汇合结果、ATDD/BDD 验证计划</td><td>业务与系统验收记录、发布决策</td><td>上层关键行为有直接证据；BVT 与完整回归范围明确；风险与例外有显式决策</td></tr></tbody></table></div>
+</details>
+<p>文档可以按模板合并管理，但输入、产出及门禁信息不能因此省略。待决项不允许以“由 AI 自行处理”关闭。</p>
+<h2 id="process-h5">3. 角色责任</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">事项</th><th scope="col">主要负责</th><th scope="col">必须参与或确认</th></tr></thead><tbody><tr><td>需求、价值及 ATDD</td><td>产品或需求负责人</td><td>开发、测试、系统分析</td></tr><tr><td>系统行为与 BDD</td><td>系统分析负责人</td><td>产品、设计、开发、测试</td></tr><tr><td>技术方案与 TDD 语义用例</td><td>技术设计负责人，开发与测试共同编制</td><td>系统分析、相关模块负责人</td></tr><tr><td>产品实现和开发 loop</td><td>开发负责人</td><td>AI 可执行，开发对结果负责</td></tr><tr><td>正式代码用例与质量核验</td><td>测试负责人</td><td>开发提供可测试接口与环境支持</td></tr><tr><td>语义变更</td><td>对应层级内容负责人</td><td>所有受影响的开发、测试和上层负责人</td></tr><tr><td>发布与例外决策</td><td>团队指定的交付负责人</td><td>需求、技术、测试负责人</td></tr></tbody></table></div>
+<p>角色可以由同一人兼任，但期望结果的确认与代码测试的自检必须保留不同审查视角。不能让同一段生成逻辑同时决定预期、产生实现并以自身推断证明正确。</p>
+<h2 id="process-h6">4. 开发、测试如何并行</h2>
+<p>上方双循环展示并行关系。下表补充各时间点双方的工作与共享依赖。</p>
+<details>
+<summary>展开开发与测试的并行协作明细</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">时间点</th><th scope="col">开发轨</th><th scope="col">测试轨</th><th scope="col">共享依赖</th></tr></thead><tbody><tr><td>方案完成、基线未定</td><td>可选拉草稿分支试写，不计正式编码周期</td><td>可准备样本、脚手架，参与语义澄清；不宣称正式验收通过</td><td>当前方案和显式待决项；草稿假设随时可修订</td></tr><tr><td>最终 TDD 基线确定</td><td>记录 t0，建立正式检查；核验草稿后择用或弃用</td><td>按全部适用标准核验语义，开始正式一对一代码用例编写与核验</td><td>同一基线、接口、样本、状态定义</td></tr><tr><td>系统尚未完整</td><td>用模块、接口、浏览器等实际工具逐步建立红绿循环</td><td>编写脚本、测试适配器；用受控替身验证测试逻辑</td><td>已确认的接口契约；未实现项明确标记</td></tr><tr><td>首个可运行切片</td><td>提供构建、运行方法和可观察入口</td><td>接入真实构建，核验与替身假设的差异</td><td>构建版本、环境与数据清单</td></tr><tr><td>正式用例交付</td><td>执行正式用例，修复契约违例</td><td>提交脚本、映射、证据和缺陷</td><td>用例、代码与系统版本一致</td></tr><tr><td>回归与验收</td><td>验证修复未破坏其他行为</td><td>执行 BVT、受影响回归及约定完整验收</td><td>同一报告口径</td></tr></tbody></table></div>
+</details>
+<p>开发临时验证脚本和测试正式用例是不同资产。临时脚本可引用语义 ID 产生开发证据，但不登记为第二条正式代码映射。确需将临时脚本纳入正式资产时，测试负责人审核后替换映射；旧资产归档或明确保留为辅助检查。</p>
+<p>开发可以先于正式脚本完成实现，但“开发已完成”与“最终验收通过”必须分开记录。测试脚本尚未在真实系统运行时，不允许宣布功能已完成正式验收。</p>
+<h2 id="process-h7">5. 系统不存在时，测试能确认什么</h2>
+<p>可以确认：输入数据匹配语义、步骤忠实实现契约、断言覆盖预期、失败能够被检测、代码能收集、依赖及配置正确。</p>
+<p>不能确认：真实接口实现符合契约、真实权限和存储正确、真实异步流程完成、真实前端展示正确。此类结论必须等待目标系统执行。</p>
+<p>测试应输出“契约核验通过，真实系统验证待执行”，而非简单的“测试通过”。接口或预期缺失时反馈具体待决项；不能通过读取当前实现来擅自确定预期。</p>
+<h2 id="process-h8">6. 变更与缺陷回流</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">发现的问题</th><th scope="col">处理方式</th><th scope="col">必须更新</th></tr></thead><tbody><tr><td>输入、步骤或结果存在可选分支</td><td>暂停该用例验收；构造不同场景并拆分</td><td>新用例 ID、旧用例退役关系、映射与覆盖</td></tr><tr><td>预期缺失或含糊</td><td>提交对应层级负责人澄清</td><td>文档、语义版本、受影响关联</td></tr><tr><td>实现与已确认契约不符</td><td>作为产品缺陷修复</td><td>产品代码与新的执行证据</td></tr><tr><td>代码用例遗漏或错误</td><td>修正测试，重新核验质量并执行</td><td>测试代码、映射版本、证据</td></tr><tr><td>契约本身需要改变</td><td>先完成变更决策，再同步实现与测试</td><td>语义基线、设计、代码、影响清单</td></tr><tr><td>环境或依赖不满足</td><td>标记 BLOCKED，处理环境</td><td>环境记录与重新执行结果</td></tr><tr><td>下层候选无法关联上层</td><td>AI 检查关联遗漏、上层缺口、公共约束及疑似超范围；涉及新行为、范围或设计取舍时提交负责人确认</td><td>具体来源、缺失依据、候选状态、责任人决策及最终关联；未解决项不进入基线</td></tr></tbody></table></div>
+<p>变更必须说明原因、影响范围、旧新版本与责任人。受影响旧证据标记失效，不能继续用于当前版本验收。未受影响证据是否可复用，必须有明确的依赖分析和版本兼容结论。</p>
+<h2 id="process-h9">7. BVT、回归与交付</h2>
+<p>BVT 是构建验证测试的选择标签，不是另一种映射关系，也不是额外复制的一套代码用例。它优先覆盖核心业务链路、关键依赖和高风险阻断点。</p>
+<p>每次构建执行 BVT；变更执行受影响回归；正式交付执行约定范围的完整验收。BVT 全通过不等于全部需求通过。任何发布豁免都需有显式范围、风险、责任人和补验安排，报告仍保留真实失败或未验证状态。</p>
+<h2 id="process-h10">8. 试点与度量</h2>
+<p>建议选择一个边界清晰、有界面、接口和持久化行为的需求切片，按完整流程试点，再扩大范围。首轮不预设效率提升百分比，先记录基线。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">指标</th><th scope="col">定义或用途</th></tr></thead><tbody><tr><td>语义完整率</td><td>字段和无分支检查通过的有效用例数 / 有效用例总数</td></tr><tr><td>一对一完整率</td><td>有唯一有效代码实例映射的最终 TDD 用例数 / 最终 TDD 用例总数</td></tr><tr><td>场景覆盖率</td><td>已登记有效场景数 / 已确认场景域内应覆盖场景数；分母未确定时不得报告 100%</td></tr><tr><td>真实验证完成率</td><td>当前版本已得到 PASS 或 FAIL 的用例数 / 当前应执行数；SKIP、BLOCKED 不算已验证</td></tr><tr><td>真实通过率</td><td>当前版本 PASS 数 / 当前应执行数；不能从分母移除未执行项</td></tr><tr><td>测试检错能力</td><td>已设置负向对照中被正确检出的数量与未检出明细</td></tr><tr><td>协作效率</td><td>等待时间、语义返工、测试返工及缺陷回流次数</td></tr><tr><td>正式编码周期</td><td>t1−t0；t0 为当前切片最终 TDD 语义基线确定时刻，t1 为开发轨退出条件满足时刻</td></tr><tr><td>草稿探索投入</td><td>方案完成至 t0 的试写工时及草稿处置；单独记录，不计入正式编码周期</td></tr><tr><td>总交付耗时</td><td>从需求启动至约定交付完成，包含探索、等待、正式编码和验收，不能用正式编码周期替代</td></tr><tr><td>价值达成</td><td>按需求中定义的业务口径，在约定观察窗口度量</td></tr></tbody></table></div>
+<p>质量门禁与效率指标分开：用例数量增加、AI 自报完成率上升，均不能独立证明质量或交付效率改善。</p></section>
+<section class="panel" id="standard" role="tabpanel" aria-labelledby="tab-standard" tabindex="0"><h1 id="standard-h1">02 · 语义级用例编写标准</h1>
+<h2 id="standard-h2">1. 什么样的语义用例才合格</h2>
+<p><strong>合格用例必须让不同的执行者，在同一契约与环境下，明确知道：用什么身份和数据、从什么状态开始、按什么顺序操作、到哪里观察、依据什么条件判定，以及怎样清理和复现。执行者不需要补需求、猜步骤、选分支或自行定义成功。</strong></p>
+<p>原子性只是其中一个维度。仅把“TXT 或 PDF”拆成两条，仍然不能解决身份不明、步骤缺失、存储行为未定义、结果无法判定等问题。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">维度</th><th scope="col">必须回答的问题</th><th scope="col">标准编号</th></tr></thead><tbody><tr><td>目标与边界</td><td>这条在验收什么行为？依据是什么？概念是否唯一？</td><td>G-01～G-04</td></tr><tr><td>输入</td><td>谁在什么状态、配置和依赖下，使用哪一组确定数据？</td><td>I-01～I-08</td></tr><tr><td>过程</td><td>从哪个入口，按什么顺序，执行几次，等待多久？</td><td>P-01～P-06</td></tr><tr><td>输出</td><td>哪些可观察结果必须同时成立？怎样精确比较？</td><td>O-01～O-08</td></tr><tr><td>观察与证据</td><td>去哪里取得事实？预期是否独立？结果不足时怎样处理？</td><td>V-01～V-04</td></tr><tr><td>隔离与复现</td><td>能否独立运行、恢复环境、重现依赖和保留失败？</td><td>R-01～R-04</td></tr><tr><td>追踪与交付</td><td>用例身份、版本、引用和正式代码映射是否明确？</td><td>M-01～M-04</td></tr></tbody></table></div>
+<p>共 <strong>38 条标准</strong>。按七个维度分表，每条占一行，横向对照“必须—禁止—正例—反例—判定方法”。正反例默认是该条规则对应的<strong>局部写法</strong>，不代表片段已经是一条完整用例；第 10 节给出完整写法。</p>
+<p>本文沿用文件上传教学场景。示例中的接口、存储、1024 字节上限等均为示例假设，不是实际产品事实。没有确认的要求不能因为出现在示例里就被纳入产品验收。</p>
+<p>所有层级都适用无可选分支、明确输入、明确过程、明确结果和证据要求；描述的技术深度与层级一致。ATDD 明确用户可观察结果，BDD 明确系统规则，最终 TDD 明确可直接执行的验收契约。最终 TDD 与正式代码测试实例严格一对一。</p>
+<h2 id="standard-h3">2. 目标与边界标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="G-01" id="standard-rule-g-01"><td>G-01 · 写出明确的验收命题</td><td>标题和目的共同明确对象、确定场景、待验证行为；读者能回答“本条通过说明了什么”。</td><td>只写模块名、任务名或泛化目标，如“文件功能测试”“验证上传是否正常”。</td><td class="rule-positive">标题“1024 字节 TXT 上传后原文件完整持久化”；目的“验证上限大小的合法 TXT 被接受，原文件及关联元数据在响应返回时已经保存完整”。</td><td class="rule-negative">标题“上传测试”；目的“测试文件管理功能正常”。</td><td>无法从标题和目的识别一个具体行为命题，则不合格；命题可以包含共同定义该行为成功的多个条件。</td></tr><tr data-rule="G-02" id="standard-rule-g-02"><td>G-02 · 一个场景、一个行为命题，允许联合验收</td><td>每条用例固定一个输入场景和一个验收命题；共同定义同次行为成功的多个条件以 AND 关系保留。</td><td>混合不同输入、身份、状态、独立功能或可选结果；也不能把证明同一行为必需的证据机械拆成只有一个 assert 的用例。</td><td class="rule-positive">“以 A1 身份上传固定 TXT 一次；同时核验返回 201、对象字节完整、元数据关联正确。”三个条件共同定义该次上传持久化成功。</td><td class="rule-negative">“上传 TXT 或 PDF，再测试删除和分享；任一文件上传成功即可。”包含输入选择、独立功能以及 OR 验收。</td><td>拆开后如果得到不同的场景或独立功能，应拆分；如果只得到证明同一行为的证据片段，可联合保留。ATDD、BDD 向下细化不等于在上层保留执行分支。</td></tr><tr data-rule="G-03" id="standard-rule-g-03"><td>G-03 · 预期有确认依据，技术深度符合层级</td><td>行为和验收标准引用已确认的需求或设计条目及版本；补充场景说明依据；具体存储和接口细节放在明确这些决策的层级。</td><td>从现有实现反推需求、由 AI 发明存储架构、给没有设计依据的用例写入技术承诺。</td><td class="rule-positive">“ATDD：用户在文件库查看准确文本；BDD：成功时原文件已持久化且归属正确；TDD：依据 DES-UP@1，读取对象键 files/{tenant_id}/{file_id}/original 校验原始字节。”</td><td class="rule-negative">“需求只说可以查看上传内容，因此必须存入某个指定数据库并额外同步到对象存储。”没有确认依据。</td><td>每项约束必须能定位来源；未知设计进入待决清单。上层不写未定架构，下层不遗漏已定的系统行为。</td></tr><tr data-rule="G-04" id="standard-rule-g-04"><td>G-04 · 对象与术语只有一种解释</td><td>明确页面、角色、资源、状态和“内容”等术语的含义；同一概念全篇使用同一名称，并指向稳定标识。</td><td>使用“另一个界面”“对应内容”“相关用户”“正常状态”等需要猜测的称呼。</td><td class="rule-positive">“在 /files 文件库打开 file_id 等于本次上传响应 file_id 的条目；‘内容’指正文区域的 UTF-8 文本，不含文件名和工具栏。”</td><td class="rule-negative">“去另一个页面看看对应内容是否正常。”</td><td>两个执行者会选择不同页面、对象或解释不同结果时，该写法不合格。</td></tr></tbody></table></div>
+<h2 id="standard-h4">3. 输入标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="I-01" id="standard-rule-i-01"><td>I-01 · 主体、身份与权限固定</td><td>写明操作者、租户、角色、授权范围和登录状态；授权是待测条件时还要说明资源归属。</td><td>用“一个用户”“管理员或普通用户”“用能访问的账号”代替确定身份。</td><td class="rule-positive">“主体 tenant-A/user-A1，角色 uploader；已登录，具有租户 A 的文件上传权限；输入文件归属租户 A。”</td><td class="rule-negative">“使用有权限的用户上传；失败就换管理员账号。”</td><td>执行前能核验身份和权限，无须试出哪个账号能成功。不同权限场景分别建立用例。</td></tr><tr data-rule="I-02" id="standard-rule-i-02"><td>I-02 · 初始状态与已有数据明确</td><td>列出影响行为的资源初态、已有记录、状态、数量及关系，并说明怎样建立和核验。</td><td>依赖“测试环境应该是空的”“上次已经上传过”等未核实状态。</td><td class="rule-positive">“新建本次 run_id 命名空间；通过观察接口确认对象数=0、元数据数=0，文件库加载完成后条目数=0。”</td><td class="rule-negative">“环境里没有文件，直接开始上传。”没有建立及核验方式。</td><td>前置条件必须可构造、可核验；前置不成立时报告阻塞，不能换成另一个初始场景继续执行。</td></tr><tr data-rule="I-03" id="standard-rule-i-03"><td>I-03 · 环境、配置和默认值可解析</td><td>固定影响结果的环境版本及配置。每个相关配置明确给定值或引用不可变配置快照；省略参数与使用默认值必须写清。</td><td>写“默认配置”“当前环境”“按系统设置”，却不固定其版本和实际含义。</td><td class="rule-positive">“ENV-UP@1：上限=1024 字节，解析模式=同步，界面语言=zh-CN，时区=UTC；未提交 overwrite 字段，按 API-UP@1 的固定默认值 false 处理。”</td><td class="rule-negative">“用当前默认配置上传，覆盖选项按系统默认。”</td><td>执行前能展开相关配置；环境漂移会改变结果但未被记录时，不合格。未提供、null、空串和 false 不得混同。</td></tr><tr data-rule="I-04" id="standard-rule-i-04"><td>I-04 · 参数组合完整且唯一</td><td>列出该场景所有影响行为的请求参数及固定值。每个需覆盖的参数组合是独立用例；必验组合不能由 AI 抽选。</td><td>只列单个参数取值却省略其他维度；在同一条中写“任选组合”“mode 取 sync 或 async”。</td><td class="rule-positive">“本条输入固定为 format=txt、mode=sync、overwrite=false；另一个组合 format=txt、mode=async、overwrite=false 另建 ID。”这里是参数化 API 的局部教学示例。</td><td class="rule-negative">“format 支持 txt、pdf，mode 支持 sync、async，任选一种组合验证。”</td><td>一条用例只能展开成一个参数向量。有限确认域的组合覆盖单独登记；无效组合有拒绝规则时也独立登记。参数化编写可以复用，最终实例必须独立。</td></tr><tr data-rule="I-05" id="standard-rule-i-05"><td>I-05 · 测试样本可唯一还原</td><td>固定样本的名称、位置、版本或摘要，以及影响行为的类型、编码、大小和内容；也可使用完整确定的构造规则。</td><td>写“一个正常文件”“随便找一份 PDF”“随机生成适量数据”。</td><td class="rule-positive">“txt-1024.txt：UTF-8，无 BOM，ASCII 文本 Acceptance sample TXT 后接 LF，再接 1002 个字符 x；总长 1024 字节；SHA-256 见本章完整用例。”</td><td class="rule-negative">“准备一个约 1 KB 的 TXT，内容随意。”</td><td>固定业务样本能取得相同字节，或按唯一确定规则还原相同内容；运行隔离标识等动态部分只能按 I-07 生成，不能用“语义等价”任意替换业务输入。样本引用缺失、可被无版本覆盖则不合格。</td></tr><tr data-rule="I-06" id="standard-rule-i-06"><td>I-06 · 边界值、单位和比较关系明确</td><td>明确单位、精度、包含关系和本条的唯一具体值。每个边界与需覆盖的邻界值分别建立用例。</td><td>写“刚好很大”“1 KB 左右”“最小、最大、超大都测一下”，或混用 KB、KiB、字节。</td><td class="rule-positive">“上限 L=1024 字节，规则为 size≤L；本条 size=1024 字节，预期接受。size=1023 和 size=1025 各有独立 ID。”</td><td class="rule-negative">“上传 1K 左右文件，验证边界。”</td><td>值能直接代入规则获得唯一预期。连续域先确认等价类和边界代表域，不能声称有限样本穷尽全部输入，也不能自行削减已确认组合。</td></tr><tr data-rule="I-07" id="standard-rule-i-07"><td>I-07 · 动态值的生成与绑定规则固定</td><td>对 run_id、file_id、时间戳等动态值，明确生成或捕获来源、格式、唯一性范围，以及后续使用关系。</td><td>手工挑一个看起来正确的 ID、使用最近一条记录、随意采用“当前时间”，却不定义其语义。</td><td class="rule-positive">“run_id 由测试驱动生成 UUIDv4，仅用于隔离并写入证据；file_id 仅捕获本次唯一上传响应的 body.file_id，后续对象读取全部使用该值。”</td><td class="rule-negative">“上传后取数据库最新文件进行验证。”</td><td>值本身可以随运行改变，来源和关联谓词必须唯一；动态值不得改变权限、路径或预期场景。</td></tr><tr data-rule="I-08" id="standard-rule-i-08"><td>I-08 · 依赖与故障条件可以确定触发</td><td>明确依赖就绪条件；异常场景写明故障对象、注入位置、触发次数、持续时间或撤销条件，并核验注入已生效。</td><td>依赖随机失败，写“网络不稳定时”“存储可能不可用”作为可执行前置。</td><td class="rule-positive">“在隔离环境对本次 original 对象的下一次写入注入落盘前失败，触发恰好 1 次；确认注入器已就绪后上传一次，清理阶段撤销。”</td><td class="rule-negative">“上传期间尝试断网，遇到错误就验证失败流程。”</td><td>无需等待运气或修改输入才能进入目标路径；注入不生效时不能把成功场景结果当作该故障用例通过。</td></tr></tbody></table></div>
+<h2 id="standard-h5">4. 过程标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="P-01" id="standard-rule-p-01"><td>P-01 · 动作入口、对象和操作明确</td><td>每个动作包含确定的执行主体、入口、目标对象和操作。入口必须与待验收范围一致。</td><td>写“执行上传”“检查一下系统”，却不说明是前端、接口还是模块入口。</td><td class="rule-positive">“A1 在上传页文件选择器选择固定样本，点击上传按钮 1 次；捕获该动作对应的 POST /api/files 请求响应。”</td><td class="rule-negative">“调用任意上传方式完成文件上传。”</td><td>可以直接翻译成工具动作，不需要执行者选择入口；UI 场景不能换成 API 上传代替。</td></tr><tr data-rule="P-02" id="standard-rule-p-02"><td>P-02 · 整条过程没有可选路径</td><td>由确定前置和输入选定唯一操作路径；未符合预期时结束判定或报告阻塞。</td><td>在用例中写“如果 A 则 B，否则 C”“失败后换一种方式”“页面没有按钮就调用 API”。</td><td class="rule-positive">“以已确定的 B1 身份请求 A1 文件内容一次，读取完整拒绝响应。”</td><td class="rule-negative">“有权限就查看文件，没有权限就验证提示；页面打不开则用接口查看。”</td><td>执行者无须根据现场结果选择另一套业务步骤。框架的断言失败终止、异常报告及固定清理不属于可选业务路径。</td></tr><tr data-rule="P-03" id="standard-rule-p-03"><td>P-03 · 顺序、次数和触发点明确</td><td>写清动作顺序、次数、测量起点和观察时点；准备动作、目标动作、观察动作要能区分。</td><td>用“反复操作”“上传之后某个时候检查”“同时进行”掩盖顺序与次数。</td><td class="rule-positive">“①确认初态；②提交上传请求恰好 1 次；③收到同步响应后读取原对象；④读取同一 file_id 的元数据。”</td><td class="rule-negative">“多上传几次，再看看数据库和页面。”</td><td>动作序列、次数及对象绑定可重现。需验证并发时，固定参与者数量、屏障和触发规则，不能由执行者临场决定。</td></tr><tr data-rule="P-04" id="standard-rule-p-04"><td>P-04 · 等待同一谓词，有固定截止</td><td>涉及异步结果时，固定观察起点、周期、截止时间、成功谓词和超时结论；重复观察必须始终针对同一事实。</td><td>无限等待、任意延长截止、超时后降低标准、等待期间切换操作路径。</td><td class="rule-positive">“打开文件库并发起加载后，每 100ms 观察同一 file_id 条目，截止 5s；必须可见，超时判 FAIL；不再次上传。”</td><td class="rule-negative">“等到内容出现为止，没出现就再上传一次。”</td><td>等待是已固定的观察算法，不是可选业务分支。同步行为也要明确完成点，如‘201 响应返回时持久化已完成’。</td></tr><tr data-rule="P-05" id="standard-rule-p-05"><td>P-05 · 重试是明确行为，不能是补救选择</td><td>需要验收重试、幂等时，将次数、间隔、同一业务键及故障序列写成固定过程；不验证重试的用例明确目标动作只执行一次。</td><td>以“失败则重试直到通过”掩盖首次失败；把测试框架自动重跑当作业务成功证据。</td><td class="rule-positive">“幂等场景：使用固定业务键 K1 提交相同请求恰好 2 次，间隔 100ms，分别保留响应；最终记录数必须为 1。”这是一次确定的幂等实验。</td><td class="rule-negative">“上传失败就自动重试，最终成功即可。”</td><td>重试序列本身是提前确定的被测行为；不同重试配置和故障序列分别建例，不从实际结果临时选择。</td></tr><tr data-rule="P-06" id="standard-rule-p-06"><td>P-06 · 观察不代替实现、不修补被测结果</td><td>区分合法的数据准备与目标行为产生的结果；目标动作后通过约定观察入口读取事实，不能先修改事实再验收。</td><td>手工补对象、插入成功记录、修改状态为 READY、用本地样本伪装系统内容来让用例通过。</td><td class="rule-positive">“目标上传完成后，通过存储只读入口读取实际对象，并与独立输入字节比较。”</td><td class="rule-negative">“发现上传没有写入对象，测试脚本先补写对象，再校验文件存在。”</td><td>将目标实现删除时，测试必须能发现对应违例；准备和观察不能帮系统完成待验收的业务职责。</td></tr></tbody></table></div>
+<h2 id="standard-h6">5. 输出与验收标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="O-01" id="standard-rule-o-01"><td>O-01 · 返回结果唯一且与输入绑定</td><td>为确定场景写明唯一的状态码、错误码或业务结果，不按实际响应临时选择预期。</td><td>“200 或 201 均可”“成功失败都可以”“只要没有崩溃就算通过”。</td><td class="rule-positive">“合法同步上传：HTTP 状态必须为 201；本条不接受 200、202。”</td><td class="rule-negative">“状态为 200、201、202 中任意一个即可。”</td><td>结果只能套用本条提前定义的判定谓词。不同业务模式导致不同响应时，按确定输入分别建例。</td></tr><tr data-rule="O-02" id="standard-rule-o-02"><td>O-02 · 内容、结构与比较方式精确</td><td>规定相关字段的名称、类型和值；说明数组顺序、数量、空值、文本编码及比较方法。允许的规范化必须由契约提前定义。</td><td>只写“内容正确”“大致一致”；自动忽略顺序、大小写或空白来迎合输出。</td><td class="rule-positive">“正文文本与夹具 expected_text 逐字符相等，保留 LF 和尾部字符；不做 trim、不做大小写转换。元数据 size 为整数 1024，不接受字符串‘1024’。”</td><td class="rule-negative">“页面看起来有上传内容即可；空格和换行差一点没关系。”</td><td>能写出稳定的比较操作；未确认的容差或文本归一化不得由 AI 添加。</td></tr><tr data-rule="O-03" id="standard-rule-o-03"><td>O-03 · 持久化结果写清‘什么、哪里、何时’</td><td>涉及保存时，明确保存对象、逻辑或物理位置、定位关系、完整性条件和完成时点，描述深度符合层级。</td><td>以“保存成功”代替持久化约束，或仅用接口成功推定实际保存。</td><td class="rule-positive">“最终 TDD：201 响应返回时，命名空间内对象键 files/tenant-A/{本次 file_id}/original 存在，读取字节与输入完全一致；元数据在同一 file_id 下关联该键。”</td><td class="rule-negative">“上传成功后数据应该已经保存，具体位置由 AI 查找。”</td><td>观察者知道读哪个存储对象、何时读取及怎样验证完整；逻辑存储承诺和具体实现决策不得混淆。</td></tr><tr data-rule="O-04" id="standard-rule-o-04"><td>O-04 · 状态变化、数量与关联关系明确</td><td>列出构成目标行为成功的状态变化、记录数量和对象归属，并与前置状态关联。</td><td>只校验返回字段，忽略该行为已确认的状态和数据变化；以“有记录”代替正确数量与归属。</td><td class="rule-positive">“元数据状态为 READY，tenant_id=tenant-A；记录按本次 file_id 定位，object_key 指向本次原文件，而不是其他文件。”</td><td class="rule-negative">“数据库里能查到任意一条 READY 记录就通过。”</td><td>结果能关联回本次动作，且所有已确认的状态变化均有条件覆盖。不同独立功能的状态变化不能因此并入同一用例。</td></tr><tr data-rule="O-05" id="standard-rule-o-05"><td>O-05 · 无副作用要求必须可观察、有边界</td><td>拒绝或故障场景写明禁止产生的具体结果、观察范围、时间点或窗口；不能只写一条失败消息。</td><td>使用“没有任何问题”“永远不会留下数据”等不可穷尽表述；不限定范围地比较全系统计数。</td><td class="rule-positive">“超限拒绝响应返回后，本次隔离命名空间对象数=0、元数据数=0；文件库完成加载后条目数=0。该设计中拒绝路径无后台写入任务。”</td><td class="rule-negative">“超限时报错即可；确认系统没有任何副作用。”</td><td>每项禁止行为都能在确认的模型与观察范围内被检测。若存在异步残留风险，应由设计确定相应观察窗口与证据；不能声称有限观察证明永远不会发生。</td></tr><tr data-rule="O-06" id="standard-rule-o-06"><td>O-06 · 时间、性能与容差用固定谓词表达</td><td>定义测量对象、起止点、单位、负载、样本数、统计算法与阈值中适用的项；度量方法必须在执行前固定。</td><td>“很快”“基本稳定”“性能可以接受”；观察后才调整阈值或挑选有利样本。</td><td class="rule-positive">“在 PERF-ENV@1 固定负载下预热 20 次，再顺序采样 100 次同一确定请求；耗时由客户端发送至完整响应接收的单调时钟差得到，单位 ms；升序排列第 95 个值必须≤500ms，100 次状态均为 201。”这是一个固定性能实验的局部规格。</td><td class="rule-negative">“请求大部分时候很快，偶尔慢一点也算正常。”</td><td>阈值是一个固定判定谓词，不是可选结果分支；重复采样不得改变输入场景或挑选样本，不同负载配置分别建例。</td></tr><tr data-rule="O-07" id="standard-rule-o-07"><td>O-07 · 验收条件编号、齐全、全部同时满足</td><td>将构成同一行为成功的条件编号为 C1…Cn，写明整体 PASS 的唯一规则为全部成立；每项能单独定位失败原因。</td><td>只验证最容易的条件；把“可验证其中一项”当作完整验收；留下未解释的“等等”。</td><td class="rule-positive">“C1=201 且 ID 非空；C2=原文件字节完整；C3=元数据字段及关联全部匹配。PASS=C1 AND C2 AND C3，任一不成立均 FAIL。”</td><td class="rule-negative">“返回成功、文件存在、页面显示等满足一项就算上传成功。”</td><td>每项承诺均有条件，每个条件都有代码断言或证据谓词；联合条件不能遗漏，也不能藏入任选关系。</td></tr><tr data-rule="O-08" id="standard-rule-o-08"><td>O-08 · 错误反馈的对象、内容与披露范围明确</td><td>异常用例明确向哪个主体、哪个界面或接口给出何种错误，以及按需求不能暴露的内容。</td><td>只写“提示失败”；允许根据实现临时选择错误消息；忽略已确认的敏感数据披露限制。</td><td class="rule-positive">“B1 请求 A1 文件内容，必须返回 HTTP 404，完整业务响应体仅为 {\&quot;code\&quot;:\&quot;NOT_FOUND\&quot;}，不包含文件文本和元数据。”</td><td class="rule-negative">“未授权时返回失败信息即可；同时带出文件内容也不影响错误码判定。”</td><td>错误本身是需要被准确验收的系统行为；错误场景可以得到测试 PASS，但必须满足其全部拒绝及无副作用条件。</td></tr></tbody></table></div>
+<h2 id="standard-h7">6. 观察与证据标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="V-01" id="standard-rule-v-01"><td>V-01 · 每个条件有确定观察位置和证据</td><td>为每个 C 编号指定事实读取位置、对象定位、观察时间及需要保留的实际值或证据。</td><td>以“AI 判断已经实现”“日志里写了成功”“应该能看到”代替实际观察。</td><td class="rule-positive">“C2 从本次 file_id 的原对象只读入口取实际字节，记录对象键、实际大小与摘要，以及逐字节比较结果；与输入样本摘要共同存档。”</td><td class="rule-negative">“代码中有保存函数，因此文件保存验收通过。”</td><td>能够定位事实而不靠推测。截图证明界面事实，不能证明截图中不可见的数据库事务或原文件完整性。</td></tr><tr data-rule="V-02" id="standard-rule-v-02"><td>V-02 · 预期独立于被测输出</td><td>预期来自已确认规则、独立固定夹具或独立计算，并在观察输出前确定。</td><td>把实际输出复制成期望值、使用同一待测转换逻辑同时生成答案和预期、选择能匹配输出的夹具。</td><td class="rule-positive">“上传前固定夹具 expected_text；执行后读取界面正文，与该固定值比较。”</td><td class="rule-negative">“先读取页面正文，把它保存为 expected_text，再检查正文等于 expected_text。”</td><td>目标实现错误时，预期不会跟着一起错误；这是检错能力的前提，仍需适用的负向对照证明检查能失败。</td></tr><tr data-rule="V-03" id="standard-rule-v-03"><td>V-03 · 证据覆盖验收命题的实际范围</td><td>用户界面、接口、模块和端到端命题分别取得对应范围的证据；上层验收保留直接观察。</td><td>用存储通过替代 UI 显示通过，用子用例数量或通过率直接推导完整业务链路通过。</td><td class="rule-positive">“ATDD 要求文件库可见，最终 TDD 执行真实前端上传、打开文件库并核验正文；接口和存储结果作为细化证据另行关联。”</td><td class="rule-negative">“上传 API 返回 201，所以另一页面显示内容的 ATDD 也通过。”</td><td>证据中确实发生了待验收范围内的动作和观察；Mock、自检与真实系统执行分别记账。</td></tr><tr data-rule="V-04" id="standard-rule-v-04"><td>V-04 · 不足以判定时不得制造 PASS</td><td>区分产品违反预期、观察环境不可用、尚未执行及证据过期；缺少必要观察时保持未验证状态并写明原因。</td><td>忽略无法读取的条件、把 SKIP/BLOCKED 当作通过、根据已有部分证据推断剩余条件通过。</td><td class="rule-positive">“C1 已观察到 201；存储观察凭据不可用，C2/C3 未验证；本条 BLOCKED，不报告 PASS。若已确证对象缺失，则应 FAIL 并保留该失败。”</td><td class="rule-negative">“接口成功了，数据库暂时连不上，所以默认剩余条件通过。”</td><td>只有全部必要条件有有效证据且成立，才能 PASS；已观察的真实失败不能被后续阻塞隐藏。</td></tr></tbody></table></div>
+<h2 id="standard-h8">7. 隔离与复现标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="R-01" id="standard-rule-r-01"><td>R-01 · 能独立准备、独立执行</td><td>由本条用例或带版本的公共夹具建立前置；命名空间、资源和运行上下文能与其他用例区分。</td><td>依赖上一条用例的残留数据、固定执行顺序、共享未隔离对象或“先跑一遍别的用例”。</td><td class="rule-positive">“本条创建自己的 run_id；权限拒绝场景通过本条固定准备步骤建立 A1 文件，再以 B1 执行目标读取。”</td><td class="rule-negative">“先执行上传成功用例，下一条直接使用它留下来的文件 ID。”</td><td>单独执行、换序执行均可建立同一语义前置；重复业务动作若本身是目标场景，须在本条明确声明。</td></tr><tr data-rule="R-02" id="standard-rule-r-02"><td>R-02 · 清理范围、恢复目标和失败处理明确</td><td>列出本次资源、故障注入、配置与会话的清理或恢复动作，以及恢复核验；无论验收成功还是失败都执行既定清理。</td><td>只写“清理环境”、删除他人数据、遗留注入状态、吞掉清理失败。</td><td class="rule-positive">“撤销本次写入故障；删除 run_id 下的对象及元数据；关闭本次浏览器会话；确认命名空间计数恢复为 0。失败时报告清理异常并隔离受污染环境。”</td><td class="rule-negative">“通过后删一下文件，失败时留着不管；下次继续使用相同目录。”</td><td>清理是固定生命周期动作，不是新增可选验收路径；清理不能覆盖原始失败，也不能让污染环境继续产生可信结论。</td></tr><tr data-rule="R-03" id="standard-rule-r-03"><td>R-03 · 外部依赖与不确定因素有控制策略</td><td>说明外部服务、时钟、模型等影响结果的条件如何固定或记录；确实无法逐字节固定时，预先定义稳定评价输入与唯一判定方法。</td><td>依赖持续变化的在线内容却不记录快照，认为“设了随机种子就一定相同”，或让 AI 临场主观评价“质量不错”。</td><td class="rule-positive">“内容转换测试使用已归档的外部响应快照 EXT-RESP@1；真实依赖联调作为另一条用例，记录依赖版本与实际响应。需要固定时间的规则使用 CLOCK@1，而非本机当前日期。”</td><td class="rule-negative">“随便调用外部接口获取最新数据，输出大致合理就算通过。”</td><td>能说明何种条件下结论可重现、何种证据仅适用于本次运行；固定替身不能替代真实依赖验收。</td></tr><tr data-rule="R-04" id="standard-rule-r-04"><td>R-04 · 失败可以重放，重跑不能洗掉失败</td><td>保存展开输入、夹具摘要、构建、环境、动态值绑定和动作证据；每次尝试单独编号，复跑关联原始失败。</td><td>只保留最后一次成功、覆盖失败输入、自动重试后把整轮标为一次无失败 PASS。</td><td class="rule-positive">“run-001 保留超时事实；修复后执行 run-002，使用相同语义版本和固定样本，记录新的构建及通过证据；原失败记录继续保留。”</td><td class="rule-negative">“不断重跑直到成功，仅导出最后一份绿色报告。”</td><td>审阅者能根据记录重建原场景并区分修复后的结果；历史失败不会因后续通过而消失。</td></tr></tbody></table></div>
+<h2 id="standard-h9">8. 追踪与交付标准</h2>
+<div class="table-wrap standards-table" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">标准</th><th scope="col">必须</th><th scope="col">禁止</th><th scope="col">正例</th><th scope="col">反例</th><th scope="col">判定方法</th></tr></thead><tbody><tr data-rule="M-01" id="standard-rule-m-01"><td>M-01 · 身份、来源和版本稳定可追踪</td><td>用例具有稳定 ID、层级、版本、确认状态、负责人及需求来源；关联上层时注明细化、补充或直接验证关系。契约变更产生新版本并分析影响。</td><td>用相同 ID 和版本静默覆盖输入或预期，用已过期证据支持新契约，补充场景却没有需求或设计依据。</td><td class="rule-positive">“TDD-UP-002@1，细化 BDD-UP-001@1，依据 REQ-UP@1 与 DES-UP@1；改变 size 或状态码后更新版本和摘要，并重新核验受影响映射与证据。”</td><td class="rule-negative">“仍叫用例 002、仍为 v1，但偷偷把预期 201 改成 200，继续引用旧通过报告。”</td><td>任一执行结果都能回到当时的明确语义内容；拆分为不同场景时创建新 ID，不能复用旧 ID 指代另一场景。</td></tr><tr data-rule="M-02" id="standard-rule-m-02"><td>M-02 · 可展开成完整记录，没有待猜的占位</td><td>正文自包含，或通过带版本、可访问的引用展开成完整记录；正式基线前消除本用例的关键待决项与占位符。</td><td>写“同上”“详见最新接口”“视实际情况”“待补充”，让 AI 在执行时补齐。</td><td class="rule-positive">“引用 EX-ENV@1 和 fixtures.json@1，并在执行记录中保存展开配置与样本摘要；字节和预期均能在执行前获得。”</td><td class="rule-negative">“按最新接口文档调用，期望结果由开发实现后再定。”</td><td>另一位执行者只凭已登记材料即可得到完整输入、路径、结果及观察规则；材料不可访问时不具备执行条件。</td></tr><tr data-rule="M-03" id="standard-rule-m-03"><td>M-03 · 最终 TDD 与正式代码实例一对一</td><td>在正式代码交付前，每条最终 TDD 登记唯一可独立收集、选择、执行及报告的代码实例；每个 C 条件关联相应断言或证据谓词。</td><td>一个代码实例循环多个参数组合后只报一个结果；一个 TDD 登记多个正式入口；有映射名但框架无法实际收集。</td><td class="rule-positive">“TXT 上限用例绑定 test_002_txt_1024_persist，PDF 上限用例绑定 test_004_pdf_1024_persist；公共 persist 辅助方法可共享，各实例独立报告。”</td><td class="rule-negative">“test_upload 内循环 TXT、PDF、三个边界，最后只报告 test_upload 通过。”</td><td>以独立测试实例计数，不以文件、函数生成模板或 assert 数量计数。语义基线阶段允许映射待编写，状态必须明确；这不阻塞已具备契约的开发工作。</td></tr><tr data-rule="M-04" id="standard-rule-m-04"><td>M-04 · 适用项有结论，不适用有依据</td><td>按用例实际行为逐项判断标准适用性；不能简单删除不好写的字段。不适用项记录理由及依据，新增义务不得凭空推断。</td><td>用“无”“不涉及”批量跳过时间、存储、权限或副作用；为表格填满而强加需求没有的行为。</td><td class="rule-positive">“本条是同步只读格式转换：持久化 O-03 不适用，依据 DES-CONVERT@1 不写存储；输出内容 O-02 与输入未被修改的副作用条件仍适用。”</td><td class="rule-negative">“上传成功用例的存储、清理、时间要求全部填‘不适用’，因为尚未设计。”</td><td>未决不等于不适用；所有适用项都须满足，所有排除项须有可审查依据。格式校验通过不能替代这个判断。</td></tr></tbody></table></div>
+<h2 id="standard-h10">9. 把标准变成实际写作顺序</h2>
+<p>按以下顺序填写，可以避免写完一句“操作成功”后才补关键定义：</p>
+<ol><li><strong>写命题</strong>：用 G-01～G-04 明确对象、场景、来源和层级边界。</li><li><strong>定输入</strong>：用 I-01～I-08 固定主体、初态、配置、参数、样本、边界、动态值和适用的故障条件。</li><li><strong>排过程</strong>：用 P-01～P-06 写入口、步骤、次数、等待和观察；消除所有临场选择。</li><li><strong>列结果</strong>：用 O-01～O-08 写 C1…Cn，包括返回、内容、持久化、状态和适用副作用；明确全部 AND。</li><li><strong>绑证据</strong>：用 V-01～V-04 将每个条件绑定到实际观察与独立预期，定义证据不足时的状态。</li><li><strong>保复现</strong>：用 R-01～R-04 补全隔离、准备、清理、依赖控制及失败重放信息。</li><li><strong>定交付</strong>：用 M-01～M-04 确认版本、引用、适用性；代码就绪后完成唯一映射和断言关联。</li></ol>
+<p><strong>单条合格与集合完整是两件事</strong>：一条 TXT 用例满足全部标准，仍不能证明 PDF、边界或权限场景已经覆盖。集合完整性按已确认参数域、需求关系及第 03 章检查；不能用单条写得好代替场景覆盖。</p>
+<h2 id="standard-h11">10. 两条完整写法示范</h2>
+<p>下列记录是第 05 章现有教学场景的写作展开，展示输入、过程、输出和证据怎样放在同一条记录中，不新增另一条正式映射。全部为示例状态，不是实际产品基线或真实执行报告。</p>
+<h3 id="standard-h12">完整正例 A · 上限 TXT 上传完整持久化</h3>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>身份
+  ID：TDD-UP-002；语义版本：1；层级：最终 TDD。
+  状态：ILLUSTRATIVE；未接入真实产品。
+  标题：1024 字节 TXT 上传后原文件完整持久化。
+  来源：REQ-UP@1、DES-UP@1；细化 BDD-UP-001@1。
+  目的：证明合法上限 TXT 在同步上传完成时，原文件和元数据已经完整保存。
+  负责人：教学示例未指定；真实采用前必须填写并完成评审。
+
+输入与前置
+  环境：EX-ENV@1；UTC；上传上限 1024 字节；同步保存和文本处理。
+  作用域：独立 run_id 命名空间；由测试驱动生成 UUIDv4，写入执行证据。
+  主体：tenant-A/user-A1；已登录，具有本租户上传权限。
+  初态：本命名空间对象数=0，元数据数=0；由适配器 counts() 实读核验。
+  依赖：对象写入、元数据写入及文本解析可用；本条不注入故障。
+  入口：POST /api/files；请求由认证会话确定租户。
+  参数 filename：txt-1024.txt。
+  参数 content_base64：下述固定字节的 RFC 4648 标准 Base64 编码，无换行。
+  样本位置：examples/fixtures/txt-1024.txt。
+  样本构造：ASCII 字节 Acceptance sample TXT，接 1 个 LF，再接 1002 个 x。
+  样本编码：UTF-8，无 BOM；总长 1024 字节。
+  样本 SHA-256：ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e。
+  仅提交上述两个业务字段，不提交其他业务参数。
+
+过程
+  S1：建立隔离上下文，核验身份、配置、依赖、初态、样本大小和摘要。
+  S2：以上述身份和请求参数提交上传恰好 1 次；记录请求和完整响应。
+  S3：记录本次响应 body.file_id，后续定位全部使用该值，不选取最新记录。
+  S4：响应返回后读取 files/tenant-A/{file_id}/original 的真实对象字节。
+  S5：按同一 file_id 读取真实元数据的六字段契约投影。
+  本条不重试、不切换入口、不补写数据。
+
+输出与联合验收
+  C1：HTTP 状态=201；body.file_id 为非空字符串，指向本次创建的文件。
+      观察：S2 的实际响应；证据：响应状态、响应体和捕获的 file_id。
+  C2：S4 读到的原对象字节与固定输入逐字节相等。
+      观察：真实对象存储；证据：对象键、实际大小和摘要、比较结果。
+  C3：S5 的契约投影同时满足：
+      tenant_id=&quot;tenant-A&quot;；filename=&quot;txt-1024.txt&quot;；size 为整数 1024；
+      sha256 等于上述固定摘要；status=&quot;READY&quot;；
+      object_key=&quot;files/tenant-A/{本次 file_id}/original&quot;。
+      观察：真实元数据；证据：六字段实际值及逐字段比较结果。
+  完成时点：201 响应返回时，C2/C3 规定的持久化状态已经成立。
+  判定：C1、C2、C3 必须全部成立；已证实任一违例即 FAIL。
+  必要前置或观察能力缺失时记录 BLOCKED，不将未观察条件计为通过。
+
+隔离、清理与追踪
+  固定清理：删除本次命名空间对象和元数据，关闭本次会话，核验计数恢复为 0。
+  无论原始结果如何均清理；清理失败单独记录，不覆盖原结果。
+  执行记录：保存 run_id、语义摘要、代码版本、构建、环境、展开输入和逐 C 证据。
+  唯一正式代码实例：test_upload_contract.UploadContractTests.test_002_txt_1024_persist。
+  映射状态：已编写，未接入真实系统；当前无真实 PASS。
+  不适用项：本条无异步业务等待、无故障注入、无性能阈值验收；均依据同步正常上传设计。</code></pre></div>
+<p>它没有只写“成功”，而是将输入字节、请求、动作次数、保存位置、关联关系、观察证据和清理都固定下来。三个条件共同定义一次上传持久化的成功，因此仍是一条原子用例。</p>
+<h3 id="standard-h13">完整正例 B · 超限 TXT 在前端被拒绝且无残留</h3>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>身份
+  ID：TDD-UP-005；语义版本：1；层级：最终 TDD；状态：ILLUSTRATIVE。
+  标题：1025 字节 TXT 超限上传在前端被拒绝且无残留。
+  来源：REQ-UP@1、DES-UP@1；细化 BDD-UP-005@1；直接验证 ATDD-UP-003@1。
+  目的：证明超限输入得到确定错误反馈，不产生本次文件数据和可见条目。
+  负责人：教学示例未指定；真实采用前填写并评审。
+
+输入与前置
+  环境：EX-ENV@1；上限 L=1024 字节，规则为 size≤L 接受；UTC，zh-CN。
+  主体：tenant-A/user-A1；已登录且有上传权限。
+  隔离：新建并记录本次 run_id；对象数=0、元数据数=0。
+  依赖：存储与解析可用；不注入故障。超限拒绝路径不创建后台写入任务。
+  文件：examples/fixtures/txt-1025.txt；UTF-8，无 BOM，1025 字节。
+  字节构造：ASCII 字节 Acceptance sample TXT，接 LF，再接 1003 个 x。
+  SHA-256：a46187ee0d51473c9907bafeb568beb7b1859de2f3b24363c3f8d408f6e1d2ef。
+
+过程
+  S1：准备隔离上下文，核验身份、上限配置、空存储和样本摘要。
+  S2：A1 在真实上传页选择该样本，点击上传按钮恰好 1 次。
+  S3：捕获该次动作对应的上传响应；读取可见错误提示的业务错误标识。
+  S4：响应返回后实读本次命名空间对象数、元数据数。
+  S5：打开真实 /files 文件库，等待本次加载完成，读取本命名空间条目数。
+  UI 观察策略：从各自观察动作开始，每 100ms 检查同一谓词，截止 5s；
+  目标提示或加载完成未在截止内出现即 FAIL；不再次上传，不更换文件。
+
+输出与联合验收
+  C1：HTTP 状态=413，完整业务响应体严格等于 {&quot;code&quot;:&quot;FILE_TOO_LARGE&quot;}。
+      证据：同次上传的实际响应；不得使用其他请求响应。
+  C2：真实前端可见错误提示的业务错误标识=FILE_TOO_LARGE。
+      证据：提示元素可见性、实际业务标识及截图；不能只从 API 推断 UI。
+  C3：对象数=0、元数据数=0、完成加载的文件库条目数=0。
+      证据：S4 实际计数及 S5 真实页面计数；作用域均为本次命名空间。
+  判定：C1 AND C2 AND C3；该次业务请求被拒绝，但测试满足全部条件即 PASS。
+  环境前置或必要观察能力缺失时 BLOCKED；已观察真实违例则保留 FAIL。
+
+隔离、清理与追踪
+  固定清理：关闭本次浏览器会话；核验无残留，清除本次命名空间资源。
+  如发现残留，先保存 C3 失败证据再清理；清理不能把原始失败改为通过。
+  记录：run_id、固定输入、语义版本、构建、适配器版本及全部逐条件证据。
+  唯一正式代码实例：test_upload_contract.UploadContractTests.test_005_txt_oversize。
+  映射状态：已编写，未接入真实系统；当前无真实 PASS。
+  不适用项：无后台任务等待、无故障注入、无性能阈值；按本拒绝路径设计确定。</code></pre></div>
+<p>这是一个完整的负向场景。“负向场景”是正确编写的测试，和本章用于说明不合格写法的“反例”含义不同。</p>
+<h3 id="standard-h14">完整反例及修正方向</h3>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>使用一个用户，按默认配置上传 TXT 或 PDF。
+成功后去另一个页面看内容；失败则重试，或者换接口上传。
+状态码是 200 或 201 都可以，数据大概一致即可。
+数据库暂时查不到也算通过，可能是异步延迟。</code></pre></div>
+<p>该记录同时违反 G-04、I-01、I-03、I-05、P-01、P-02、P-04、P-05、O-01、O-02、O-03 和 V-04。<strong>仅拆成 TXT、PDF 两条仍不合格</strong>；还必须固定身份、配置、样本、入口、时序、唯一预期、存储承诺、观察位置及未验证状态。</p>
+<h2 id="standard-h15">11. 使用这份标准作出明确结论</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">结论</th><th scope="col">条件</th><th scope="col">后续动作</th></tr></thead><tbody><tr><td>编写合格，可进入语义评审</td><td>38 条标准已作适用性判断；所有适用项满足；每条材料可完整展开</td><td>核对业务正确性与集合覆盖，确认语义基线</td></tr><tr><td>编写不合格</td><td>存在适用标准违例，例如身份不明、缺步骤、预期可选、没有证据入口</td><td>按标准 ID 返回具体问题及对应反例，修订后重审</td></tr><tr><td>尚未具备执行条件</td><td>已有明确契约，但真实环境、适配器或权限缺失</td><td>保持未验证状态；可继续独立的开发或测试编写</td></tr><tr><td>代码交付合格</td><td>语义契约满足要求，唯一代码实例存在，全部 C 有检查，质量核验已完成</td><td>在指定真实构建执行，记录结果</td></tr><tr><td>功能验收通过</td><td>当前版本的全部必要条件均有真实有效证据且成立</td><td>按追踪关系汇入分层验收，不替未覆盖场景宣布通过</td></tr></tbody></table></div>
+<p>评审意见使用“标准编号 + 具体字段 + 违例事实 + 应补内容”，例如：<code>O-03：只写‘保存成功’，缺少对象定位和完成时点；请补充已确认的存储契约及观察位置。</code></p>
+<p>格式工具可以检查字段、编号和映射，不能单独证明业务正确、原子性充分或测试确实能检错。语义评审、代码核验、真实执行是不同结论，必须分别记录。</p></section>
+<section class="panel" id="mapping" role="tabpanel" aria-labelledby="tab-mapping" tabindex="0"><h1 id="mapping-h1">03 · ATDD、BDD、TDD 职责、拆分与追踪</h1>
+<h2 id="mapping-h2">1. 三层分别负责什么</h2>
+<p>本文的 ATDD、BDD、TDD 是组织约定的三层语义产出，不是三种代码语言，也不是按用例长短分类。<strong>ATDD 回答“用户最终获得什么”，BDD 回答“系统必须做什么”，TDD 回答“在确定设计与场景下，具体怎样执行和判定这个行为”。</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">比较项</th><th scope="col">ATDD：业务验收</th><th scope="col">BDD：系统行为</th><th scope="col">TDD：最终验收契约</th></tr></thead><tbody><tr><td>核心职责</td><td>固定一个用户场景及其业务成功条件</td><td>展开支撑业务目标的系统职责、规则、状态和协作</td><td>将系统行为落实到具体设计、输入、路径、观察与判定</td></tr><tr><td>关注对象</td><td>用户、业务操作及可见价值</td><td>系统边界内外的行为与状态变化</td><td>模块、接口、数据、集成、端到端路径；不限定函数</td></tr><tr><td>配套文档</td><td>需求文档：为什么做、做什么、范围和业务规则</td><td>系统需求文档：系统如何响应、状态如何变化、适用约束</td><td>技术设计：职责分配、接口、存储、时序、异常处理和可观察入口</td></tr><tr><td>用例内容</td><td>固定用户和输入，确定用户操作与最终可见结果</td><td>固定场景，明确系统触发、规则、状态、输出与副作用</td><td>完整参数及样本、确定步骤、C1…Cn、时间、证据、隔离及清理</td></tr><tr><td>不承担什么</td><td>不提前发明组件、表结构或存储产品</td><td>不把业务目标抄成更长的一句话，也不直接跳到函数实现</td><td>不擅自新增业务规则；不把“代码已实现”当作预期依据</td></tr><tr><td>主责及共同确认</td><td>需求负责人主责；开发和测试参与</td><td>系统分析主责；需求、设计、开发、测试参与</td><td>技术设计牵头，开发与测试共同编制和确认</td></tr><tr><td>何时完成</td><td>用户场景和业务验收达成共识</td><td>系统职责和规则明确，上层场景有覆盖计划</td><td>最终用例与设计一致、全部适用标准满足并形成基线；此时正式研发 loop 开始</td></tr><tr><td>与代码关系</td><td>可由对应范围的最终 TDD 执行证据支撑验收</td><td>可由对应范围的最终 TDD 执行证据支撑验收</td><td>每条最终 TDD 恰好绑定一个正式独立代码测试实例</td></tr></tbody></table></div>
+<p>三层输入、过程、预期都不能有可选分支。上层用例可以是确定的完整用户路径；向下拆分的是该路径背后需要分别验证的职责，而非允许在原用例里任选操作。上层不必写未决定的物理实现，下层必须明确已确认的技术约束。</p>
+<h2 id="mapping-h3">2. ATDD 怎样拆成 BDD</h2>
+<h3 id="mapping-h4">2.1 两轮生成，再形成唯一 BDD 基线</h3>
+<p><strong>第一轮从 ATDD 出发生成 BDD 初稿；第二轮从需求与系统需求文档出发独立生成 BDD 候选；随后差异处理、双向溯源和确认，形成唯一 BDD 用例集。</strong> 第二轮检查系统职责、业务规则、状态、异常、边界和公共约束，补充第一轮可能遗漏的场景，不能把文档中尚未确认的设想直接变成验收承诺。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">输入与执行方法</th><th scope="col">必须产出</th><th scope="col">进入下一步的条件</th></tr></thead><tbody><tr><td>0. 固定输入快照</td><td>已确认需求、ATDD、公共约束及其适用性；形成系统需求草稿，标注已确认事实和待决项</td><td>本轮资料版本清单，明确哪些内容可作为预期依据</td><td>两轮使用同一资料快照；草稿中的新设想不作为已确认事实</td></tr><tr><td>1. ATDD 驱动</td><td>逐条 ATDD，参考需求和系统需求文档，展开支撑用户目标的系统职责</td><td>BDD 初稿 A、ATDD 覆盖表、系统需求缺口</td><td>不遗漏上层目标；输入、路径及结果不含可选分支</td></tr><tr><td>2. 文档驱动</td><td>暂不读取 A，从需求、系统需求文档及已确认公共约束独立推导系统行为</td><td>BDD 候选 B、文档条目来源、未找到 ATDD 关联的候选及待决项</td><td>每个候选有具体来源；文档内容与需求依据之间的缺口可见</td></tr><tr><td>3. 差异处理</td><td>对照 A、B 的主体、初态、输入、路径、验收目的、范围及预期</td><td>去重与补充结果、冲突清单、候选到最终 ID 的关系</td><td>不简单拼接，不把不同场景合并为带 OR 的用例</td></tr><tr><td>4. 双向溯源</td><td>检查 ATDD→BDD、需求及系统需求条目→BDD、BDD→上层依据</td><td>覆盖报告、未溯源候选分类、需要负责人决策的清单</td><td>来源和关联有语义解释；不是仅挂一个相同模块的 ID</td></tr><tr><td>5. 确认与定稿</td><td>解决范围、行为和公共约束适用性问题；修订受影响文档与用例</td><td>唯一 BDD 基线及来源版本、处置记录</td><td>当前切片无阻塞的冲突或未决预期；未解决候选不进入正式基线</td></tr></tbody></table></div>
+<p>系统需求文档与 BDD 可以迭代完善，但不允许“AI 先写一个系统行为，再引用自己刚写的草稿证明该行为已被需求确认”。输入快照变化时，重新分析并生成受影响部分，不能将不同版本的两轮结果直接合并。</p>
+<h3 id="mapping-h5">2.2 每轮内部怎样拆分</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">拆分依据</th><th scope="col">应形成什么</th><th scope="col">不正确的做法</th></tr></thead><tbody><tr><td>①锁定用户目标</td><td>ATDD 中确定的主体、输入、操作及可见结果</td><td>一个不可含糊的业务命题</td><td>先按前后端团队分工拆条目，丢失用户结果</td></tr><tr><td>②找出系统职责</td><td>为达成该目标，系统需要承担哪些可分别判定的行为</td><td>如输入接受、持久化、内容处理、授权读取、页面呈现；按实际需求选择</td><td>给每次页面点击建立一条 BDD，或无依据添加系统能力</td></tr><tr><td>③明确行为契约</td><td>每个职责的触发条件、状态变化、业务规则与输出</td><td>每条 BDD 是一个固定场景下的系统行为命题</td><td>只写“处理文件”“保存数据”，没有系统预期</td></tr><tr><td>④补充场景</td><td>需求与风险中已确认的边界、异常、权限和非功能规则</td><td>新场景分别建例，标为补充并登记依据</td><td>在成功用例中加“如果失败则……”或默认成功用例覆盖失败</td></tr><tr><td>⑤保留整体路径</td><td>ATDD 要求的用户可见结果与系统间连接</td><td>至少有对应范围的直接验证计划</td><td>认为所有局部系统行为通过就等于用户目标通过</td></tr></tbody></table></div>
+<p>BDD 的“范围更大”指覆盖上层目标所需职责，并补充已确认的系统场景；不是把 ATDD 文本直接复制进一个更大的列表。系统文档可以定义支持多种输入的一般规则，但每条可执行 BDD 必须选择其中一个确定场景。</p>
+<h2 id="mapping-h6">3. BDD 怎样拆成 TDD</h2>
+<h3 id="mapping-h7">3.1 两轮生成，再形成唯一最终 TDD 基线</h3>
+<p><strong>第一轮以 BDD 为行为清单、参考设计生成 TDD 初稿；第二轮从设计文档出发独立生成 TDD 候选；随后差异处理、双向溯源和确认，形成唯一最终 TDD 用例集。</strong> 第二轮重点检查模块契约、接口、数据一致性、协作时序、资源生命周期和故障处理。设计文档是实现依据，但“已经写进设计”本身不能证明行为具有需求必要性。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">输入与执行方法</th><th scope="col">必须产出</th><th scope="col">进入下一步的条件</th></tr></thead><tbody><tr><td>0. 固定输入快照</td><td>已确认系统需求、BDD、设计方案及公共约束；标明设计待决项</td><td>本轮资料版本清单</td><td>两轮引用同一版本；不得从当前产品代码反推预期</td></tr><tr><td>1. BDD 驱动</td><td>逐条 BDD，定位设计承接职责，落实固定输入、步骤、观察和联合条件</td><td>TDD 初稿 A、BDD 覆盖表、设计缺口</td><td>设计没有定义的契约作为缺口提出，不由 AI 猜测</td></tr><tr><td>2. 设计驱动</td><td>暂不读取 A，遍历设计中的技术约束与故障点，结合已确认系统要求生成候选</td><td>TDD 候选 B、设计条目来源、未找到 BDD 关联的候选及待决项</td><td>候选具有确定场景；没有确定预期时只提出待决问题</td></tr><tr><td>3. 差异处理</td><td>比较 A、B 的完整语义和验收范围</td><td>去重、条件补全、独立补充场景、冲突及处置记录</td><td>不因标题相似合并，不按 assert 机械拆分</td></tr><tr><td>4. 双向溯源</td><td>检查 BDD→TDD、设计条目→TDD、TDD→BDD 与需求依据</td><td>行为覆盖、设计覆盖、未溯源候选及疑似过度设计清单</td><td>同一场景不得改变 BDD 预期；没有来源的候选不得默认为必要设计</td></tr><tr><td>5. 确认与定稿</td><td>处理系统行为缺失、设计决策及新增范围，重验受影响部分</td><td>唯一最终 TDD 基线、来源与版本、候选处置记录</td><td>满足全部适用语义标准；当前切片无阻塞待决；记录 t0，正式研发 loop 开始</td></tr></tbody></table></div>
+<p>两轮生成是两个观察角度，不要求必须使用两个模型或并行代理；可以顺序执行。第二轮先独立形成候选，再查看 A 进行对比，减少沿用第一轮遗漏的机会，但不能因此宣称已保证覆盖完整。</p>
+<p>设计方案就绪后仍允许草稿编码；A、B 任一轮生成完成都不等于最终基线确定。只有完成合并、溯源及必要决策后才能记录正式起点 t0，草稿按最终契约核验后择用或弃用。</p>
+<h3 id="mapping-h8">3.2 每轮内部怎样拆分</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">拆分依据</th><th scope="col">应形成什么</th><th scope="col">不正确的做法</th></tr></thead><tbody><tr><td>①绑定设计</td><td>BDD 行为由什么模块、接口或协作关系兑现</td><td>明确验证边界及责任，例如上传服务的持久化契约</td><td>按每个函数机械生成用例，失去系统行为目的</td></tr><tr><td>②展开输入域</td><td>已确认的配置、参数组合、角色、初态、边界与故障</td><td>每个需覆盖组合和边界分别成为独立场景</td><td>一个用例循环全部组合，只报告一个结果</td></tr><tr><td>③落实执行</td><td>固定入口、数据、时序、次数、等待、观察及清理</td><td>满足第 02 章适用标准的完整原子语义记录</td><td>仍写“调用接口，结果正常”，让 AI 自行补细节</td></tr><tr><td>④保留联合条件</td><td>哪些条件共同定义同次行为成功</td><td>C1 AND C2 AND C3，可有多个断言</td><td>按每个字段或 assert 拆成不同用例；或把多个独立功能拼起来</td></tr><tr><td>⑤补足连接验证</td><td>模块检查无法证明的接口集成与用户完整路径</td><td>必要的集成或端到端 TDD，与代码仍一对一</td><td>只留模块用例，用它们代替 UI 或跨模块验收</td></tr></tbody></table></div>
+<p>最终 TDD 达到一个确定场景、一个验收命题、完整执行与证据后停止拆分。只有存在不同输入、可选路径或独立功能时才继续拆；多个必须同时成立的验收条件可以保留在同一条。</p>
+<h3 id="mapping-h9">3.3 两个阶段共用的差异处理规则</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">A 与 B 的关系</th><th scope="col">处理方式</th><th scope="col">必须避免</th></tr></thead><tbody><tr><td>同一场景、同一验收目的、范围和条件</td><td>去重保留一条，关联两轮来源及多个适用上层条目</td><td>因为来自两轮而保留两个同义正式实例</td></tr><tr><td>同一行为，B 补出构成成功所必需的联合条件</td><td>补全原用例，重新评审原子性、来源和版本</td><td>遗漏新增条件，或一个条件拆成一个用例</td></tr><tr><td>输入、参数组合、边界、身份、初态、故障或路径不同</td><td>各自保留独立用例</td><td>合并为“TXT 或 PDF”“成功则……否则……”</td></tr><tr><td>输入相同，但模块、接口或端到端验收目的不同</td><td>按独立范围保留，并说明为何不能互相替代</td><td>用模块检查代替完整用户路径</td></tr><tr><td>相同场景、相同契约出现不同预期</td><td>标记冲突，查明版本与来源；涉及行为决策时交负责人确认</td><td>AI 按当前实现、较易通过或较新草稿自行择一</td></tr><tr><td>新行为没有已确认依据</td><td>保留候选及待决记录，按下表分类</td><td>直接纳入基线，或静默删除候选和它暴露的问题</td></tr></tbody></table></div>
+<h3 id="mapping-h10">3.4 关联不到上层时怎样判断</h3>
+<p><strong>BDD 候选关联不到 ATDD、TDD 候选关联不到 BDD，都是需要溯源的信号，不能仅凭这一点认定为过度需求或过度设计。</strong> 关联必须说明它如何服务某个已确认目标或约束，不能为了让检查变绿而强挂 ID。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">分类</th><th scope="col">ATDD→BDD 中的表现</th><th scope="col">BDD→TDD 中的表现</th><th scope="col">AI 可自主完成</th><th scope="col">需要人的决策与最终处置</th></tr></thead><tbody><tr><td>关联遗漏</td><td>已有 ATDD 要求失败无新增条目，候选未建立关联</td><td>已有 BDD 要求失败无残余，清理验证未建立关联</td><td>查找具体条目、补充准确关联与解释</td><td>不涉及新范围或行为时，无须为补链接单独请求决策；按正常评审留痕</td></tr><tr><td>上层用例遗漏</td><td>需求已明确租户隔离，ATDD 未覆盖</td><td>系统需求已明确失败一致性，BDD 未覆盖</td><td>指明确认依据，起草遗漏的上层用例和影响清单</td><td>ATDD 由需求负责人确认；BDD 由系统分析负责人确认；补齐后关联，不把草稿视为已确认</td></tr><tr><td>公共约束未展开</td><td>已确认且适用于本需求的审计要求未映射到验收场景</td><td>已确认公共可靠性规则未映射到 BDD</td><td>查找公共要求与适用性证据，提出复用公共上层用例或补充建议</td><td>适用性或验收范围不明确时由相应负责人确认；不得借公共规范自动扩大范围</td></tr><tr><td>必要性或系统语义未定</td><td>系统文档新增自动重试，但需求没有定义其必要性及用户结果</td><td>设计新增缓存、重试或补偿，相关系统行为尚未明确</td><td>说明场景、影响、已有依据与缺失决策</td><td>需求、系统和技术负责人按影响共同确定：补规则、调整方案、明确排除或暂缓</td></tr><tr><td>疑似过度需求或过度设计</td><td>只要求上传查看，却扩展出多版本管理和分享行为</td><td>设计增加跨地域复制，却无目标或约束依据</td><td>标记疑似超范围，列出成本、风险及不能溯源的条目</td><td>负责人决定删减、暂缓或经变更正式纳入；AI 不能自行承诺新范围或直接删除设计</td></tr><tr><td>文档与上层冲突</td><td>系统需求的拒绝行为与 ATDD 不一致</td><td>设计响应时点与 BDD 的持久化保证矛盾</td><td>定位双方条目及版本，记录冲突</td><td>由相应内容负责人裁定并同步文档、用例及证据，不能用新增用例掩盖冲突</td></tr></tbody></table></div>
+<p>上层不必逐字写出每个底层故障点。例如“元数据写入失败后清理已写对象”可以细化已有的“失败不留残余”BDD；如果 ATDD 已要求“失败不会留下可见半成品”，对应系统一致性行为也可能是其必要细化。必须写出这种支撑关系，不能只凭同属“上传模块”就关联。</p>
+<p><strong>禁止为现有系统文档或设计制造合理性而反向编造 ATDD、BDD。</strong> AI 可以起草建议，但新增目标、改变系统行为、接受额外成本、删除设计或决定公共约束适用性，必须有相应负责人的明确决策记录。确认应面向具体候选、依据和影响，不要求为每次文本整理或准确补链重复审批。</p>
+<h3 id="mapping-h11">3.5 候选处置与基线门禁</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col">能否计入正式覆盖</th></tr></thead><tbody><tr><td>CANDIDATE</td><td>已生成，尚未完成对比和溯源</td><td>否</td></tr><tr><td>NEEDS_DECISION</td><td>上层缺口、冲突、范围或必要性待确认</td><td>否</td></tr><tr><td>ACCEPTED</td><td>依据和必要决策齐备，合并后满足语义标准</td><td>可进入待确认用例集；基线确认后才计正式覆盖</td></tr><tr><td>MERGED</td><td>与另一候选同义，或其条件已补入最终记录</td><td>不重复计数，保留到最终 ID 的关系</td></tr><tr><td>REJECTED / DEFERRED</td><td>已明确不纳入本次范围或暂缓</td><td>否；保留决定、理由和责任人，不伪装为已覆盖</td></tr></tbody></table></div>
+<p>候选状态与既有语义生命周期分开：最终用例仍按 DRAFT → IN_REVIEW → BASELINED 管理。A、B 是工作集，不是两份同时有效的基线。每个候选必须有处置记录，最终用例必须能回查两轮来源和确认依据。</p>
+<p>未溯源、冲突或未决候选若影响当前承诺的验收范围，必须阻止该切片定稿；不能只把它移出列表就宣布覆盖完整。确实独立且不受影响的切片可按既有流程推进，范围及依赖需明确记录。源文档变化后重做受影响的生成、差异与溯源检查，不能沿用失效的确认。</p>
+<h2 id="mapping-h12">4. 同一个上传需求的拆分示例</h2>
+<p>以下采用第 05 章的教学假设及现有 ID，表格是关联索引，完整用例见该章。TXT 与 PDF 各自建例，不在一条可执行记录中写“TXT 或 PDF”。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">层级与 ID</th><th scope="col">固定场景及本层要证明的事</th><th scope="col">向下落实</th><th scope="col">关系及拆分理由</th></tr></thead><tbody><tr><td>ATDD-UP-001</td><td>A1 上传 1024 字节 TXT 后，在文件库看到准确内容</td><td>BDD-UP-001、BDD-UP-003</td><td>用户结果依赖持久化职责及完整显示路径，两者需要分别验证</td></tr><tr><td>BDD-UP-001</td><td>1024 字节 TXT 上传成功时，原文件与关联元数据已完成同步保存</td><td>TDD-UP-002</td><td>用接口响应、真实对象字节与真实元数据共同验证一次持久化行为</td></tr><tr><td>BDD-UP-001 的补充覆盖</td><td>已确认合法大小规则还覆盖上限内代表值 1023 字节</td><td>TDD-UP-001</td><td>依据合法大小规则补充输入场景；不得用 1023 的通过替代 1024 的通过</td></tr><tr><td>BDD-UP-003</td><td>前端上传、后端处理、文件库读取形成完整显示路径</td><td>TDD-UP-007</td><td>必须在真实 UI 观察；接口或存储通过不能代替这条</td></tr><tr><td>TDD-UP-002</td><td>POST 上传固定 TXT，观察 201、原对象字节与完整元数据契约</td><td>test_002_txt_1024_persist</td><td>三个条件共同定义本行为成功，保留一条语义对应一个代码实例</td></tr><tr><td>TDD-UP-007</td><td>从前端上传同一固定 TXT，按 file_id 打开文件库并比较文本</td><td>test_007_txt_ui_content</td><td>为 BDD-UP-003 和 ATDD-UP-001 提供对应范围的直接证据</td></tr><tr><td>超限拒绝：ATDD-UP-003</td><td>A1 上传固定 1025 字节 TXT，收到限制提示且无新增条目</td><td>BDD-UP-005 → TDD-UP-005 → test_005_txt_oversize</td><td>不把拒绝行为塞入成功路径；单独从业务目标展开系统无副作用规则及技术观察</td></tr></tbody></table></div>
+<p>PDF 有自己的 ATDD-UP-002、BDD-UP-002/004、TDD-UP-003/004/008 等记录。不能仅替换标题而共享一个混合执行结果。</p>
+<p><strong>总关系：ATDD → BDD → TDD 各允许一对一或一对多；下层可以关联多个上层来源；最终 TDD 与正式代码实例严格一对一。</strong> 一个下层用例覆盖多个上层来源不要求复制代码；上层直接验收条件必须逐项有证据。三层不是严格树状归属，也不是通过子项数量自动推导上层通过。</p>
+<h2 id="mapping-h13">5. 两类关系分别管理</h2>
+<p><strong>语义细化图</strong>描述需求、ATDD、BDD、TDD 之间的关系，可包含共享节点。<strong>代码映射表</strong>只描述最终 TDD 语义用例与正式代码测试实例的一对一关系。两者不能用同一张纯树状表强行表达。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">关系</th><th scope="col">约束</th></tr></thead><tbody><tr><td>ATDD → BDD</td><td>每条有效 ATDD 至少有一条下层覆盖；可有多条</td></tr><tr><td>BDD → TDD</td><td>每条有效 BDD 至少有一条下层覆盖；可有多条</td></tr><tr><td>下层 → 上层来源</td><td>可有多个，必须说明每条关联的覆盖目的</td></tr><tr><td>最终 TDD → 正式代码实例</td><td>恰好一个有效实例</td></tr><tr><td>正式代码实例 → 最终 TDD</td><td>在同一基线内恰好对应一条语义用例</td></tr></tbody></table></div>
+<p>在所有最终 TDD 均已编码的基线中，设有效 TDD 集合为 S，正式代码实例集合为 C，映射 f 必须为双射：每个 S 有且只有一个 C，每个 C 有且只有一个 S。开发测试并行期间允许映射暂缺，但状态必须是待编码，不能宣布完整。</p>
+<h2 id="mapping-h14">6. 关联类型</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">类型</th><th scope="col">含义</th><th scope="col">注意事项</th></tr></thead><tbody><tr><td>refines / 细化</td><td>展开上层行为中的一个系统职责或技术约束</td><td>不得改变上层同场景的预期</td></tr><tr><td>supplements / 补充</td><td>根据确认的需求或设计，增加边界、异常等场景</td><td>必须标注独立依据；不冒充原场景的直接验证</td></tr><tr><td>directly_verifies / 直接验证</td><td>在上层要求的观察范围内执行其完整命题</td><td>用于支撑上层直接验收证据</td></tr></tbody></table></div>
+<p>例如，上层规定“在页面看到上传内容”，接口返回正确只能是细化证据，不能登记为该 UI 行为的直接验证。页面路径与上层场景一致的 TDD 端到端用例可以承担直接验证职责，同时保持自身一对一代码映射。</p>
+<h2 id="mapping-h15">7. 上层直接验收计划</h2>
+<p>每条上层用例应登记直接验收方式、对应 TDD ID、对应验收条件编号及证据类型。多个下层证据可以共同支撑上层，但必须覆盖其完整行为和连接关系。</p>
+<p>若现有下层用例不能直接观察上层行为，应补充对应范围的 TDD 用例，通常是接口集成或端到端场景。不得用“子用例全部通过”自动生成上层 PASS。</p>
+<p>同一次真实执行可以按明确关联为多层提供证据。报告应保留上层逐条件判定，而不是只存一个汇总百分比。共享同一证据不意味着额外复制代码用例。</p>
+<h2 id="mapping-h16">8. 最小数据模型</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">实体</th><th scope="col">必备信息</th></tr></thead><tbody><tr><td>需求与设计条目</td><td>ID、版本、文本、负责人、确认状态</td></tr><tr><td>语义用例</td><td>ID、层级、版本、内容摘要、确定性正文、状态</td></tr><tr><td>覆盖边</td><td>上层 ID、下层 ID、关系类型、依据、覆盖条件</td></tr><tr><td>代码映射</td><td>语义 ID/版本/摘要、代码实例 ID、文件、提交、映射状态</td></tr><tr><td>执行记录</td><td>run_id、语义版本、代码版本、构建、环境、输入摘要、逐条件结果、证据</td></tr><tr><td>变更记录</td><td>旧新版本、拆分或合并关系、影响清单、决策</td></tr><tr><td>生成工作集与候选</td><td>阶段、轮次、输入快照、候选 ID、文档依据、上层关联及解释、缺口分类、处置状态、最终 ID</td></tr><tr><td>确认记录</td><td>待决问题、可核查依据、范围及成本影响、负责人、明确决定、决定所依据的版本</td></tr></tbody></table></div>
+<p>推荐 ID 形如 <code>ATDD-UP-001</code>、<code>BDD-UP-001</code>、<code>TDD-UP-001</code>。稳定 ID 不嵌入会频繁变化的优先级、执行状态或负责人。版本单独存储。</p>
+<h2 id="mapping-h17">9. 独立代码实例的判定</h2>
+<p>代码用例必须能够被测试框架单独列出、单独选中执行并输出独立结果。文件不是计数单位，辅助函数不是计数单位，assert 不是计数单位。</p>
+<p>合规：两个测试函数分别绑定 TXT 和 PDF；或一个参数化函数展开成两个具有稳定 ID 的测试实例。生成源代码的循环可以复用编写逻辑，只要最终收集结果独立且映射显式。</p>
+<p>不合规：一个测试内部循环 TXT、PDF 后输出一个结果；一个 unittest subTest 容纳多个语义场景却没有独立可选测试实例；一个代码测试绑定多个不同 TDD ID；同一语义用例登记两个独立正式入口。</p>
+<p>同一用例在不同构建上的重复执行是多次运行记录，不是多个代码用例。不同环境若改变契约或是必验配置维度，则需分别建立语义场景；单纯重跑同一契约不新增语义 ID。</p>
+<h2 id="mapping-h18">10. 参数域与场景登记</h2>
+<p>在编写用例前建立参数域清单：参数名、类型、单位、有效值、无效值、边界、组合约束、需求依据、域版本。用例必须关联具体场景行。</p>
+<p>场景登记表至少包含：场景 ID、全部确定输入、预期类别、纳入状态、语义 ID。对某组合不适用的结论，必须引用明确约束；对排除项登记理由与决策，不得删除记录来制造完整覆盖。</p>
+<p>同一场景可存在不同观察范围的用例，例如模块持久化与 UI 完整流程；必须注明不同验收目的，避免被当作重复。完整性报告分开统计参数场景覆盖与验收层次覆盖。</p>
+<h2 id="mapping-h19">11. 一致性检查</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">检查</th><th scope="col">通过条件</th></tr></thead><tbody><tr><td>ID 唯一</td><td>同一基线内没有重复有效 ID</td></tr><tr><td>上层覆盖</td><td>每条有效 ATDD、BDD 至少有一个有效下层关联</td></tr><tr><td>补充有据</td><td>补充用例有已确认需求或设计依据</td></tr><tr><td>无孤立叶子</td><td>每条最终 TDD 有上层来源与需求来源</td></tr><tr><td>映射完整</td><td>每条最终 TDD 恰好有一个正式代码实例</td></tr><tr><td>映射唯一</td><td>每个正式代码实例只绑定一条最终 TDD</td></tr><tr><td>实例真实存在</td><td>测试框架实际收集到全部登记实例，无悬空映射</td></tr><tr><td>条件覆盖</td><td>每条语义验收条件有对应断言或明确证据谓词</td></tr><tr><td>参数覆盖</td><td>确认域内应覆盖的组合、边界均有独立实例</td></tr><tr><td>版本一致</td><td>语义摘要、映射、代码与执行报告匹配</td></tr><tr><td>上层直接验收</td><td>直接验证计划有对应范围的真实执行证据</td></tr></tbody></table></div>
+<p>工具可以验证 ID、映射、收集和摘要，不能仅凭文本自动证明断言语义正确。两者在报告中分开列出。</p>
+<h2 id="mapping-h20">12. 生命周期与执行状态</h2>
+<p>语义生命周期：DRAFT → IN_REVIEW → BASELINED → SUPERSEDED / RETIRED。被替代用例保留历史，不复用其 ID 代表不同场景。</p>
+<p>代码就绪度：NOT_IMPLEMENTED → IMPLEMENTED → CONTRACT_VERIFIED → REAL_SYSTEM_VERIFIED。后者必须关联执行记录，并不等于所有运行永远通过。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">执行状态</th><th scope="col">含义</th></tr></thead><tbody><tr><td>NOT_RUN</td><td>尚未执行</td></tr><tr><td>PASS</td><td>当前环境和版本下全部验收条件成立，有证据</td></tr><tr><td>FAIL</td><td>某个验收条件不成立；保留实际值及诊断</td></tr><tr><td>BLOCKED</td><td>必要前置、适配器、环境或观察能力缺失</td></tr><tr><td>SKIP</td><td>测试框架明确跳过；验收报告中不计为通过</td></tr><tr><td>STALE</td><td>契约、代码、系统或相关环境变化导致旧证据不再适用</td></tr></tbody></table></div>
+<p>脚本在 Mock 上通过，只能作为测试逻辑核验记录，不是 REAL_SYSTEM_VERIFIED。清理失败必须暴露为异常并阻断后续受污染执行，不得悄悄忽略。</p>
+<h2 id="mapping-h21">13. 拆分、合并与退役</h2>
+<p>发现一条用例有分支时，为拆出的场景分配新 ID，旧用例标为 SUPERSEDED，记录 <code>split_into</code>。更新上层覆盖、映射和执行计划；旧测试结果不能直接迁移为新用例 PASS。</p>
+<p>合并只能发生在语义和验收目的确实重复时。不得为了减少测试数量，将不同输入、路径或预期合并。共享上下文、数据准备和代码辅助函数优先于合并语义。</p>
+<h2 id="mapping-h22">14. BVT 选择与报告</h2>
+<p>BVT 标签可附在 TDD 语义用例及其唯一代码实例上。不得另建同义 BVT 副本破坏一对一。选择清单必须版本化，报告明确“BVT 结果”与“全部验收结果”。</p>
+<p>覆盖报告必须包含有效语义数量、已映射数量、已收集数量、真实执行数量、PASS/FAIL/BLOCKED/SKIP/STALE 明细和未覆盖场景。不以“通过数 / 已执行数”代替全部范围的通过率。</p></section>
+<section class="panel" id="loops" role="tabpanel" aria-labelledby="tab-loops" tabindex="0"><h1 id="loops-h1">04 · 用例生成、开发与测试 AI 执行规程</h1>
+<h2 id="loops-h2">1. 共同执行契约</h2>
+<p>AI 读取已确认的语义基线、关联需求、设计、接口和固定测试数据。只能依据这些材料确定预期，不能依据当前实现反推“应该怎样”。缺失信息形成待决项，未授权的新假设不得写成产品事实。</p>
+<p>每次执行绑定唯一语义 ID 及版本；过程无可选业务分支。动作、观察与实际结果必须留痕，证据指向具体构建和环境。</p>
+<h2 id="loops-h3">2. 开发侧 loop</h2>
+<p><strong>本节正式 loop 的起点是最终 TDD 语义基线确定。</strong> 技术方案完成后允许先拉草稿分支试写，期间可以自行运行检查，但不计入正式编码周期，也不作为正式契约已完成验收的证据。记录草稿假设、探索投入及处置。基线确定后逐条核验草稿：可用则复用，不适用则修改或弃用，不能为保留草稿而修改验收标准。</p>
+<p>正式周期记录 t0（当前切片最终 TDD 基线确定）与 t1（开发轨退出条件满足）。草稿探索单独记账；正式阶段的变更、返工不通过重置 t0 隐藏。已有草稿首次验证即通过时，保留实际通过和检查检错能力证据，不故意破坏实现制造红灯。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">动作</th><th scope="col">必须产出</th></tr></thead><tbody><tr><td>1. 装载</td><td>展开前置、输入、步骤及全部验收条件</td><td>用例版本和输入摘要</td></tr><tr><td>2. 检查可执行性</td><td>核实环境、依赖与观察能力</td><td>可执行结论或 BLOCKED 原因</td></tr><tr><td>3. 建立检查</td><td>为每个条件建立实际检查；可使用开发验证脚本</td><td>条件与检查对应关系</td></tr><tr><td>4. 观察红灯</td><td>实际运行并确认因目标行为未实现而失败</td><td>失败证据；排除环境或测试代码错误</td></tr><tr><td>5. 最小实现</td><td>实现当前契约要求的行为</td><td>产品代码变化</td></tr><tr><td>6. 观察绿灯</td><td>执行同一检查，全部条件满足</td><td>逐条件实际值与证据</td></tr><tr><td>7. 重构和回归</td><td>保持契约，执行受影响验证</td><td>回归范围与结果</td></tr><tr><td>8. 接入正式用例</td><td>测试脚本就绪后执行唯一正式实例</td><td>正式脚本与目标构建的执行记录</td></tr></tbody></table></div>
+<p>已有功能在初次执行即通过时，记录既有行为及测试检错性核验，不为制造红灯故意破坏产品。可以通过受控负向对照证明检查确实能发现违例。</p>
+<p>开发侧工具可以是模块测试、接口客户端、浏览器、数据库或存储只读观察等。观察手段必须与用例范围一致：页面行为需要页面证据，接口成功不能替代页面展示。</p>
+<p>未具备执行条件时，可以继续其他已明确且独立的实现工作，但当前用例保持 BLOCKED。阅读代码、自我解释和模拟执行不产生真实 PASS。</p>
+<h2 id="loops-h4">3. 测试侧 loop</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">步骤</th><th scope="col">核验重点</th><th scope="col">结果</th></tr></thead><tbody><tr><td>1. 语义预检</td><td>无分支、原子性、输入完整、预期明确</td><td>合格或退回澄清</td></tr><tr><td>2. 实例化</td><td>一条最终 TDD 对应一个独立代码实例</td><td>显式 ID 绑定</td></tr><tr><td>3. 实现步骤</td><td>按固定输入与路径编写</td><td>可收集的测试代码</td></tr><tr><td>4. 实现断言</td><td>每个条件均被检测，不以现值生成预期</td><td>条件到断言的映射</td></tr><tr><td>5. 测试自身核验</td><td>正向对照、负向对照、隔离、清理和报错</td><td>契约核验记录</td></tr><tr><td>6. 真实系统验证</td><td>在指定构建执行，核实观察能力</td><td>实际逐条结果</td></tr><tr><td>7. 反馈开发</td><td>提交脚本、证据、缺陷和受阻项</td><td>可重现反馈包</td></tr><tr><td>8. 修复后回归</td><td>使用原契约重新验证</td><td>新执行记录，保留历史</td></tr></tbody></table></div>
+<p>测试可借助 AI 核验语义与代码，但必须检查“步骤是否真的执行”和“断言是否真的能失败”。代码审查结论与动态证据分别记录。</p>
+<h2 id="loops-h5">4. 代码用例质量核验</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">风险</th><th scope="col">必须检查的内容</th><th scope="col">适用的验证方法</th></tr></thead><tbody><tr><td>漏断言</td><td>所有 C1…Cn 均有观察和判断</td><td>条件映射审查</td></tr><tr><td>错预期</td><td>期望来自确认契约及固定样本</td><td>与语义基线逐项核对</td></tr><tr><td>自证循环</td><td>不能拿系统输出作为自身预期</td><td>独立预期、独立夹具或独立计算</td></tr><tr><td>永远通过</td><td>错误行为必须导致失败</td><td>对每类关键条件构造错误响应或故障</td></tr><tr><td>隐藏场景</td><td>没有循环多个参数组合后只报一次结果</td><td>实例收集与代码审查</td></tr><tr><td>状态污染</td><td>单独执行与换序执行仍可复现</td><td>独立准备、唯一命名空间及清理</td></tr><tr><td>异步误判</td><td>固定截止、正确成功谓词、超时失败</td><td>延迟及超时对照</td></tr><tr><td>只测替身</td><td>真实接口、存储和 UI 是否实际被访问</td><td>适配器审查及真实执行记录</td></tr></tbody></table></div>
+<p>负向对照示例：向检查器提供“返回成功但对象缺失”的受控结果，必须检测失败；提供“对象存在但内容错误”，必须检测失败。对照用于验证测试逻辑，不作为产品实现通过的证据。</p>
+<p>不要求每次编辑都执行大规模变异测试。优先验证关键断言和高风险观察路径；每个未验证部分必须如实记录，不能宣称测试质量已经完备证明。</p>
+<h2 id="loops-h6">5. AI 行为边界</h2>
+<p>必须停止当前用例并反馈：预期缺失或冲突、输入域未知、要求在多个路径中选择、缺少必要观察入口、实际版本与基线不一致。</p>
+<p>禁止：只测 TXT 后替 PDF 宣布通过；失败后换更容易的输入；自动放宽状态码或阈值；删除失败断言；修改样本迎合输出；隐藏异常；无限重试直至通过；将 SKIP 计为通过；将 Mock 或静态审查当作真实验收。</p>
+<p>可以自主完成：在已授权契约内实现、重构、编写辅助函数、准备确定数据、执行检查、收集证据、定位缺陷。是否改变需求及验收标准，由相应负责人决定。</p>
+<p>用例生成阶段还可以自主查找已确认依据、补充准确关联、起草上层缺口和差异报告。无法关联上层不是自动判定过度设计的证据，也不是自动批准补写需求的理由；范围、行为、公共约束适用性及设计取舍依照第 03 章提交相应负责人决策。</p>
+<h2 id="loops-h7">6. 执行证据格式</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">字段</th><th scope="col">内容</th></tr></thead><tbody><tr><td>run_id</td><td>唯一执行记录编号</td></tr><tr><td>semantic_id / version / digest</td><td>当前语义身份</td></tr><tr><td>code_instance / code_revision</td><td>正式实例或明确标注的开发检查</td></tr><tr><td>build / environment / adapter_revision</td><td>被测版本、环境与观察适配器版本</td></tr><tr><td>fixture_digest / resolved_inputs</td><td>样本摘要与展开后的实际输入</td></tr><tr><td>preconditions</td><td>前置核验事实</td></tr><tr><td>actions</td><td>实际动作顺序及时间</td></tr><tr><td>assertions</td><td>每个条件的期望、实际值、状态与证据路径</td></tr><tr><td>result / reason</td><td>PASS、FAIL、BLOCKED 等及原因</td></tr><tr><td>cleanup</td><td>清理结果及环境残留</td></tr></tbody></table></div>
+<p>日志、截图、响应和存储观察应能相互关联到同一次执行。截图不能替代无法从截图证明的状态；日志中的“成功”字样不能替代真实对象完整性检查。</p>
+<p>仅记录技术执行事实和判定证据，不要求记录模型内部思维过程。证据保留应遵循团队的数据权限及脱敏规则。</p>
+<h2 id="loops-h8">7. 反馈开发的最小包</h2>
+<p>测试反馈应包含：语义 ID 与版本、唯一代码实例、构建和环境、前置及样本、复现命令、逐条件差异、证据位置、问题分类、建议影响范围。</p>
+<p>反馈示例：<code>TDD-UP-001@1</code> 在构建 X 中，C1 返回 201，通过；C2 原文件摘要不匹配，失败。附输入摘要、实际对象摘要和对象定位。不能只写“上传功能有问题”。</p>
+<h2 id="loops-h9">8. 两段可复用的 AI 指令</h2>
+<h3 id="loops-h10">开发执行指令</h3>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>读取指定语义基线及其需求、设计、接口和样本版本。
+逐条展开 TDD 用例，核对输入、过程、预期均无可选分支。
+为每个验收条件建立实际可执行检查并保存条件映射。
+先验证检查能检测目标违例，再实现、验证、重构和回归。
+保持已确认预期不变；不得根据当前实现选择预期或省略条件。
+未具备执行条件时标记 BLOCKED，报告缺失项，继续独立工作。
+输出代码变更、逐条执行证据、失败及未验证项。
+正式代码用例就绪后，在同一语义版本下执行并反馈结果。</code></pre></div>
+<h3 id="loops-h11">测试编写与核验指令</h3>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>读取已基线化 TDD 用例及接口契约，不从当前实现推导预期。
+每条语义用例创建一个可独立选择、执行、报告的代码实例。
+每个参数组合和边界必须有独立 ID；不得用循环或可选路径合并。
+对全部验收条件建立断言，注明观察位置与条件编号。
+检查映射唯一性、实例收集、版本、清理和独立执行能力。
+用正向与负向对照核验测试检错能力，保留核验记录。
+在真实目标构建上执行；替身核验和真实验收分别报告。
+输出代码、映射、证据、缺陷及待决项；不得自行修改验收标准。</code></pre></div>
+<h2 id="loops-h12">9. ATDD→BDD 两轮生成指令</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>固定需求、ATDD、系统需求文档和适用公共约束的版本快照。
+系统需求可为草稿，但必须标注已确认事实和待决设想，后者不能作为既定预期。
+第一轮：逐条 ATDD，参考文档展开系统职责，生成 BDD 工作集 A、上层覆盖表和缺口。
+第二轮：暂不读取 A，从同版本需求及系统需求文档独立生成候选 B。
+逐个候选记录具体文档条目、确认依据、可能的 ATDD 关联和无法关联的原因。
+候选形成后再对照 A：去重、补全同一行为的必要条件、保留独立场景、标记冲突。
+检查 ATDD→BDD、文档→BDD、BDD→上层依据三个方向；不能只检查正向覆盖。
+无法关联时区分关联遗漏、ATDD 缺口、公共约束、必要性未定、疑似超范围和冲突。
+准确补链可自主完成；新增目标、改变行为或范围、决定约束适用性需负责人确认。
+不要为已有系统文档反向编造 ATDD；没有预期依据时只记录问题，不猜测答案。
+输出唯一拟定 BDD 集、两轮来源、差异处置、上层及文档覆盖表、待决事项。
+未解决且影响当前切片的候选阻止定稿；不能删除候选记录来宣称覆盖完整。
+必要决策完成后同步源文档与用例，重验受影响部分，再确认唯一 BDD 基线。</code></pre></div>
+<h2 id="loops-h13">10. BDD→TDD 两轮生成指令</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>固定 BDD、系统需求、设计方案、参数域和适用公共约束的版本快照。
+第一轮：逐条 BDD，定位设计承接职责，生成原子 TDD 工作集 A 和设计缺口。
+第二轮：暂不读取 A，从同版本设计独立生成候选 B，关注接口、数据、时序和故障。
+设计已写入某能力并不证明其必要；逐条记录设计依据和系统要求依据。
+候选形成后对比 A 与 B；按完整语义去重、补条件、补场景并标记冲突。
+不得把不同参数组合、边界或路径合并成一条带 OR 的用例。
+检查 BDD→TDD、设计→TDD、TDD→上层依据，保留上层直接验证计划。
+无法关联 BDD 时先查关联遗漏、BDD 缺口及公共约束，再标记必要性未定或疑似过度设计。
+AI 可以补准确关联、起草建议；行为或范围变更、接受额外设计成本及删除设计需负责人确认。
+禁止为设计补造 BDD；预期未定义时提出待决项，不根据实现自行决定。
+输出唯一拟定 TDD 集、候选到最终 ID 的处置、覆盖报告和必要决策清单。
+当前切片的阻塞问题关闭、语义标准满足、基线确认后才记录 t0，开始正式研发 loop。
+方案完成后的草稿编码不计正式周期；按最终基线核验后择用或弃用。</code></pre></div>
+<p>以上指令可放入阶段 Skill，由任务 Prompt 指定资料路径、版本与本次范围。两轮生成可以由同一个 AI 顺序执行；不以“两个 AI 都同意”代替确认依据和实际覆盖检查。</p></section>
+<section class="panel" id="example" role="tabpanel" aria-labelledby="tab-example" tabindex="0"><h1 id="example-h1">05 · 文件上传贯穿示例</h1>
+<h2 id="example-h2">1. 示例性质与范围</h2>
+<p>本章是方法演示，不是用户实际产品的需求或技术方案。所有容量、接口、页面、存储与权限规则均为显式的示例假设。采用到真实项目时必须重新确认，不能直接复制为产品承诺。</p>
+<p>示例假设覆盖“文件上传后在文件库展示内容”这条业务链路，并展示边界、故障和权限的补充方式。本章包含 8 条 ATDD、10 条 BDD、12 条最终 TDD 与 12 个独立 Python 代码实例。</p>
+<p>状态全部为 ILLUSTRATIVE，未连接真实系统，不能视为已通过验收。所附适配器只有接口契约，接入真实系统的实现由实际项目提供。</p>
+<h2 id="example-h3">2. 需求文档示例：REQ-UP@1</h2>
+<p>用户目标：租户内用户上传文件后，在文件库看到文件对应的文本内容，减少手工复制工作。功能验收证明内容可访问且准确，不证明实际节省了多少工作时间。</p>
+<p>价值度量候选：上线后记录用户完成内容导入的时间及失败率；指标目标、观察窗口与基准尚未确认，因此不纳入本示例功能通过条件。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">条目</th><th scope="col">示例假设</th></tr></thead><tbody><tr><td>REQ-UP-01</td><td>支持 UTF-8 TXT 和含固定文本的未加密 PDF；用户通过前端上传，在 /files 文件库查看文本</td></tr><tr><td>REQ-UP-02</td><td>教学上限 L=1024 字节，合法样本大小不大于 L 时接受；大于 L 时明确拒绝</td></tr><tr><td>REQ-UP-03</td><td>成功意味着原文件保存完整，关联记录正确，文本能够展示</td></tr><tr><td>REQ-UP-04</td><td>写入失败必须明确报错，不产生对象、元数据或可见条目残留</td></tr><tr><td>REQ-UP-05</td><td>其他租户不能读取本文件内容；拒绝请求不得修改原文件</td></tr><tr><td>非目标</td><td>OCR、加密 PDF、损坏文件、并发、配额、断网恢复、删除、分享均不在本示例范围；真实项目需单独评估</td></tr></tbody></table></div>
+<p>ATDD 用例在本章后半部分完整列出，输入均为确定样本，没有“TXT 或 PDF”的可选输入。</p>
+<h2 id="example-h4">3. 系统需求示例：SYS-UP@1</h2>
+<p>上传成功同步完成保存和文本处理，返回时状态为 READY。上限大小被接受；超过上限返回唯一错误。存储故障不允许留下一半完成状态。前端将响应结果显示为确定的成功或错误提示，文件库读取当前租户的数据。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">行为</th><th scope="col">确定规则</th></tr></thead><tbody><tr><td>接受上传</td><td>合法输入得到 201 和 file_id；原始字节、内容与元数据关联一致</td></tr><tr><td>内容展示</td><td>对应条目在固定 5 秒截止内可见；TXT 展示完整 UTF-8 文本；PDF 展示夹具中的固定文本</td></tr><tr><td>大小拒绝</td><td>413，错误码 FILE_TOO_LARGE；对象和元数据均无新增</td></tr><tr><td>存储失败</td><td>503，错误码 STORAGE_UNAVAILABLE；对象和元数据均无新增</td></tr><tr><td>跨租户读取</td><td>404，响应体仅为 code=NOT_FOUND；原数据不变</td></tr></tbody></table></div>
+<p>共同前置 EX-ENV@1：用户 A1 属于租户 A，用户 B1 属于租户 B；每条用例单独建立运行命名空间；时区 UTC；除指定故障场景外存储及解析正常。用户身份是场景的一部分，不能执行时切换为其他角色验收。</p>
+<h2 id="example-h5">4. 技术设计示例：DES-UP@1</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">项目</th><th scope="col">示例契约</th></tr></thead><tbody><tr><td>上传接口</td><td>POST /api/files；身份由已认证会话确定；请求含 filename 和 content_base64</td></tr><tr><td>成功响应</td><td>HTTP 201，body 含非空 file_id</td></tr><tr><td>原文件存储</td><td>隔离命名空间内的对象键 files/{tenant_id}/{file_id}/original；字节保持不变</td></tr><tr><td>元数据</td><td>tenant_id、filename、size、sha256、status=READY、object_key；记录按 file_id 定位</td></tr><tr><td>内容接口</td><td>GET /api/files/{file_id}/content；进行租户授权校验</td></tr><tr><td>前端入口</td><td>上传页上传一次；/files 按同次响应 file_id 定位；不得仅靠文件名猜测对应条目</td></tr><tr><td>文本判定</td><td>TXT 与夹具 UTF-8 解码结果逐字符一致；PDF 与夹具 expected_text 完全一致</td></tr><tr><td>故障注入</td><td>本次 original 写入在落盘前确定失败；不以概率注入，也不重试上传</td></tr><tr><td>清理</td><td>撤销故障、删除本次对象和元数据、清理会话并核验无残余</td></tr></tbody></table></div>
+<p>为了演示并行开发测试，<code>adapter_contract.py</code> 固定了实际动作和观察所需接口。真实适配器必须访问真实 UI、API、对象和元数据；不得返回预制成功值。观察接口应只读，故障注入只用于隔离测试环境。</p>
+<h2 id="example-h6">5. 参数与边界登记：EX-DOMAIN@1</h2>
+<p>本示例有限代表域为 format={txt,pdf} × bytes={1023,1024,1025}，共 6 个独立场景，完整列举这 6 个组合。1023 是上限内代表值，1024 是上限，1025 是刚超过上限。TXT/PDF 与每个代表值分别形成独立 TDD ID。</p>
+<p>这不是对任意文件内容、全部合法大小或所有错误类型的完整验证。内容类、编码、零字节等未列维度明确不在本示例域；真实项目须根据规格补充对应域及组合，不得声称示例已穷尽上传功能。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">场景</th><th scope="col">确定输入</th><th scope="col">TDD</th><th scope="col">目的</th></tr></thead><tbody><tr><td>P01</td><td>TXT，1023 字节</td><td>TDD-UP-001</td><td>上限内代表值；补充系统规则</td></tr><tr><td>P02</td><td>TXT，1024 字节</td><td>TDD-UP-002</td><td>上限允许，完整持久化</td></tr><tr><td>P03</td><td>PDF，1023 字节</td><td>TDD-UP-003</td><td>上限内代表值；补充系统规则</td></tr><tr><td>P04</td><td>PDF，1024 字节</td><td>TDD-UP-004</td><td>上限允许，完整持久化</td></tr><tr><td>P05</td><td>TXT，1025 字节</td><td>TDD-UP-005</td><td>超限拒绝及无残留</td></tr><tr><td>P06</td><td>PDF，1025 字节</td><td>TDD-UP-006</td><td>超限拒绝及无残留</td></tr></tbody></table></div>
+<p>另有上限大小的 TXT、PDF 各一条端到端显示、存储失败、跨租户拒绝用例，共 6 条。它们的验收目的和前置条件不同，不是 P01…P06 的隐藏分支。</p>
+<h2 id="example-h7">6. 完整用例记录</h2>
+<p>以下所有条件 C1…Cn 都是 AND 关系。记录中的动态 file_id 由当前唯一响应捕获；其生成值可变化，但关联规则固定。公共上下文已在 JSON 内展开，测试执行者不需要选择任何路径。</p>
+<h3 id="example-h8">ATDD 用例</h3>
+<h4 id="example-h9">ATDD-UP-001 · TXT 上传后在文件库看到准确内容</h4>
+<p>版本：1；状态：示例。验收命题：证明用户能通过前端保存并访问上传内容。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>在上传页选择指定样本并点击上传一次。</li><li>打开文件库页面，按本次文件标识打开内容。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：界面显示上传成功。</li><li><strong>C2</strong>：文件库对应条目的文本与固定夹具 expected_text 完全一致。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h10">ATDD-UP-002 · PDF 上传后在文件库看到准确内容</h4>
+<p>版本：1；状态：示例。验收命题：证明用户能通过前端保存并访问上传内容。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>在上传页选择指定样本并点击上传一次。</li><li>打开文件库页面，按本次文件标识打开内容。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：界面显示上传成功。</li><li><strong>C2</strong>：文件库对应条目的文本与固定夹具 expected_text 完全一致。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h11">ATDD-UP-003 · TXT 过大拒绝</h4>
+<p>版本：1；状态：示例。验收命题：证明用户得到确定的大小限制反馈。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1025.txt</code>，1025 字节，配置 L=1024；SHA-256 <code>a46187ee0d51473c9907bafeb568beb7b1859de2f3b24363c3f8d408f6e1d2ef</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 从前端上传指定样本一次。</li><li>查看确定的错误提示并打开文件库核验无新增条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：显示 FILE_TOO_LARGE 对应的文件过大提示。</li><li><strong>C2</strong>：文件库不新增本次文件条目。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h12">ATDD-UP-004 · PDF 过大拒绝</h4>
+<p>版本：1；状态：示例。验收命题：证明用户得到确定的大小限制反馈。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1025.pdf</code>，1025 字节，配置 L=1024；SHA-256 <code>7894fefdf766b65e5c7d66e6f3decc01b7cc54ea7d0952171f692179fa905e5e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 从前端上传指定样本一次。</li><li>查看确定的错误提示并打开文件库核验无新增条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：显示 FILE_TOO_LARGE 对应的文件过大提示。</li><li><strong>C2</strong>：文件库不新增本次文件条目。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h13">ATDD-UP-005 · TXT 保存失败</h4>
+<p>版本：1；状态：示例。验收命题：证明保存失败不会向用户宣称成功。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。已固定注入本次对象写入在落盘前失败，执行后撤销。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 从前端上传指定样本一次。</li><li>查看确定的错误提示并打开文件库核验无新增条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：显示 STORAGE_UNAVAILABLE 对应的保存失败提示。</li><li><strong>C2</strong>：文件库不新增本次文件条目。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h14">ATDD-UP-006 · PDF 保存失败</h4>
+<p>版本：1；状态：示例。验收命题：证明保存失败不会向用户宣称成功。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。已固定注入本次对象写入在落盘前失败，执行后撤销。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 从前端上传指定样本一次。</li><li>查看确定的错误提示并打开文件库核验无新增条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：显示 STORAGE_UNAVAILABLE 对应的保存失败提示。</li><li><strong>C2</strong>：文件库不新增本次文件条目。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h15">ATDD-UP-007 · TXT 跨租户拒绝</h4>
+<p>版本：1；状态：示例。验收命题：证明其他租户不能读取本文件内容。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。先由 A1 通过 API 保存指定样本，明确确认准备成功；读取请求固定使用 tenant-B/user-B1 身份。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>以 B1 身份请求 A1 刚创建文件的内容 API 一次。</li><li>检查完整响应。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：租户 B 请求得到 HTTP 404，错误体仅为 code=NOT_FOUND。</li><li><strong>C2</strong>：响应不含文件内容及元数据。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h16">ATDD-UP-008 · PDF 跨租户拒绝</h4>
+<p>版本：1；状态：示例。验收命题：证明其他租户不能读取本文件内容。</p>
+<p>来源与关联：来源 REQ-UP@1。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。先由 A1 通过 API 保存指定样本，明确确认准备成功；读取请求固定使用 tenant-B/user-B1 身份。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>以 B1 身份请求 A1 刚创建文件的内容 API 一次。</li><li>检查完整响应。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：租户 B 请求得到 HTTP 404，错误体仅为 code=NOT_FOUND。</li><li><strong>C2</strong>：响应不含文件内容及元数据。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h3 id="example-h17">BDD 用例</h3>
+<h4 id="example-h18">BDD-UP-001 · 上限大小 TXT 同步保存</h4>
+<p>版本：1；状态：示例。验收命题：证明上传成功时原文件和元数据均已完成保存。</p>
+<p>来源与关联：ATDD-UP-001（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 调用上传 API 一次。</li><li>读取本次对象与关联元数据。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 201，返回本次文件 ID。</li><li><strong>C2</strong>：持久化对象字节与输入完全相同。</li><li><strong>C3</strong>：元数据含正确租户、文件名、大小、SHA-256、READY 状态及对象关联。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h19">BDD-UP-003 · TXT 上传到文件库的完整显示路径</h4>
+<p>版本：1；状态：示例。验收命题：证明前端上传、后端处理与前端读取相互连接。</p>
+<p>来源与关联：ATDD-UP-001（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>在前端选择固定样本并点击上传一次。</li><li>打开文件库，定位本次文件并读取文本展示。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：上传成功提示可见，关联上传响应为 201。</li><li><strong>C2</strong>：对应条目可见，展示文本与夹具 expected_text 完全一致。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h20">BDD-UP-002 · 上限大小 PDF 同步保存</h4>
+<p>版本：1；状态：示例。验收命题：证明上传成功时原文件和元数据均已完成保存。</p>
+<p>来源与关联：ATDD-UP-002（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 调用上传 API 一次。</li><li>读取本次对象与关联元数据。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 201，返回本次文件 ID。</li><li><strong>C2</strong>：持久化对象字节与输入完全相同。</li><li><strong>C3</strong>：元数据含正确租户、文件名、大小、SHA-256、READY 状态及对象关联。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h21">BDD-UP-004 · PDF 上传到文件库的完整显示路径</h4>
+<p>版本：1；状态：示例。验收命题：证明前端上传、后端处理与前端读取相互连接。</p>
+<p>来源与关联：ATDD-UP-002（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>在前端选择固定样本并点击上传一次。</li><li>打开文件库，定位本次文件并读取文本展示。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：上传成功提示可见，关联上传响应为 201。</li><li><strong>C2</strong>：对应条目可见，展示文本与夹具 expected_text 完全一致。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h22">BDD-UP-005 · TXT 过大输入无副作用拒绝</h4>
+<p>版本：1；状态：示例。验收命题：过大输入无副作用拒绝。</p>
+<p>来源与关联：ATDD-UP-003（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1025.txt</code>，1025 字节，配置 L=1024；SHA-256 <code>a46187ee0d51473c9907bafeb568beb7b1859de2f3b24363c3f8d408f6e1d2ef</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录本次命名空间对象和元数据数量。</li><li>A1 在前端上传固定样本一次，捕获该次请求的响应。</li><li>核验错误提示、存储计数和文件库条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 413，错误体仅为 code=FILE_TOO_LARGE。</li><li><strong>C2</strong>：对象数量和元数据数量均保持 0。</li><li><strong>C3</strong>：前端显示文件过大提示，文件库条目数为 0。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h23">BDD-UP-006 · PDF 过大输入无副作用拒绝</h4>
+<p>版本：1；状态：示例。验收命题：过大输入无副作用拒绝。</p>
+<p>来源与关联：ATDD-UP-004（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1025.pdf</code>，1025 字节，配置 L=1024；SHA-256 <code>7894fefdf766b65e5c7d66e6f3decc01b7cc54ea7d0952171f692179fa905e5e</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录本次命名空间对象和元数据数量。</li><li>A1 在前端上传固定样本一次，捕获该次请求的响应。</li><li>核验错误提示、存储计数和文件库条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 413，错误体仅为 code=FILE_TOO_LARGE。</li><li><strong>C2</strong>：对象数量和元数据数量均保持 0。</li><li><strong>C3</strong>：前端显示文件过大提示，文件库条目数为 0。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h24">BDD-UP-007 · TXT 写入失败无残留</h4>
+<p>版本：1；状态：示例。验收命题：写入失败无残留。</p>
+<p>来源与关联：ATDD-UP-005（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。固定注入本次对象写入在落盘前失败。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录本次命名空间对象和元数据数量。</li><li>A1 在前端上传固定样本一次，捕获该次请求的响应。</li><li>核验错误提示、存储计数和文件库条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 503，错误体仅为 code=STORAGE_UNAVAILABLE。</li><li><strong>C2</strong>：对象数量和元数据数量均保持 0。</li><li><strong>C3</strong>：前端显示保存失败提示，文件库条目数为 0。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h25">BDD-UP-008 · PDF 写入失败无残留</h4>
+<p>版本：1；状态：示例。验收命题：写入失败无残留。</p>
+<p>来源与关联：ATDD-UP-006（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。固定注入本次对象写入在落盘前失败。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录本次命名空间对象和元数据数量。</li><li>A1 在前端上传固定样本一次，捕获该次请求的响应。</li><li>核验错误提示、存储计数和文件库条目。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 503，错误体仅为 code=STORAGE_UNAVAILABLE。</li><li><strong>C2</strong>：对象数量和元数据数量均保持 0。</li><li><strong>C3</strong>：前端显示保存失败提示，文件库条目数为 0。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h26">BDD-UP-009 · TXT 其他租户读取被拒绝</h4>
+<p>版本：1；状态：示例。验收命题：其他租户读取被拒绝。</p>
+<p>来源与关联：ATDD-UP-007（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。先由 A1 通过 API 保存固定样本并确认准备成功；读取身份固定为 B1。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录 A1 对象与元数据快照。</li><li>B1 请求指定内容 API 一次。</li><li>比较响应与请求前后快照。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 404，完整响应体为 {code: NOT_FOUND}。</li><li><strong>C2</strong>：响应无文件及元数据；A1 原对象和元数据均未被修改。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h27">BDD-UP-010 · PDF 其他租户读取被拒绝</h4>
+<p>版本：1；状态：示例。验收命题：其他租户读取被拒绝。</p>
+<p>来源与关联：ATDD-UP-008（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。先由 A1 通过 API 保存固定样本并确认准备成功；读取身份固定为 B1。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>记录 A1 对象与元数据快照。</li><li>B1 请求指定内容 API 一次。</li><li>比较响应与请求前后快照。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 404，完整响应体为 {code: NOT_FOUND}。</li><li><strong>C2</strong>：响应无文件及元数据；A1 原对象和元数据均未被修改。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h3 id="example-h28">TDD 用例</h3>
+<h4 id="example-h29">TDD-UP-001 · TXT 1023 字节上传完整持久化</h4>
+<p>版本：1；状态：示例。验收命题：TXT 1023 字节上传完整持久化。</p>
+<p>来源与关联：BDD-UP-001（supplements）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1023.txt</code>，1023 字节，配置 L=1024；SHA-256 <code>d0e3cd28548a2c2b28395b51f48625d476bc4671c9574e45bebfbc1f651023bf</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 POST /api/files 上传固定样本一次。</li><li>用返回的 file_id 读取 files/{tenant_id}/{file_id}/original 对象。</li><li>读取该 file_id 的元数据记录。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：响应 HTTP 201，body 含唯一 file_id。</li><li><strong>C2</strong>：对象字节与固定输入逐字节相等。</li><li><strong>C3</strong>：元数据严格匹配 tenant_id、filename、size、sha256、status=READY、object_key。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h30">TDD-UP-002 · TXT 1024 字节上传完整持久化</h4>
+<p>版本：1；状态：示例。验收命题：TXT 1024 字节上传完整持久化。</p>
+<p>来源与关联：BDD-UP-001（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 POST /api/files 上传固定样本一次。</li><li>用返回的 file_id 读取 files/{tenant_id}/{file_id}/original 对象。</li><li>读取该 file_id 的元数据记录。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：响应 HTTP 201，body 含唯一 file_id。</li><li><strong>C2</strong>：对象字节与固定输入逐字节相等。</li><li><strong>C3</strong>：元数据严格匹配 tenant_id、filename、size、sha256、status=READY、object_key。</li></ul>
+<p>直接验证上层：BDD-UP-001。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h31">TDD-UP-003 · PDF 1023 字节上传完整持久化</h4>
+<p>版本：1；状态：示例。验收命题：PDF 1023 字节上传完整持久化。</p>
+<p>来源与关联：BDD-UP-002（supplements）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1023.pdf</code>，1023 字节，配置 L=1024；SHA-256 <code>854fba8006eaeea451fb3b33b9bd66b1da21cec156023ba4d15edc5084362a7d</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 POST /api/files 上传固定样本一次。</li><li>用返回的 file_id 读取 files/{tenant_id}/{file_id}/original 对象。</li><li>读取该 file_id 的元数据记录。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：响应 HTTP 201，body 含唯一 file_id。</li><li><strong>C2</strong>：对象字节与固定输入逐字节相等。</li><li><strong>C3</strong>：元数据严格匹配 tenant_id、filename、size、sha256、status=READY、object_key。</li></ul>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h32">TDD-UP-004 · PDF 1024 字节上传完整持久化</h4>
+<p>版本：1；状态：示例。验收命题：PDF 1024 字节上传完整持久化。</p>
+<p>来源与关联：BDD-UP-002（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 POST /api/files 上传固定样本一次。</li><li>用返回的 file_id 读取 files/{tenant_id}/{file_id}/original 对象。</li><li>读取该 file_id 的元数据记录。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：响应 HTTP 201，body 含唯一 file_id。</li><li><strong>C2</strong>：对象字节与固定输入逐字节相等。</li><li><strong>C3</strong>：元数据严格匹配 tenant_id、filename、size、sha256、status=READY、object_key。</li></ul>
+<p>直接验证上层：BDD-UP-002。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h33">TDD-UP-005 · TXT 超限上传拒绝且无残留</h4>
+<p>版本：1；状态：示例。验收命题：TXT 超限上传拒绝且无残留。</p>
+<p>来源与关联：BDD-UP-005（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1025.txt</code>，1025 字节，配置 L=1024；SHA-256 <code>a46187ee0d51473c9907bafeb568beb7b1859de2f3b24363c3f8d408f6e1d2ef</code>。</p>
+<p>执行过程：</p>
+<ol><li>确认本次命名空间对象与元数据计数均为 0。</li><li>A1 在上传页上传固定样本一次，捕获同次网络响应。</li><li>核验错误提示，读取存储计数并打开文件库。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 413，body 严格等于 {code: FILE_TOO_LARGE}。</li><li><strong>C2</strong>：前端错误标识为 FILE_TOO_LARGE。</li><li><strong>C3</strong>：对象数、元数据数和文件库条目数均为 0。</li></ul>
+<p>直接验证上层：BDD-UP-005、ATDD-UP-003。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h34">TDD-UP-006 · PDF 超限上传拒绝且无残留</h4>
+<p>版本：1；状态：示例。验收命题：PDF 超限上传拒绝且无残留。</p>
+<p>来源与关联：BDD-UP-006（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1025.pdf</code>，1025 字节，配置 L=1024；SHA-256 <code>7894fefdf766b65e5c7d66e6f3decc01b7cc54ea7d0952171f692179fa905e5e</code>。</p>
+<p>执行过程：</p>
+<ol><li>确认本次命名空间对象与元数据计数均为 0。</li><li>A1 在上传页上传固定样本一次，捕获同次网络响应。</li><li>核验错误提示，读取存储计数并打开文件库。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 413，body 严格等于 {code: FILE_TOO_LARGE}。</li><li><strong>C2</strong>：前端错误标识为 FILE_TOO_LARGE。</li><li><strong>C3</strong>：对象数、元数据数和文件库条目数均为 0。</li></ul>
+<p>直接验证上层：BDD-UP-006、ATDD-UP-004。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h35">TDD-UP-007 · TXT 前端上传至文件库完整验收</h4>
+<p>版本：1；状态：示例。验收命题：TXT 前端上传至文件库完整验收。</p>
+<p>来源与关联：BDD-UP-003（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 在上传页选择指定样本，点击上传一次。</li><li>核验成功提示，捕获同次响应中的 file_id。</li><li>打开 /files 页面，按 file_id 打开内容，按固定等待策略读取文本。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 201 且界面显示上传成功。</li><li><strong>C2</strong>：本次 file_id 对应条目可见。</li><li><strong>C3</strong>：展示文本与固定 expected_text 完全一致。</li></ul>
+<p>直接验证上层：BDD-UP-003、ATDD-UP-001。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h36">TDD-UP-008 · PDF 前端上传至文件库完整验收</h4>
+<p>版本：1；状态：示例。验收命题：PDF 前端上传至文件库完整验收。</p>
+<p>来源与关联：BDD-UP-004（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 在上传页选择指定样本，点击上传一次。</li><li>核验成功提示，捕获同次响应中的 file_id。</li><li>打开 /files 页面，按 file_id 打开内容，按固定等待策略读取文本。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 201 且界面显示上传成功。</li><li><strong>C2</strong>：本次 file_id 对应条目可见。</li><li><strong>C3</strong>：展示文本与固定 expected_text 完全一致。</li></ul>
+<p>直接验证上层：BDD-UP-004、ATDD-UP-002。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h37">TDD-UP-009 · TXT 写入失败前端报错且不留残余</h4>
+<p>版本：1；状态：示例。验收命题：TXT 写入失败前端报错且不留残余。</p>
+<p>来源与关联：BDD-UP-007（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。测试前固定注入下一次 original 对象写入在落盘前失败；不得使用随机故障。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>确认命名空间计数为 0；固定注入本次 original 对象写入在落盘前失败。</li><li>A1 在前端上传固定样本一次，捕获同次响应。</li><li>检查错误提示、对象数、元数据数和文件库条目数。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 503，body 严格等于 {code: STORAGE_UNAVAILABLE}。</li><li><strong>C2</strong>：前端错误标识为 STORAGE_UNAVAILABLE。</li><li><strong>C3</strong>：对象数、元数据数和文件库条目数均为 0。</li></ul>
+<p>直接验证上层：BDD-UP-007、ATDD-UP-005。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h38">TDD-UP-010 · PDF 写入失败前端报错且不留残余</h4>
+<p>版本：1；状态：示例。验收命题：PDF 写入失败前端报错且不留残余。</p>
+<p>来源与关联：BDD-UP-008（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。测试前固定注入下一次 original 对象写入在落盘前失败；不得使用随机故障。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>确认命名空间计数为 0；固定注入本次 original 对象写入在落盘前失败。</li><li>A1 在前端上传固定样本一次，捕获同次响应。</li><li>检查错误提示、对象数、元数据数和文件库条目数。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 503，body 严格等于 {code: STORAGE_UNAVAILABLE}。</li><li><strong>C2</strong>：前端错误标识为 STORAGE_UNAVAILABLE。</li><li><strong>C3</strong>：对象数、元数据数和文件库条目数均为 0。</li></ul>
+<p>直接验证上层：BDD-UP-008、ATDD-UP-006。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h39">TDD-UP-011 · TXT 跨租户内容读取拒绝且原数据不变</h4>
+<p>版本：1；状态：示例。验收命题：TXT 跨租户内容读取拒绝且原数据不变。</p>
+<p>来源与关联：BDD-UP-009（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。数据准备固定由 A1 保存样本；目标读取请求身份固定为 tenant-B/user-B1。</p>
+<p>输入：<code>txt-1024.txt</code>，1024 字节，配置 L=1024；SHA-256 <code>ea4f2fb4fa99170a344dce00a627a71ff8e0a5a90cda30b999ab8059e50d265e</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 API 保存固定样本，确认 201，并记录对象与元数据快照。</li><li>B1 调用 GET /api/files/{file_id}/content 一次。</li><li>读取完整响应并比较 A1 对象与元数据快照。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 404，body 严格等于 {code: NOT_FOUND}，无文件内容及元数据。</li><li><strong>C2</strong>：A1 对象字节和元数据与请求前完全一致。</li></ul>
+<p>直接验证上层：BDD-UP-009、ATDD-UP-007。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h4 id="example-h40">TDD-UP-012 · PDF 跨租户内容读取拒绝且原数据不变</h4>
+<p>版本：1；状态：示例。验收命题：PDF 跨租户内容读取拒绝且原数据不变。</p>
+<p>来源与关联：BDD-UP-010（refines）。</p>
+<p>前置：示例环境 EX-ENV@1：UTC；租户 A 的用户 A1 已登录；本次 run_id 命名空间为空且与其他用例隔离；上传大小上限 L=1024 字节；存储与解析可用。数据准备固定由 A1 保存样本；目标读取请求身份固定为 tenant-B/user-B1。</p>
+<p>输入：<code>pdf-1024.pdf</code>，1024 字节，配置 L=1024；SHA-256 <code>69b84f2c906cbf50a42f232910b5e19006ed500b1c0c0d54eebca9abd2cde901</code>。</p>
+<p>执行过程：</p>
+<ol><li>A1 通过 API 保存固定样本，确认 201，并记录对象与元数据快照。</li><li>B1 调用 GET /api/files/{file_id}/content 一次。</li><li>读取完整响应并比较 A1 对象与元数据快照。</li></ol>
+<p>联合验收条件：</p>
+<ul><li><strong>C1</strong>：HTTP 404，body 严格等于 {code: NOT_FOUND}，无文件内容及元数据。</li><li><strong>C2</strong>：A1 对象字节和元数据与请求前完全一致。</li></ul>
+<p>直接验证上层：BDD-UP-010、ATDD-UP-008。</p>
+<p>时间与清理：按 EX-ENV@1 固定策略执行；每次执行独立准备及清理；完整字段见 JSON。</p>
+<h2 id="example-h41">7. 最终语义与代码映射</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">TDD ID</th><th scope="col">唯一代码测试实例</th><th scope="col">BVT</th><th scope="col">当前状态</th></tr></thead><tbody><tr><td>TDD-UP-001</td><td><code>test_upload_contract.UploadContractTests.test_001_txt_1023_persist</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-002</td><td><code>test_upload_contract.UploadContractTests.test_002_txt_1024_persist</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-003</td><td><code>test_upload_contract.UploadContractTests.test_003_pdf_1023_persist</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-004</td><td><code>test_upload_contract.UploadContractTests.test_004_pdf_1024_persist</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-005</td><td><code>test_upload_contract.UploadContractTests.test_005_txt_oversize</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-006</td><td><code>test_upload_contract.UploadContractTests.test_006_pdf_oversize</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-007</td><td><code>test_upload_contract.UploadContractTests.test_007_txt_ui_content</code></td><td>是</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-008</td><td><code>test_upload_contract.UploadContractTests.test_008_pdf_ui_content</code></td><td>是</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-009</td><td><code>test_upload_contract.UploadContractTests.test_009_txt_storage_failure</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-010</td><td><code>test_upload_contract.UploadContractTests.test_010_pdf_storage_failure</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-011</td><td><code>test_upload_contract.UploadContractTests.test_011_txt_tenant_isolation</code></td><td>否</td><td>已编写，未接入真实系统</td></tr><tr><td>TDD-UP-012</td><td><code>test_upload_contract.UploadContractTests.test_012_pdf_tenant_isolation</code></td><td>否</td><td>已编写，未接入真实系统</td></tr></tbody></table></div>
+<p>12 条最终 TDD 对应 12 个独立 unittest 测试方法。公共方法只复用动作和断言，不循环执行多个语义场景。测试收集器能分别列出每个入口，映射表保存语义内容摘要。</p>
+<h2 id="example-h42">8. 上层直接验收与共享关系</h2>
+<p>TDD-UP-007 与 TDD-UP-008 分别执行 TXT、PDF 的真实前端到文件库路径，同时为对应 BDD 和 ATDD 提供直接证据；存储模块通过不能替代它们。</p>
+<p>TDD-UP-005、006 同时验证前端大小拒绝与无副作用的系统规则；009、010 同时验证保存失败的前端反馈与系统无残留；011、012 验证租户隔离的业务与系统规则。共享证据必须按对应条件审查，不能只自动汇总。</p>
+<p>TDD-UP-001、003 是根据合法大小规则补充的上限内代表场景，与上限场景输入不同，不能用它们替代上限用例的直接验收。该区别在 <code>parents.relation</code> 中明确登记。</p>
+<p>当一个下层行为确实服务多个业务入口时，可在 <code>parents</code> 增加多个来源；不能因为层级展示限制而复制相同代码用例。共享仍需保证上下文和验收目的兼容。</p>
+<h2 id="example-h43">9. 代码示例如何使用</h2>
+<p>文件：<code>examples/test_upload_contract.py</code>、<code>examples/adapter_contract.py</code>、<code>examples/semantic-cases.json</code>、<code>examples/mapping.json</code>、<code>examples/fixtures.json</code>。</p>
+<p>在规范目录执行：</p>
+<div class="code-wrap"><div class="code-label">bash</div><pre><code>python3 -m unittest discover -s examples -p &#x27;test_*.py&#x27; -v</code></pre></div>
+<p>未设置 <code>UPLOAD_ADAPTER_FACTORY</code> 时，12 条用例逐条 SKIP，说明真实系统适配器缺失。这个结果不代表产品通过，验收状态为 BLOCKED。适配器格式为 <code>模块名:工厂函数名</code>，工厂接收 run_id 并返回满足接口契约的实例。</p>
+<p>接入后，适配器须真实执行 UI/API 动作并保存逐条件证据。模板自身不会自动提供被测服务，也不提供虚构的执行报告。Python 单测输出只是基础结果，正式项目还需按 04 的报告模板导出构建、语义、环境、逐条件实际值和证据。</p>
+<p>代码摘录说明一条用例可有多个联合断言：</p>
+<div class="code-wrap"><div class="code-label">python</div><pre><code>def test_002_txt_1024_persist(self):
+    self.persist(&quot;TDD-UP-002&quot;, &quot;txt-1024.txt&quot;)
+
+# persist 内分别检验：201、原文件字节、完整元数据契约。
+# 这些检查共同定义一次确定上传的成功，不包含输入选择分支。</code></pre></div>
+<h2 id="example-h44">10. 评审示例的结论边界</h2>
+<p>可静态检查的事项：记录完整、ID 唯一、6 个参数组合独立登记、12 对映射完整、代码实例真实可收集、样本大小与摘要一致、上层存在直接验收计划。</p>
+<p>仍需真实项目确认的事项：业务假设、接口可用性、适配器动作与观察真实性、测试检错能力、真实 UI 和存储行为、产品验收结果。结构检查不能证明这些事项已经成立。</p></section>
+<section class="panel" id="templates" role="tabpanel" aria-labelledby="tab-templates" tabindex="0"><h1 id="templates-h1">06 · 模板与评审清单</h1>
+<h2 id="templates-h2">1. 需求文档模板</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>需求 ID / 版本 / 状态 / 负责人：
+业务问题与现有事实：
+目标用户及使用场景：
+用户目标与预期价值：
+价值指标、计算口径、数据来源和观察窗口：
+范围：
+非目标：
+业务规则及编号：
+已确认约束：
+待决问题、负责人和解决时间：
+ATDD 用例清单及版本：
+验收负责人和确认记录：</code></pre></div>
+<h2 id="templates-h3">2. 系统需求文档模板</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>系统需求 ID / 版本 / 状态 / 负责人：
+来源需求和 ATDD：
+系统边界、外部依赖、角色与权限：
+输入、输出和数据字典：
+状态集合、触发事件及转换规则：
+持久化、归属、一致性和生命周期规则：
+异常、拒绝行为和恢复规则：
+性能、容量、可靠性等适用约束：
+参数域、边界和组合约束：
+BDD 用例清单：
+ATDD 覆盖与直接验收计划：
+新增范围确认记录及待决项：</code></pre></div>
+<h2 id="templates-h4">3. 技术设计模板</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>设计 ID / 版本 / 状态 / 负责人：
+来源系统需求和 BDD：
+模块职责与交互顺序：
+接口请求、响应、状态码与版本：
+数据结构、持久化位置、对象定位和关联规则：
+同步完成点或异步时序与超时：
+事务、一致性、幂等、失败补偿等适用机制：
+配置域、边界与有效及无效组合：
+测试入口、观察入口与故障注入入口：
+固定样本、环境、隔离和清理方案：
+TDD 语义用例清单与 BDD 覆盖：
+上层端到端直接验证用例：
+开发测试并行所需契约交付清单：
+设计方案完成时间、可选草稿分支及显式假设：
+最终 TDD 语义基线版本及确定时间 t0：
+草稿处置：逐条核验后复用、修改、重写或弃用，记录依据：
+开发轨完成时间 t1；正式编码周期=t1−t0；探索投入单独记录：
+变更影响及待决项：</code></pre></div>
+<h2 id="templates-h5">4. 语义用例编写模板</h2>
+<p>对应第 02 章七个维度、38 条标准。按字段展开填写；原子性只是 G-02，其他适用项也必须满足。</p>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>ID / 标题 / 层级 / 版本 / 状态：
+负责人、确认记录与内容摘要：
+需求来源及版本：
+设计来源及版本：
+上层 ID、关系类型及覆盖目的：
+单一验收命题：
+
+Given / 前置条件：
+  操作主体、租户、角色、登录及授权范围：
+  初始资源、状态、数量与关系：
+  前置的建立及实际核验方法：
+  环境及配置快照、版本、语言和时区：
+  外部依赖就绪条件；适用的故障位置、次数及生效核验：
+Input / 输入：
+  本条完整且唯一的参数组合；省略字段及固定默认值：
+  参数类型、单位、精度、边界包含关系及本条具体值：
+  固定样本的位置、版本、大小、编码、内容规则与摘要：
+  动态值生成或捕获来源、关联规则和隔离作用域：
+When / 执行过程：
+  S1：准备与核验前置。
+  S2：目标动作的主体、入口、对象、参数、次数及触发点。
+  S3：固定顺序的后续动作和只读观察，明确对象关联。
+  每个等待的起点、观察谓词、周期、截止及超时结论：
+  已确认的业务重试序列；不涉及重试时明确只执行一次：
+Then / 联合验收条件：
+  C1：唯一预期；独立预期来源；精确比较谓词；观察位置与时点；证据。
+  C2：唯一预期；独立预期来源；精确比较谓词；观察位置与时点；证据。
+  按需列至 Cn：覆盖返回、内容、持久化、状态、关联及适用的无副作用条件。
+  所有条件必须同时满足；任一已确证违例即 FAIL。
+  必要前置或观察不可用时的 BLOCKED 说明；不得将未观察项计为通过。
+
+隔离与复现：
+  独立数据准备、命名空间及对其他用例无依赖的说明：
+  固定清理动作、恢复目标、核验方式及清理失败处置：
+  依赖、时钟及适用的不确定因素控制方式：
+  保存展开输入、动态绑定、各次尝试和原始失败的方式：
+
+优先级、风险与 BVT 标签：
+适用性：按标准编号记录不适用项及依据；未决项不得填为不适用。
+最终 TDD 对应代码实例与版本、逐 C 断言关系：
+代码未就绪时填待编写；正式代码交付前必须完成唯一映射。</code></pre></div>
+<p>模板中的占位文字必须在基线前填写完成。无法确定的信息标记为待决项，不能将占位内容交给 AI 猜测执行。</p>
+<h2 id="templates-h6">5. 参数域与场景表模板</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">场景 ID</th><th scope="col">参数及固定值</th><th scope="col">边界依据</th><th scope="col">有效性及确定预期</th><th scope="col">TDD ID</th><th scope="col">纳入或排除依据</th></tr></thead><tbody><tr><td>待填写</td><td>完整参数组合</td><td>规格条目及单位</td><td>一个确定结论</td><td>待填写</td><td>已确认范围或约束</td></tr></tbody></table></div>
+<p>每行只表示一个场景。表格中不得使用“任选”“A/B 均可”“成功或失败”等表达。无效组合有定义的拒绝行为时，也需要独立测试。</p>
+<h2 id="templates-h7">6. 映射表模板</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">TDD ID</th><th scope="col">语义版本及摘要</th><th scope="col">上层来源</th><th scope="col">代码实例 ID</th><th scope="col">代码版本</th><th scope="col">C1…Cn 对应断言</th><th scope="col">BVT</th><th scope="col">就绪状态</th></tr></thead><tbody><tr><td>待填写</td><td>待填写</td><td>一个或多个明确 ID</td><td>唯一实例</td><td>待填写</td><td>逐项对应</td><td>是 / 否字段实际填一值</td><td>待填写</td></tr></tbody></table></div>
+<p>此表是字段说明，实际用例记录中的 BVT 必须为一个明确布尔值。实例映射只登记正式测试入口；公共辅助函数不单独占行。</p>
+<h2 id="templates-h8">7. 执行报告模板</h2>
+<div class="code-wrap"><div class="code-label">json</div><pre><code>{
+  &quot;run_id&quot;: &quot;填写唯一运行编号&quot;,
+  &quot;semantic_id&quot;: &quot;填写 TDD ID&quot;,
+  &quot;semantic_version&quot;: &quot;填写版本&quot;,
+  &quot;semantic_digest&quot;: &quot;填写内容摘要&quot;,
+  &quot;code_instance&quot;: &quot;填写唯一实例&quot;,
+  &quot;code_revision&quot;: &quot;填写提交&quot;,
+  &quot;build&quot;: &quot;填写被测构建&quot;,
+  &quot;environment&quot;: &quot;填写环境版本&quot;,
+  &quot;adapter_revision&quot;: &quot;填写适配器版本&quot;,
+  &quot;fixture_digest&quot;: &quot;填写样本摘要&quot;,
+  &quot;resolved_inputs&quot;: {},
+  &quot;actions&quot;: [],
+  &quot;assertions&quot;: [
+    {
+      &quot;condition&quot;: &quot;C1&quot;,
+      &quot;expected&quot;: &quot;填写预期&quot;,
+      &quot;actual&quot;: &quot;填写真实观察&quot;,
+      &quot;status&quot;: &quot;填写实际状态&quot;,
+      &quot;evidence&quot;: &quot;填写证据位置&quot;
+    }
+  ],
+  &quot;result&quot;: &quot;填写真实执行结论&quot;,
+  &quot;reason&quot;: &quot;填写失败、阻塞等原因&quot;,
+  &quot;cleanup&quot;: &quot;填写清理结果&quot;
+}</code></pre></div>
+<p>不能用模板中的占位字符串形成正式报告，也不能在未执行时预填 PASS。</p>
+<h2 id="templates-h9">8. 评审清单</h2>
+<h3 id="templates-h10">需求与系统评审</h3>
+<ul><li><span class="check-box" aria-label="待检查">□</span> 用户目标、范围、非目标和业务规则已明确。</li><li><span class="check-box" aria-label="待检查">□</span> ATDD 每条场景确定，没有可选输入、路径及结果。</li><li><span class="check-box" aria-label="待检查">□</span> BDD 覆盖系统行为、状态、数据和适用的异常及边界。</li><li><span class="check-box" aria-label="待检查">□</span> 新增场景有需求或设计依据，没有未经确认的范围扩张。</li><li><span class="check-box" aria-label="待检查">□</span> 上层验收有直接观察计划，不仅依赖下层汇总。</li></ul>
+<h3 id="templates-h11">语义与设计评审</h3>
+<p>每项对应第 02 章同编号标准及其正反例。只检查原子性不能得出语义编写合格的结论。</p>
+<h4 id="templates-h12">目标与边界</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> G-01：明确对象、场景和单一验收命题。</li><li><span class="check-box" aria-label="待检查">□</span> G-02：一个确定场景；多个条件为同一行为的必要联合条件。</li><li><span class="check-box" aria-label="待检查">□</span> G-03：要求有确认依据，技术深度符合层级。</li><li><span class="check-box" aria-label="待检查">□</span> G-04：页面、对象、术语和状态只有一种解释。</li></ul>
+<h4 id="templates-h13">输入</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> I-01：主体、租户、身份、权限和登录状态固定。</li><li><span class="check-box" aria-label="待检查">□</span> I-02：初态、已有数据、数量和关系可构造、可核验。</li><li><span class="check-box" aria-label="待检查">□</span> I-03：环境配置及默认值可按版本展开，省略与空值不混同。</li><li><span class="check-box" aria-label="待检查">□</span> I-04：完整参数组合唯一，需覆盖的组合分别建例。</li><li><span class="check-box" aria-label="待检查">□</span> I-05：样本内容、编码、大小和摘要可唯一还原。</li><li><span class="check-box" aria-label="待检查">□</span> I-06：边界值、单位、精度、包含关系明确且分别实例化。</li><li><span class="check-box" aria-label="待检查">□</span> I-07：动态值的生成、捕获与关联规则固定。</li><li><span class="check-box" aria-label="待检查">□</span> I-08：依赖状态及适用的故障注入可确定触发。</li></ul>
+<h4 id="templates-h14">过程</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> P-01：每个动作的主体、入口、对象及操作明确。</li><li><span class="check-box" aria-label="待检查">□</span> P-02：无条件选择、替代入口或临场分支。</li><li><span class="check-box" aria-label="待检查">□</span> P-03：顺序、次数、触发点与观察时点明确。</li><li><span class="check-box" aria-label="待检查">□</span> P-04：等待同一谓词，周期、截止与超时结论固定。</li><li><span class="check-box" aria-label="待检查">□</span> P-05：重试是已定义的行为，不能补救性重试直到通过。</li><li><span class="check-box" aria-label="待检查">□</span> P-06：准备和观察不会帮系统完成或修补目标行为。</li></ul>
+<h4 id="templates-h15">输出</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> O-01：确定输入对应唯一返回结果。</li><li><span class="check-box" aria-label="待检查">□</span> O-02：内容、字段类型、顺序与比较方式精确。</li><li><span class="check-box" aria-label="待检查">□</span> O-03：适用的持久化对象、位置、完整性和完成时点明确。</li><li><span class="check-box" aria-label="待检查">□</span> O-04：状态、数量和关联关系能定位到本次动作。</li><li><span class="check-box" aria-label="待检查">□</span> O-05：无副作用要求明确对象、范围与观察边界。</li><li><span class="check-box" aria-label="待检查">□</span> O-06：适用的时间、性能与容差使用固定测量方法及阈值。</li><li><span class="check-box" aria-label="待检查">□</span> O-07：C1…Cn 覆盖全部承诺且必须全部满足。</li><li><span class="check-box" aria-label="待检查">□</span> O-08：错误反馈主体、内容与披露范围明确。</li></ul>
+<h4 id="templates-h16">观察与证据</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> V-01：每个条件都有真实观察入口与证据。</li><li><span class="check-box" aria-label="待检查">□</span> V-02：预期独立于被测输出，不存在自证循环。</li><li><span class="check-box" aria-label="待检查">□</span> V-03：证据范围与命题一致，上层有直接验证。</li><li><span class="check-box" aria-label="待检查">□</span> V-04：未知、阻塞、失败和通过明确区分，失败不被隐藏。</li></ul>
+<h4 id="templates-h17">隔离与复现</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> R-01：能独立准备和执行，不依赖上一条用例。</li><li><span class="check-box" aria-label="待检查">□</span> R-02：清理、恢复及失败处置明确，不污染后续执行。</li><li><span class="check-box" aria-label="待检查">□</span> R-03：外部依赖及不确定因素有确认的控制或记录策略。</li><li><span class="check-box" aria-label="待检查">□</span> R-04：失败可以重放，重跑保留独立记录。</li></ul>
+<h4 id="templates-h18">追踪与交付</h4>
+<ul><li><span class="check-box" aria-label="待检查">□</span> M-01：ID、层级、版本、来源和影响分析可追踪。</li><li><span class="check-box" aria-label="待检查">□</span> M-02：引用可访问且带版本，关键占位和待决项已解决。</li><li><span class="check-box" aria-label="待检查">□</span> M-03：正式代码交付时一对一且逐条件有断言映射；未就绪状态透明。</li><li><span class="check-box" aria-label="待检查">□</span> M-04：所有适用项满足，不适用项有明确依据。</li></ul>
+<h3 id="templates-h19">代码用例评审</h3>
+<ul><li><span class="check-box" aria-label="待检查">□</span> 每条最终 TDD 有且只有一个正式代码实例。</li><li><span class="check-box" aria-label="待检查">□</span> 每个实例可单独收集、选择、执行并报告。</li><li><span class="check-box" aria-label="待检查">□</span> 没有隐藏多场景循环，没有以 subTest 汇总替代独立实例。</li><li><span class="check-box" aria-label="待检查">□</span> 每个验收条件都有对应断言或证据谓词。</li><li><span class="check-box" aria-label="待检查">□</span> 期望值来自契约和独立样本，不来自被测输出本身。</li><li><span class="check-box" aria-label="待检查">□</span> 正向及关键负向对照已验证，失败未被吞掉。</li><li><span class="check-box" aria-label="待检查">□</span> 替身核验与真实系统验证分别记录。</li></ul>
+<h3 id="templates-h20">交付评审</h3>
+<ul><li><span class="check-box" aria-label="待检查">□</span> 语义、代码、构建、环境和证据版本一致。</li><li><span class="check-box" aria-label="待检查">□</span> 全部约定场景已执行，失败与未验证项未被隐藏。</li><li><span class="check-box" aria-label="待检查">□</span> ATDD、BDD 有对应范围的直接验证证据。</li><li><span class="check-box" aria-label="待检查">□</span> BVT 与完整验收结果分开呈现。</li><li><span class="check-box" aria-label="待检查">□</span> 变更影响、失效证据、退役映射和遗留项已经处理。</li><li><span class="check-box" aria-label="待检查">□</span> 价值指标有后续观察责任人，功能通过未被宣称为商业价值已实现。</li></ul>
+<h2 id="templates-h21">9. 变更单模板</h2>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>变更 ID / 发起人 / 日期：
+问题及证据：
+变更类别：需求、设计、语义、代码用例、实现、环境中明确填写一类。
+旧版本及内容：
+新版本及内容：
+拆分、合并或退役关系：
+受影响需求、上层用例、最终 TDD、代码实例及构建：
+需失效的旧执行记录：
+重新评审及执行计划：
+决策与负责人：</code></pre></div>
+<h2 id="templates-h22">10. 团队采用前需填写的组织信息</h2>
+<p>本规范不预设具体公司角色、工具、发布权限和时限。采用时填写：各角色责任人、语义与代码仓库、CI 平台、构建与环境命名、证据存放位置、保留周期、BVT 清单、完整验收范围、例外决策人及试点度量周期。</p>
+<h2 id="templates-h23">11. 两轮生成、差异及溯源模板</h2>
+<p>ATDD→BDD 与 BDD→TDD 都使用此模板。按实际阶段填写，不将两个阶段的工作集混在一起。</p>
+<div class="code-wrap"><div class="code-label">text</div><pre><code>阶段及本次切片范围：
+输入快照：需求、ATDD、系统需求、BDD、设计、公共约束中的适用材料及版本。
+事实边界：已确认条目、草稿设想、待决项，以及公共约束的适用依据。
+第一轮工作集 A：入口用例清单、生成候选、上层覆盖和缺口。
+第二轮工作集 B：入口文档条目、独立生成候选及来源；生成时不读取 A。
+比较范围：主体、初态、参数、样本、路径、验收目的、范围和全部预期。
+最终拟定用例集：唯一 ID 清单、内容版本及候选合并关系。
+正向覆盖：上层用例到下层；文档条目到下层。
+反向溯源：每条下层用例到具体上层依据及支撑解释。
+未决项及其影响范围：是否阻塞本切片，不能仅通过移出列表消除缺口。
+负责人决策记录：问题、依据、影响、决定、责任人、日期及所依据版本。
+基线：版本、确认记录；最终 TDD 基线确定时记录 t0。</code></pre></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">候选 ID / 轮次</th><th scope="col">文档来源与版本</th><th scope="col">上层 ID 及支撑解释</th><th scope="col">与另一轮的差异</th><th scope="col">缺口分类与决定</th><th scope="col">状态 / 最终 ID</th></tr></thead><tbody><tr><td>实际填写</td><td>定位到具体条目</td><td>找不到时明确登记，不强挂</td><td>重复、补条件、补场景、范围不同或冲突</td><td>关联遗漏、上层缺口、公共约束、待决、疑似超范围；填写依据及负责人决定</td><td>按第 03 章状态填写，保留合并、排除和暂缓记录</td></tr></tbody></table></div>
+<ul><li><span class="check-box" aria-label="待检查">□</span> 两轮使用同一输入快照；变更后重验受影响部分。</li><li><span class="check-box" aria-label="待检查">□</span> 第二轮先独立生成，再与第一轮比较；没有直接拼接两份结果。</li><li><span class="check-box" aria-label="待检查">□</span> 全部候选有处置记录，重复项有最终归宿，不同场景没有合并成 OR。</li><li><span class="check-box" aria-label="待检查">□</span> 上层覆盖与文档覆盖均检查，每条最终用例有反向来源及必要性解释。</li><li><span class="check-box" aria-label="待检查">□</span> 无法关联的候选已经分类；AI 没有自行把未定行为变成验收承诺。</li><li><span class="check-box" aria-label="待检查">□</span> 新范围、行为变化、公共约束适用性及设计取舍有相应负责人决策。</li><li><span class="check-box" aria-label="待检查">□</span> 没有为现有系统文档或设计反向编造 ATDD、BDD。</li><li><span class="check-box" aria-label="待检查">□</span> 影响当前切片的冲突和未决项已关闭，最终只确认一份基线。</li></ul></section></main></div></div>
+<footer class="footer"><div class="shell"><span>语义基线 → 并行开发与测试 → 真实系统证据 → 分层验收</span><span>离线文档 · 与 Markdown 同源生成</span></div></footer><script>const TOCS={"overview": [["overview-h2", "阅读入口"], ["overview-h3", "已确认的原则"], ["overview-h4", "规范词与适用边界"], ["overview-h5", "使用方法"], ["overview-h6", "参考与方法来源"]], "process": [["process-h2", "1. 目标与运行方式"], ["process-h4", "2. 阶段、产出与门禁"], ["process-h5", "3. 角色责任"], ["process-h6", "4. 开发、测试如何并行"], ["process-h7", "5. 系统不存在时，测试能确认什么"], ["process-h8", "6. 变更与缺陷回流"], ["process-h9", "7. BVT、回归与交付"], ["process-h10", "8. 试点与度量"]], "standard": [["standard-h2", "1. 什么样的语义用例才合格"], ["standard-h3", "2. 目标与边界标准"], ["standard-h4", "3. 输入标准"], ["standard-h5", "4. 过程标准"], ["standard-h6", "5. 输出与验收标准"], ["standard-h7", "6. 观察与证据标准"], ["standard-h8", "7. 隔离与复现标准"], ["standard-h9", "8. 追踪与交付标准"], ["standard-h10", "9. 把标准变成实际写作顺序"], ["standard-h11", "10. 两条完整写法示范"], ["standard-h15", "11. 使用这份标准作出明确结论"]], "mapping": [["mapping-h2", "1. 三层分别负责什么"], ["mapping-h3", "2. ATDD 怎样拆成 BDD"], ["mapping-h6", "3. BDD 怎样拆成 TDD"], ["mapping-h12", "4. 同一个上传需求的拆分示例"], ["mapping-h13", "5. 两类关系分别管理"], ["mapping-h14", "6. 关联类型"], ["mapping-h15", "7. 上层直接验收计划"], ["mapping-h16", "8. 最小数据模型"], ["mapping-h17", "9. 独立代码实例的判定"], ["mapping-h18", "10. 参数域与场景登记"], ["mapping-h19", "11. 一致性检查"], ["mapping-h20", "12. 生命周期与执行状态"], ["mapping-h21", "13. 拆分、合并与退役"], ["mapping-h22", "14. BVT 选择与报告"]], "loops": [["loops-h2", "1. 共同执行契约"], ["loops-h3", "2. 开发侧 loop"], ["loops-h4", "3. 测试侧 loop"], ["loops-h5", "4. 代码用例质量核验"], ["loops-h6", "5. AI 行为边界"], ["loops-h7", "6. 执行证据格式"], ["loops-h8", "7. 反馈开发的最小包"], ["loops-h9", "8. 两段可复用的 AI 指令"], ["loops-h12", "9. ATDD→BDD 两轮生成指令"], ["loops-h13", "10. BDD→TDD 两轮生成指令"]], "example": [["example-h2", "1. 示例性质与范围"], ["example-h3", "2. 需求文档示例：REQ-UP@1"], ["example-h4", "3. 系统需求示例：SYS-UP@1"], ["example-h5", "4. 技术设计示例：DES-UP@1"], ["example-h6", "5. 参数与边界登记：EX-DOMAIN@1"], ["example-h7", "6. 完整用例记录"], ["example-h41", "7. 最终语义与代码映射"], ["example-h42", "8. 上层直接验收与共享关系"], ["example-h43", "9. 代码示例如何使用"], ["example-h44", "10. 评审示例的结论边界"]], "templates": [["templates-h2", "1. 需求文档模板"], ["templates-h3", "2. 系统需求文档模板"], ["templates-h4", "3. 技术设计模板"], ["templates-h5", "4. 语义用例编写模板"], ["templates-h6", "5. 参数域与场景表模板"], ["templates-h7", "6. 映射表模板"], ["templates-h8", "7. 执行报告模板"], ["templates-h9", "8. 评审清单"], ["templates-h21", "9. 变更单模板"], ["templates-h22", "10. 团队采用前需填写的组织信息"], ["templates-h23", "11. 两轮生成、差异及溯源模板"]]};const FILES={"overview": "README.md", "process": "01-process.md", "standard": "02-semantic-standard.md", "mapping": "03-traceability.md", "loops": "04-ai-workflows.md", "example": "05-upload-example.md", "templates": "06-templates.md"};
+
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+const panels=[...document.querySelectorAll('[role="tabpanel"]')];
+const search=document.getElementById('search');
+const status=document.getElementById('search-status');
+const toc=document.getElementById('toc-links');
+let active='process';
+function clearMarks(){document.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(document.createTextNode(m.textContent));p.normalize();});}
+function select(id,scroll=false){
+ if(!panels.some(p=>p.id===id))id='process';active=id;
+ restoreDetails();
+ search.value='';clearMarks();document.body.classList.remove('searching');
+ document.body.classList.toggle('process-view',id==='process');
+ document.body.classList.toggle('standard-view',id==='standard');
+ tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;});
+ panels.forEach(p=>p.hidden=p.id!==id);
+ toc.replaceChildren();TOCS[id].forEach(([anchor,label])=>{const a=document.createElement('a');a.href='#'+anchor;a.textContent=label;toc.appendChild(a);});
+ status.textContent='全文离线可读';document.getElementById('empty').style.display='none';
+ document.getElementById('download-current').href=FILES[id];
+ if(scroll)document.querySelector('.tools').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1))||new URLSearchParams(location.search).get('chapter')||'process';const node=document.getElementById(id);const panel=node?.closest('[role="tabpanel"]');select(panel?.id||'process');if(location.hash&&node&&node!==panel)setTimeout(()=>node.scrollIntoView(),0);}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');history.replaceState(null,'','#'+id);select(id,true);});
+ t.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();tabs[j].click();tabs[j].focus();});
+});
+function highlight(root,q){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ let count=0;for(const n of nodes){const text=n.nodeValue;const low=text.toLocaleLowerCase();const needle=q.toLocaleLowerCase();let start=0,at=low.indexOf(needle);if(at<0)continue;if(n.parentElement?.closest('svg')){count+=low.split(needle).length-1;continue;}const frag=document.createDocumentFragment();while(at>=0){frag.append(document.createTextNode(text.slice(start,at)));const m=document.createElement('mark');m.textContent=text.slice(at,at+q.length);frag.append(m);count++;start=at+q.length;at=low.indexOf(needle,start);}frag.append(document.createTextNode(text.slice(start)));n.replaceWith(frag);}return count;
+}
+let searchDetails=[];
+function restoreDetails(){searchDetails.forEach(d=>d.open=false);searchDetails=[];}
+search.addEventListener('input',()=>{clearMarks();restoreDetails();const q=search.value.trim();if(!q){select(active);search.focus();return;}document.body.classList.add('searching');let matches=0,chapters=0;panels.forEach(p=>{const count=highlight(p,q);p.hidden=count===0;matches+=count;if(count)chapters++;});document.querySelectorAll('details:not([open])').forEach(d=>{if(d.querySelector('mark')){d.open=true;searchDetails.push(d);}});status.textContent=`${chapters} 个章节 · ${matches} 处匹配`;document.getElementById('empty').style.display=matches?'none':'block';});
+const printDetails=[];
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;printDetails.push(d);});});
+window.addEventListener('afterprint',()=>{printDetails.splice(0).forEach(d=>d.open=false);});
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('flow-version').addEventListener('change',event=>{
+ const path=event.target.value;
+ if(!['v1.html','index.html'].includes(path))return;
+ const destination=new URL(path,location.href);
+ destination.searchParams.set('chapter',active);
+ // Keep the chapter in the query, so the browser does not scroll to a fragment.
+ location.assign(destination.href);
+});
+window.addEventListener('pageshow',()=>{document.getElementById('flow-version').value=location.pathname.endsWith('/v1.html')?'v1.html':'index.html';});
+window.addEventListener('hashchange',fromHash);fromHash();
+</script></body></html>
