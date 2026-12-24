@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 2250" width="1280" height="2250" role="img" aria-labelledby="v3-title v3-desc">
+<title id="v3-title">V3 · 两阶段编码，开发与测试 AI 双循环持续协作</title>
+<desc id="v3-desc">用户需求分析开始即可草稿编码。ATDD、BDD 确认且设计确定后正式开工。基线阶段：开发 AI 循环实现功能、基础自测、修正缺口；测试 AI 独立循环细化 TDD 语义、挖掘遗漏、推动负责人评审，并对已有增量提前检查。有效 TDD 输入后，对应范围进入质量提升。开发 AI 校准正式代码用例、修复实现、复用回归；测试 AI 审查用例、真实验证、挖掘补漏。开发向测试交付构建、代码用例和证据，测试反馈缺陷、错漏断言及确认后的新场景。两轨证据汇合，经真实验收后交付。四个环是同一开发和测试角色在两个阶段的职责展开，不表示四支团队或测试到第二阶段才介入。</desc>
+<defs><radialGradient id="v3-glow"><stop stop-color="#f0f6f6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="v3-gate" x2="1" y2="1"><stop stop-color="#205a67"/><stop offset="1" stop-color="#173d4b"/></linearGradient></defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"><path d="M0 0H1280V2250H0Z" fill="#fff"/>
+<text x="80" y="61" text-anchor="start" font-size="32" fill="#193a49" font-weight="700">两个阶段，始终双循环</text>
+<text x="80" y="95" text-anchor="start" font-size="16" fill="#617986" font-weight="400">开发持续实现与修复 · 测试独立细化、审查与补漏 · 职责随阶段演进</text>
+<text x="1190" y="60" text-anchor="end" font-size="11" fill="#617986" font-weight="650">V3 / DUAL AI LOOPS</text>
+<text x="80" y="143" text-anchor="start" font-size="14" fill="#193a49" font-weight="650">需求与设计形成期</text>
+<text x="1190" y="143" text-anchor="end" font-size="14" fill="#b9852b" font-weight="550">编码草稿从需求分析开始</text>
+<circle cx="220" cy="230" r="67" fill="#f7fafa"/><circle cx="220" cy="230" r="60" fill="#e5f4ef"/>
+<text x="220" y="221" text-anchor="middle" font-size="12" fill="#178b82" font-weight="700">ATDD</text>
+<text x="220" y="249" text-anchor="middle" font-size="20" fill="#193a49" font-weight="650">用户需求</text>
+<text x="220" y="322" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">原始文档 · UR 清单 · ATDD</text>
+<circle cx="640" cy="230" r="67" fill="#f7fafa"/><circle cx="640" cy="230" r="60" fill="#eaf2fb"/>
+<text x="640" y="221" text-anchor="middle" font-size="12" fill="#548fc4" font-weight="700">BDD</text>
+<text x="640" y="249" text-anchor="middle" font-size="20" fill="#193a49" font-weight="650">系统需求</text>
+<text x="640" y="322" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">原始文档 · SR 清单 · BDD</text>
+<circle cx="1060" cy="230" r="67" fill="#f7fafa"/><circle cx="1060" cy="230" r="60" fill="#eeedf9"/>
+<text x="1060" y="221" text-anchor="middle" font-size="12" fill="#6574ba" font-weight="700">DESIGN</text>
+<text x="1060" y="249" text-anchor="middle" font-size="20" fill="#193a49" font-weight="650">方案设计</text>
+<text x="1060" y="322" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">设计原文 · DES 清单 · TDD 草案</text>
+<path d="M287 220 C378 173 482 173 573 220" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M573.0,220.0 L564.8,210.0 L560.1,218.8Z" fill="#178b82"/>
+<path d="M707 220 C798 173 902 173 993 220" fill="none" stroke="#548fc4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M993.0,220.0 L984.8,210.0 L980.1,218.8Z" fill="#548fc4"/>
+<path d="M153 230 C105 230 105 361 180 361 H1100" fill="none" stroke="#b9852b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M1100.0,361.0 L1088.0,356.0 L1088.0,366.0Z" fill="#b9852b"/>
+<text x="640" y="389" text-anchor="middle" font-size="14" fill="#b9852b" font-weight="400">草稿编码与分析设计并行：验证假设、反馈发现，正式开工后核查复用</text>
+<path d="M1127 241 C1200 241 1210 290 1210 350 C1210 420 1080 458 913 458" fill="none" stroke="#9ab2bb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M913.0,458.0 L925.0,463.0 L925.0,453.0Z" fill="#9ab2bb"/>
+<ellipse cx="640" cy="458" rx="272" ry="51" fill="url(#v3-gate)"/>
+<text x="640" y="453" text-anchor="middle" font-size="23" fill="#fff" font-weight="700">t0 · 正式编码开工</text>
+<text x="640" y="482" text-anchor="middle" font-size="14" fill="#cce4e0" font-weight="400">当前工作包 ATDD、BDD 已确认 + 方案设计确定</text>
+<path d="M520 502 C470 548 340 532 340 667" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340.0,667.0 L345.0,655.0 L335.0,655.0Z" fill="#178b82"/>
+<path d="M760 502 C810 548 940 532 940 667" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940.0,667.0 L945.0,655.0 L935.0,655.0Z" fill="#6574ba"/>
+<text x="640" y="547" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">开发与测试同步推进，无需等待全量 TDD</text>
+<text x="80" y="604" text-anchor="start" font-size="15" fill="#178b82" font-weight="700">01</text>
+<text x="120" y="605" text-anchor="start" font-size="23" fill="#193a49" font-weight="700">基线阶段</text>
+<text x="640" y="640" text-anchor="middle" font-size="15" fill="#617986" font-weight="400">开发形成基础实现；测试完善验收依据与验证准备</text>
+<g id="v3-baseline-dev" role="group" aria-label="开发 AI LOOP实现与基础自测"><circle cx="340" cy="880" r="213" fill="url(#v3-glow)"/><circle cx="340" cy="880" r="154" fill="none" stroke="#e9efef" stroke-width="2"/>
+<path d="M397.7 737.2 A154 154 0 0 1 492.5 901.4" fill="none" stroke="#178b82" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492.5,901.4 L509.6,880.6 L481.8,876.7Z" fill="#178b82"/>
+<path d="M434.8 1001.4 A154 154 0 0 1 245.2 1001.4" fill="none" stroke="#438dab" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245.2,1001.4 L254.7,1026.5 L271.9,1004.5Z" fill="#438dab"/>
+<path d="M187.5 901.4 A154 154 0 0 1 282.3 737.2" fill="none" stroke="#6f9a82" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282.3,737.2 L255.7,732.8 L266.2,758.8Z" fill="#6f9a82"/>
+<circle cx="340" cy="726" r="58" fill="#fff"/><circle cx="340" cy="726" r="51" fill="#e5f4ef"/>
+<text x="340" y="723" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">实现功能</text>
+<text x="340" y="746" text-anchor="middle" font-size="12" fill="#178b82" font-weight="400">按确认设计推进</text>
+<circle cx="473" cy="957" r="58" fill="#fff"/><circle cx="473" cy="957" r="51" fill="#eaf3f8"/>
+<text x="473" y="954" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">基础自测</text>
+<text x="473" y="977" text-anchor="middle" font-size="12" fill="#438dab" font-weight="400">启动 · 连通 · 行为</text>
+<circle cx="207" cy="957" r="58" fill="#fff"/><circle cx="207" cy="957" r="51" fill="#edf3eb"/>
+<text x="207" y="954" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">修正缺口</text>
+<text x="207" y="977" text-anchor="middle" font-size="12" fill="#6f9a82" font-weight="400">反馈设计与假设</text>
+<text x="340" y="871" text-anchor="middle" font-size="25" fill="#178b82" font-weight="700">开发 AI LOOP</text>
+<text x="340" y="901" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">实现与基础自测</text>
+</g>
+<g id="v3-baseline-test" role="group" aria-label="测试 AI LOOP细化语义与独立补漏"><circle cx="940" cy="880" r="213" fill="url(#v3-glow)"/><circle cx="940" cy="880" r="154" fill="none" stroke="#e9efef" stroke-width="2"/>
+<path d="M997.7 737.2 A154 154 0 0 1 1092.5 901.4" fill="none" stroke="#6574ba" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1092.5,901.4 L1109.6,880.6 L1081.8,876.7Z" fill="#6574ba"/>
+<path d="M1034.8 1001.4 A154 154 0 0 1 845.2 1001.4" fill="none" stroke="#548fc4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M845.2,1001.4 L854.7,1026.5 L871.9,1004.5Z" fill="#548fc4"/>
+<path d="M787.5 901.4 A154 154 0 0 1 882.3 737.2" fill="none" stroke="#9a75b2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M882.3,737.2 L855.7,732.8 L866.2,758.8Z" fill="#9a75b2"/>
+<circle cx="940" cy="726" r="58" fill="#fff"/><circle cx="940" cy="726" r="51" fill="#eeedf9"/>
+<text x="940" y="723" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">细化语义</text>
+<text x="940" y="746" text-anchor="middle" font-size="12" fill="#6574ba" font-weight="400">TDD 与观察契约</text>
+<circle cx="1073" cy="957" r="58" fill="#fff"/><circle cx="1073" cy="957" r="51" fill="#eaf2fb"/>
+<text x="1073" y="954" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">独立补漏</text>
+<text x="1073" y="977" text-anchor="middle" font-size="12" fill="#548fc4" font-weight="400">原文 · 边界 · 风险</text>
+<circle cx="807" cy="957" r="58" fill="#fff"/><circle cx="807" cy="957" r="51" fill="#f4edf7"/>
+<text x="807" y="954" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">推动评审</text>
+<text x="807" y="977" text-anchor="middle" font-size="12" fill="#9a75b2" font-weight="400">负责人确认批次</text>
+<text x="940" y="871" text-anchor="middle" font-size="25" fill="#6574ba" font-weight="700">测试 AI LOOP</text>
+<text x="940" y="901" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">细化语义与独立补漏</text>
+</g>
+<path d="M490 819 C553 780 727 780 790 819" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.0,819.0 L782.5,808.4 L777.2,816.9Z" fill="#178b82"/>
+<text x="640" y="774" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550">运行切片 · 假设与缺口</text>
+<path d="M790 917 C722 960 558 960 490 917" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.0,917.0 L497.5,927.6 L502.8,919.1Z" fill="#6574ba"/>
+<text x="640" y="979" text-anchor="middle" font-size="14" fill="#6574ba" font-weight="550">语义澄清 · 风险反馈</text>
+<text x="640" y="1002" text-anchor="middle" font-size="12" fill="#617986" font-weight="400">已有增量可提前审查与验证</text>
+<text x="340" y="1078" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550">形成可追踪实现，持续做基础检查</text>
+<text x="940" y="1078" text-anchor="middle" font-size="14" fill="#6574ba" font-weight="550">分批交付语义；准备环境、数据与观察</text>
+<path d="M340 1097 C340 1138 409 1156 449 1179" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449.0,1179.0 L441.1,1168.7 L436.1,1177.3Z" fill="#178b82"/>
+<path d="M940 1097 C940 1138 871 1156 831 1179" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M831.0,1179.0 L843.9,1177.3 L838.9,1168.7Z" fill="#6574ba"/>
+<text x="296" y="1156" text-anchor="middle" font-size="13" fill="#178b82" font-weight="400">保留当前实现</text>
+<text x="984" y="1156" text-anchor="middle" font-size="13" fill="#6574ba" font-weight="400">评审通过的 TDD</text>
+<ellipse cx="640" cy="1214" rx="245" ry="51" fill="#f1eef8"/>
+<text x="640" y="1209" text-anchor="middle" font-size="23" fill="#65518e" font-weight="700">tTDD · 有效 TDD 输入</text>
+<text x="640" y="1238" text-anchor="middle" font-size="14" fill="#786895" font-weight="400">同版本 · 已评审 · 可执行语义 · 范围明确</text>
+<text x="640" y="1290" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">对应增量即切换，不等待首轮整体完成</text>
+<text x="640" y="1313" text-anchor="middle" font-size="13" fill="#617986" font-weight="400">其余增量继续基线；允许包内混合状态</text>
+<path d="M477 1251 C420 1304 340 1308 340 1357" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340.0,1357.0 L345.0,1345.0 L335.0,1345.0Z" fill="#178b82"/>
+<path d="M803 1251 C860 1304 940 1308 940 1357" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940.0,1357.0 L945.0,1345.0 L935.0,1345.0Z" fill="#6574ba"/>
+<text x="80" y="1314" text-anchor="start" font-size="15" fill="#178b82" font-weight="700">02</text>
+<text x="120" y="1315" text-anchor="start" font-size="23" fill="#193a49" font-weight="700">质量提升阶段</text>
+<g id="v3-quality-dev" role="group" aria-label="开发 AI LOOP代码与正式用例共同收敛"><circle cx="340" cy="1570" r="213" fill="url(#v3-glow)"/><circle cx="340" cy="1570" r="154" fill="none" stroke="#e9efef" stroke-width="2"/>
+<path d="M397.7 1427.2 A154 154 0 0 1 492.5 1591.4" fill="none" stroke="#178b82" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492.5,1591.4 L509.6,1570.6 L481.8,1566.7Z" fill="#178b82"/>
+<path d="M434.8 1691.4 A154 154 0 0 1 245.2 1691.4" fill="none" stroke="#438dab" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245.2,1691.4 L254.7,1716.5 L271.9,1694.5Z" fill="#438dab"/>
+<path d="M187.5 1591.4 A154 154 0 0 1 282.3 1427.2" fill="none" stroke="#6f9a82" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282.3,1427.2 L255.7,1422.8 L266.2,1448.8Z" fill="#6f9a82"/>
+<circle cx="340" cy="1416" r="58" fill="#fff"/><circle cx="340" cy="1416" r="51" fill="#e5f4ef"/>
+<text x="340" y="1413" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">校准用例</text>
+<text x="340" y="1436" text-anchor="middle" font-size="12" fill="#178b82" font-weight="400">一语义 · 一实例</text>
+<circle cx="473" cy="1647" r="58" fill="#fff"/><circle cx="473" cy="1647" r="51" fill="#eaf3f8"/>
+<text x="473" y="1644" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">修复实现</text>
+<text x="473" y="1667" text-anchor="middle" font-size="12" fill="#438dab" font-weight="400">补齐功能与缺陷</text>
+<circle cx="207" cy="1647" r="58" fill="#fff"/><circle cx="207" cy="1647" r="51" fill="#edf3eb"/>
+<text x="207" y="1644" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">复用回归</text>
+<text x="207" y="1667" text-anchor="middle" font-size="12" fill="#6f9a82" font-weight="400">固定断言与预期</text>
+<text x="340" y="1561" text-anchor="middle" font-size="25" fill="#178b82" font-weight="700">开发 AI LOOP</text>
+<text x="340" y="1591" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">代码与正式用例共同收敛</text>
+</g>
+<g id="v3-quality-test" role="group" aria-label="测试 AI LOOP审查准确性与真实验证"><circle cx="940" cy="1570" r="213" fill="url(#v3-glow)"/><circle cx="940" cy="1570" r="154" fill="none" stroke="#e9efef" stroke-width="2"/>
+<path d="M997.7 1427.2 A154 154 0 0 1 1092.5 1591.4" fill="none" stroke="#6574ba" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1092.5,1591.4 L1109.6,1570.6 L1081.8,1566.7Z" fill="#6574ba"/>
+<path d="M1034.8 1691.4 A154 154 0 0 1 845.2 1691.4" fill="none" stroke="#548fc4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M845.2,1691.4 L854.7,1716.5 L871.9,1694.5Z" fill="#548fc4"/>
+<path d="M787.5 1591.4 A154 154 0 0 1 882.3 1427.2" fill="none" stroke="#9a75b2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M882.3,1427.2 L855.7,1422.8 L866.2,1448.8Z" fill="#9a75b2"/>
+<circle cx="940" cy="1416" r="58" fill="#fff"/><circle cx="940" cy="1416" r="51" fill="#eeedf9"/>
+<text x="940" y="1413" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">审查用例</text>
+<text x="940" y="1436" text-anchor="middle" font-size="12" fill="#6574ba" font-weight="400">断言 · 映射 · 检错</text>
+<circle cx="1073" cy="1647" r="58" fill="#fff"/><circle cx="1073" cy="1647" r="51" fill="#eaf2fb"/>
+<text x="1073" y="1644" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">真实验证</text>
+<text x="1073" y="1667" text-anchor="middle" font-size="12" fill="#548fc4" font-weight="400">模块 → 集成 → E2E</text>
+<circle cx="807" cy="1647" r="58" fill="#fff"/><circle cx="807" cy="1647" r="51" fill="#f4edf7"/>
+<text x="807" y="1644" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">挖掘补漏</text>
+<text x="807" y="1667" text-anchor="middle" font-size="12" fill="#9a75b2" font-weight="400">新场景与风险</text>
+<text x="940" y="1561" text-anchor="middle" font-size="25" fill="#6574ba" font-weight="700">测试 AI LOOP</text>
+<text x="940" y="1591" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">审查准确性与真实验证</text>
+</g>
+<path d="M490 1509 C553 1470 727 1470 790 1509" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.0,1509.0 L782.5,1498.4 L777.2,1506.9Z" fill="#178b82"/>
+<text x="640" y="1464" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550">构建 · 代码用例 · 执行证据</text>
+<path d="M790 1607 C722 1650 558 1650 490 1607" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.0,1607.0 L497.5,1617.6 L502.8,1609.1Z" fill="#6574ba"/>
+<text x="640" y="1669" text-anchor="middle" font-size="14" fill="#6574ba" font-weight="550">缺陷 / 错漏断言 / 新场景</text>
+<text x="640" y="1692" text-anchor="middle" font-size="12" fill="#617986" font-weight="400">新增场景先确认语义，再回开发</text>
+<text x="340" y="1768" text-anchor="middle" font-size="14" fill="#178b82" font-weight="550">交付产品代码、正式实例与回归证据</text>
+<text x="940" y="1768" text-anchor="middle" font-size="14" fill="#6574ba" font-weight="550">交付独立审查、补漏与真实执行证据</text>
+<path d="M340 1791 C340 1826 404 1861 438 1881" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M438.0,1881.0 L430.1,1870.7 L425.1,1879.3Z" fill="#178b82"/>
+<path d="M940 1791 C940 1826 876 1861 842 1881" fill="none" stroke="#6574ba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842.0,1881.0 L854.9,1879.3 L849.9,1870.7Z" fill="#6574ba"/>
+<text x="640" y="1832" text-anchor="middle" font-size="14" fill="#617986" font-weight="400">同一构建 · 同一语义 / 用例版本 · 两轨证据汇合</text>
+<ellipse cx="640" cy="1920" rx="252" ry="51" fill="url(#v3-gate)"/>
+<text x="640" y="1915" text-anchor="middle" font-size="23" fill="#fff" font-weight="700">真实系统验收</text>
+<text x="640" y="1944" text-anchor="middle" font-size="14" fill="#cce4e0" font-weight="400">TDD 全条件验证 + ATDD / BDD 直接证据</text>
+<text x="546" y="2006" text-anchor="end" font-size="14" fill="#617986" font-weight="400">临时桩退出后重验</text>
+<text x="734" y="2006" text-anchor="start" font-size="14" fill="#617986" font-weight="400">失败、阻塞、未执行不计通过</text>
+<path d="M389 1920 C92 1920 92 1582 184 1578" fill="none" stroke="#178b82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M184.0,1578.0 L171.8,1573.6 L172.3,1583.6Z" fill="#178b82"/>
+<path d="M891 1920 C1188 1920 1188 1582 1096 1578" fill="none" stroke="#6574ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M1096.0,1578.0 L1107.7,1583.6 L1108.2,1573.6Z" fill="#6574ba"/>
+<text x="260" y="1805" text-anchor="middle" font-size="12" fill="#178b82" font-weight="400">实现 / 用例修复</text>
+<text x="1020" y="1805" text-anchor="middle" font-size="12" fill="#6574ba" font-weight="400">审查 / 证据复核</text>
+<path d="M640 1972 V2044" fill="none" stroke="#178b82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.0,2044.0 L645.0,2032.0 L635.0,2032.0Z" fill="#178b82"/>
+<circle cx="640" cy="2094" r="43" fill="#e5f4ef"/>
+<text x="640" y="2087" text-anchor="middle" font-size="14" fill="#178b82" font-weight="700">tDone</text>
+<text x="640" y="2111" text-anchor="middle" font-size="18" fill="#193a49" font-weight="650">交付</text>
+<text x="465" y="2100" text-anchor="end" font-size="14" fill="#617986" font-weight="400">全部承诺范围达标</text>
+<text x="815" y="2100" text-anchor="start" font-size="14" fill="#617986" font-weight="400">保留版本与验收记录</text>
+<path d="M640 2138 C640 2160 700 2160 740 2160 H1170 Q1240 2160 1240 2090 V250 Q1240 200 1190 218 L1127 225" fill="none" stroke="#6574ba" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M1127.0,225.0 L1139.5,228.7 L1138.4,218.8Z" fill="#6574ba"/>
+<text x="640" y="2181" text-anchor="middle" font-size="14" fill="#6574ba" font-weight="550">变更回溯：原文 → 条目 → 语义用例 → 代码与证据</text>
+<text x="640" y="2221" text-anchor="middle" font-size="12" fill="#617986" font-weight="400">纵向工作包独立推进 · TDD 提前就绪时基线阶段可为零 · 测试始终保持独立判断</text>
+</g></svg>

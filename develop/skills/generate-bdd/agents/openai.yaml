@@ -1,0 +1,4 @@
+interface:
+  display_name: "BDD 系统行为用例生成"
+  short_description: "以系统需求生成 BDD；缺少用户需求或 ATDD 时先确认，统一输出 Markdown。"
+  default_prompt: "使用 $generate-bdd，先检查我提供的系统需求文档；可选用户需求与 ATDD及输入门禁，再生成带来源、待决项和覆盖表的 BDD Markdown 文档。"

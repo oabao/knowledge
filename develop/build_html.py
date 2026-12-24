@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the self-contained V2 page from Markdown; V1 remains the historical shell.
+"""Build three complete editions from versioned Markdown sources.
 
 Uses only Python's standard library. The renderer supports the Markdown subset in
 this handbook: headings, paragraphs, tables, lists, code fences, links and images.
@@ -9,15 +9,24 @@ import html
 import json
 import posixpath
 import re
+from functools import lru_cache
+
+from build_skills import build_packages
+from build_diagram_v3 import build_diagram
+from build_reading_standard import build_reading_standard
 
 ROOT = Path(__file__).resolve().parent
-CHAPTERS = [
-    ('overview', 'v2/README.md'), ('process', 'v2/01-process.md'),
-    ('standard', '02-semantic-standard.md'), ('mapping', 'v2/03-traceability.md'),
-    ('loops', 'v2/04-ai-workflows.md'), ('example', 'v2/05-upload-example.md'),
-    ('templates', 'v2/06-templates.md'),
-]
-ROUTES = {filename: '#' + section for section, filename in CHAPTERS}
+def chapters(version):
+    return [(section, f'{version}/{filename}') for section,filename in [
+        ('overview','README.md'), ('process','01-process.md'),
+        ('mapping','03-traceability.md'), ('loops','04-ai-workflows.md'),
+        ('quality','07-quality.md'), ('example','05-upload-example.md'),
+        ('templates','06-templates.md'),
+    ]] + [('standard','semantic-standard-guide.md')]
+
+V1_CHAPTERS, V2_CHAPTERS, V3_CHAPTERS = [chapters(v) for v in ['v1','v2','v3']]
+V3_LABELS = ['总览', '流程与产出', '文档与用例', '工作包与编码', '质量与验收',
+             '贯穿示例', '模板与工具', '用例标准']
 
 
 def diagram():
@@ -76,37 +85,86 @@ def diagram():
     return svg
 
 
-def target(url, source):
+@lru_cache(maxsize=None)
+def heading_links(source, section):
+    """Resolve Markdown heading links to the existing numbered HTML anchors."""
+    anchors, counts = {}, {}
+    fenced, number = False, 0
+    for line in (ROOT / source).read_text().splitlines():
+        if line.strip().startswith('```'):
+            fenced = not fenced
+            continue
+        match = re.match(r'^#{1,4} (.+)$', line.strip())
+        if fenced or not match:
+            continue
+        number += 1
+        label = re.sub(r'[^\w\s-]', '', match[1].lower())
+        slug = re.sub(r'\s', '-', label)
+        count = counts.get(slug, 0)
+        counts[slug] = count + 1
+        anchors[slug + (f'-{count}' if count else '')] = f'{section}-h{number}'
+    return anchors
+
+
+def target(url, source, routes):
+    # Markdown uses public Pages URLs; HTML keeps version links usable offline.
+    version_link = re.fullmatch(r'https://oabao\.github\.io/knowledge/develop/(index\.html|v1\.html|v2\.html)?(\?chapter=[a-z]+)?',url)
+    if version_link: return (version_link[1] or 'index.html')+(version_link[2] or '')
     if re.match(r'(?:https?://|#|mailto:)', url): return url
     path, sep, fragment = url.partition('#')
     resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), path))
     # The diagram is a shared asset addressed from the generated HTML location.
     if path == 'assets/development-lifecycle-v2.svg': resolved = path
-    if resolved in ROUTES: return ROUTES[resolved]
+    if resolved in routes:
+        if fragment:
+            anchor = heading_links(resolved, routes[resolved][1:]).get(fragment)
+            if anchor is None:
+                raise ValueError(f'Unknown Markdown heading: {source} -> {url}')
+            return '#' + anchor
+        return routes[resolved]
     return resolved + (sep + fragment if sep else '')
 
 
-def inline(value, source):
+def inline(value, source, routes):
     slots = []
     def hold(value):
         slots.append(value)
         return '\x00' + str(len(slots)-1) + '\x00'
     value = re.sub(r'`([^`]+)`', lambda m: hold('<code>'+html.escape(m[1])+'</code>'), value)
-    value = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: hold('<a href="'+html.escape(target(m[2], source), quote=True)+'">'+html.escape(m[1])+'</a>'), value)
+    value = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: hold('<a href="'+html.escape(target(m[2], source, routes), quote=True)+'">'+html.escape(m[1])+'</a>'), value)
     value = html.escape(value)
     value = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', value)
     value = re.sub(r'\x00(\d+)\x00', lambda m: slots[int(m[1])], value)
     return value
 
 
-def render(source, section, svg):
+def render(source, section, svg, routes, version):
     lines = (ROOT / source).read_text().splitlines()
     out, toc = [], []
-    i, heading = 0, 0
+    i, heading, details_depth = 0, 0, 0
     def cells(line): return re.split(r'(?<!\\)\|', line.strip().strip('|'))
     while i < len(lines):
         line = lines[i].strip()
         if not line: i += 1; continue
+        if line == '<details>':
+            out.append('<details class="supplement">')
+            details_depth += 1
+            i += 1
+            continue
+        if line == '</details>':
+            if not details_depth:
+                raise ValueError(f'Unmatched details closing tag: {source}')
+            out.append('</details>')
+            details_depth -= 1
+            i += 1
+            continue
+        summary = re.fullmatch(r'<summary>(.+)</summary>', line)
+        if summary:
+            if not details_depth:
+                raise ValueError(f'Summary outside details: {source}')
+            out.append('<summary>' + inline(summary[1], source, routes) + '</summary>')
+            i += 1
+            continue
         if line.startswith('```'):
             lang, code = line[3:], []
             i += 1
@@ -118,15 +176,19 @@ def render(source, section, svg):
         match = re.match(r'^(#{1,4}) (.+)$', line)
         if match:
             level, label = len(match[1]), match[2]
+            if version == 'V3' and section == 'standard' and level == 1:
+                label = '07 · 用例标准 · 38 项规则'
             heading += 1
             anchor = f'{section}-h{heading}'
-            out.append(f'<h{level} id="{anchor}">{inline(label, source)}</h{level}>')
+            out.append(f'<h{level} id="{anchor}">{inline(label, source, routes)}</h{level}>')
             if level == 2: toc.append([anchor, re.sub(r'\*\*', '', label)])
             i += 1; continue
         if line.startswith('!['):
             match = re.fullmatch(r'!\[([^\]]*)\]\(([^)]+)\)', line)
             if not match: raise ValueError(f'Unsupported image: {line}')
-            out.append('<figure class="lifecycle-figure"><div class="diagram-toolbar"><span>V2 · 并行循环与反馈</span><a href="assets/development-lifecycle-v2.svg" target="_blank" rel="noopener">打开流程大图 ↗</a></div><div class="diagram-scroll" tabindex="0" role="region" aria-label="V2 流程图，可横向滚动">'+svg+'</div><figcaption>'+html.escape(match[1])+'</figcaption></figure>')
+            label = {'V1':'V1 · 语义契约驱动的开发 / 测试双循环','V2':'V2 · 并行循环与反馈','V3':'V3 · 两个阶段 × 开发 / 测试 AI 双循环'}[version]
+            url = html.escape(target(match[2], source, routes), quote=True)
+            out.append(f'<figure class="lifecycle-figure"><div class="diagram-toolbar"><span>{label}</span><a href="{url}" target="_blank" rel="noopener">打开流程大图 ↗</a></div><div class="diagram-scroll" tabindex="0" role="region" aria-label="{version} 流程图，可横向滚动">'+svg+'</div><figcaption>'+html.escape(match[1])+'</figcaption></figure>')
             i += 1; continue
         if line.startswith('|'):
             rows=[]
@@ -134,10 +196,10 @@ def render(source, section, svg):
                 rows.append(cells(lines[i])); i += 1
             if len(rows) < 2 or not all(re.fullmatch(r'\s*:?-+:?\s*', c) for c in rows[1]): raise ValueError(f'Malformed table in {source}')
             extra=' standards-table' if rows[0][0].strip()=='标准' else ''
-            out.append('<div class="table-wrap'+extra+'" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr>'+''.join('<th scope="col">'+inline(c.strip(),source)+'</th>' for c in rows[0])+'</tr></thead><tbody>')
+            out.append('<div class="table-wrap'+extra+'" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead><tr>'+''.join('<th scope="col">'+inline(c.strip(),source,routes)+'</th>' for c in rows[0])+'</tr></thead><tbody>')
             for row in rows[2:]:
                 if len(row) != len(rows[0]): raise ValueError(f'Table width mismatch in {source}: {row}')
-                out.append('<tr>'+''.join('<td>'+inline(c.strip().replace('\\|','|'),source)+'</td>' for c in row)+'</tr>')
+                out.append('<tr>'+''.join('<td>'+inline(c.strip().replace('\\|','|'),source,routes)+'</td>' for c in row)+'</tr>')
             out.append('</tbody></table></div>'); continue
         if re.match(r'^(?:- |\d+\. )', line):
             ordered=bool(re.match(r'^\d+\. ',line)); tag='ol' if ordered else 'ul'
@@ -147,34 +209,73 @@ def render(source, section, svg):
                 value=re.sub(pattern,'',lines[i].strip())
                 check=value.startswith('[ ] ')
                 if check: value=value[4:]
-                out.append('<li>'+('<span class="check-box" aria-label="待检查">□</span> ' if check else '')+inline(value,source)+'</li>'); i+=1
+                out.append('<li>'+('<span class="check-box" aria-label="待检查">□</span> ' if check else '')+inline(value,source,routes)+'</li>'); i+=1
             out.append('</'+tag+'>'); continue
         paragraph=[line]; i+=1
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(?:#{1,4} |\||```|!\[|- |\d+\. )',lines[i].strip()):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(?:#{1,4} |\||```|!\[|- |\d+\. |</?details>|<summary>)',lines[i].strip()):
             paragraph.append(lines[i].strip()); i+=1
-        out.append('<p>'+inline(' '.join(paragraph),source)+'</p>')
+        out.append('<p>'+inline(' '.join(paragraph),source,routes)+'</p>')
+    if details_depth:
+        raise ValueError(f'Unclosed details: {source}')
     return '\n'.join(out), toc
 
 
-def main():
+def build_page(version, chapters, output, svg):
     original=(ROOT/'v1.html').read_text()
     marker='<section class="panel" id="overview"'
     head=original[:original.index(marker)]
     tail=original[original.index('</main>'):]
-    head=head.replace('v1.0','V2.0').replace('修订 · 2026.12.21','提案 · 2026.12.22')
+    if version != 'V1':
+        head=head.replace('v1.0',version+'.0').replace('修订 · 2026.12.21','提案 · 2026.12.'+('22' if version=='V2' else '23'))
     head=head.replace('<option value="v1.html" selected>', '<option value="v1.html">')
-    head=head.replace('<option value="index.html">', '<option value="index.html" selected>')
-    head=head.replace('以语义契约驱动研发','让代码用例成为持续复用的研发资产')
-    head=head.replace('把需求变成确定的验收事实，让开发与测试并行推进。每一个输入、每一条路径、每一个结果，都有明确约束和执行证据。','开发 LOOP 生成并维护正式代码用例，测试 LOOP 独立审查与挖掘遗漏。固定契约、复用执行，以真实系统证据完成验收。')
-    head=head.replace('当前为 V1：测试 LOOP 产出正式代码用例。可切换 V2 查看开发生成、测试独立审查与补漏的流程提案。','当前为 V2 流程提案：代码用例随开发沉淀，测试持续补漏与独立审查。V1 保留，可随时切换对照。')
-    svg=diagram(); panels=[]; tocs={}; files={}
-    for section, source in CHAPTERS:
-        body,toc=render(source,section,svg)
+    head=head.replace(f'<option value="{output}">', f'<option value="{output}" selected>')
+    if version=='V1':
+        title='以语义契约驱动研发'
+        intro='把需求变成确定的验收事实，让开发与测试并行推进。每一个输入、每一条路径、每一个结果，都有明确约束和执行证据。'
+        summary='当前为 V1：测试 LOOP 产出正式代码用例。可切换 V2 查看开发生成用例，或切换 V3 查看分阶段编码流程。'
+        footer='语义基线 → 并行开发与测试 → 真实系统证据 → 分层验收'
+    elif version=='V2':
+        title='让代码用例成为持续复用的研发资产'
+        intro='开发 LOOP 生成并维护正式代码用例，测试 LOOP 独立审查与挖掘遗漏。固定契约、复用执行，以真实系统证据完成验收。'
+        summary='当前为 V2 流程提案：代码用例随开发沉淀，测试持续补漏与独立审查。可切换 V1 或 V3 对照。'
+        footer='V2 · 开发生成用例 → 测试独立审查与补漏 → 真实系统分层验收'
+    else:
+        title='从需求探索，到可验证的交付'
+        intro='需求分析开始即可草稿编码。ATDD、BDD 确认且方案设计确定后正式开工；以有效 TDD 输入为边界，从基线实现转入质量提升。'
+        summary='当前为 V3 流程提案 · 纵向工作包协作 · 开发维护正式用例 · 测试独立审查与补漏'
+        footer='V3 · 需求分析起草稿 → 设计确定后开工 → TDD 输入后提升质量 → 真实验收'
+        ribbon='<div class="semantic-ribbon" aria-label="编码草稿从需求分析开始，正式编码分为基线阶段和质量提升阶段"><span>编码草稿</span><small>需求分析开始</small><span>基线阶段</span><small>ATDD / BDD 确认 + 设计确定</small><span>质量提升</span><small>有效 TDD 输入</small></div>'
+        head=re.sub(r'<div class="semantic-ribbon".*?</div>',lambda m:ribbon,head,count=1)
+        head=head.replace('搜索所有章节，例如：原子性、参数组合、BVT','搜索所有章节，例如：阶段产出、工作包、打桩')
+    labels=[label if version=='V3' or label!='工作包与编码' else '切片与编码' for label in V3_LABELS]
+    tabs=''.join(f'<button class="tab" id="tab-{section}" type="button" role="tab" aria-controls="{section}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{i:02d} {label}</button>' for i,((section,_),label) in enumerate(zip(chapters,labels)))
+    head=re.sub(r'(<div class="tabs" role="tablist" aria-label="章节页签">).*?(</div>)',lambda m:m[1]+tabs+m[2],head,count=1)
+    head=head.replace('以语义契约驱动研发',title)
+    head=re.sub(r'<p class="intro">.*?</p>',lambda m:f'<p class="intro">{intro}</p>',head,count=1)
+    head=re.sub(r'<p class="version-summary">.*?</p>',lambda m:f'<p class="version-summary">{summary}</p>',head,count=1)
+    head=re.sub(r'(id="download-current" href=")[^"]+',lambda m:m[1]+chapters[0][1],head,count=1)
+    panels=[]; tocs={}; files={}
+    routes={filename:'#'+section for section,filename in chapters}
+    routes['02-semantic-standard.md']='#standard'
+    for section, filename in chapters:
+        if section not in ('overview','standard'):
+            routes[posixpath.basename(filename)]='#'+section
+    for section, source in chapters:
+        body,toc=render(source,section,svg,routes,version)
         panels.append(f'<section class="panel" id="{section}" role="tabpanel" aria-labelledby="tab-{section}" tabindex="0">{body}</section>')
         tocs[section]=toc; files[section]=source
     tail=re.sub(r'const TOCS=.*?;const FILES=.*?;',lambda m:'const TOCS='+json.dumps(tocs,ensure_ascii=False)+';const FILES='+json.dumps(files,ensure_ascii=False)+';',tail,count=1)
-    tail=tail.replace('语义基线 → 并行开发与测试 → 真实系统证据 → 分层验收','V2 · 开发生成用例 → 测试独立审查与补漏 → 真实系统分层验收')
-    (ROOT/'index.html').write_text(head+'\n'.join(panels)+tail)
-    print('Built develop/index.html (V2) and assets/development-lifecycle-v2.svg; V1 preserved.')
+    tail=tail.replace('语义基线 → 并行开发与测试 → 真实系统证据 → 分层验收',footer)
+    (ROOT/output).write_text(head+'\n'.join(panels)+tail)
+
+
+def main():
+    heading_links.cache_clear()
+    build_packages()
+    build_reading_standard()
+    build_page('V1',V1_CHAPTERS,'v1.html',(ROOT/'assets/development-lifecycle.svg').read_text())
+    build_page('V2',V2_CHAPTERS,'v2.html',diagram())
+    build_page('V3',V3_CHAPTERS,'index.html',build_diagram())
+    print('Built all three eight-chapter editions, shared reading guide, diagrams and Skills archives.')
 
 if __name__=='__main__': main()

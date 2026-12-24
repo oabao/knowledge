@@ -1,0 +1,4 @@
+interface:
+  display_name: "ATDD 业务验收用例生成"
+  short_description: "从必需的用户需求文档生成业务验收场景、覆盖关系与标准 Markdown 文档。"
+  default_prompt: "使用 $generate-atdd，先检查我提供的用户需求文档及输入门禁，再生成带来源、待决项和覆盖表的 ATDD Markdown 文档。"

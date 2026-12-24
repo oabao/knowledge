@@ -1,12 +1,26 @@
 # AI 时代研发流程与语义用例规范
 
-**在线阅读：[V2 · 开发生成用例](https://oabao.github.io/knowledge/develop/) · [V1 · 测试生成用例](https://oabao.github.io/knowledge/develop/v1.html)。两版均可在页首切换；下文保留 V1 规范。V2 的独立内容见 [V2 说明](v2/README.md)。**
+**在线阅读：[V3 · 分阶段编码](https://oabao.github.io/knowledge/develop/) · [V2 · 开发生成用例](https://oabao.github.io/knowledge/develop/v2.html) · [V1 · 测试生成用例](https://oabao.github.io/knowledge/develop/v1.html)。顶部下拉切换版本；下文保留 V1 规范。当前流程见 [V3 说明](v3/README.md)，历史调整见 [V2 说明](v2/README.md)。**
+
+三个版本首次打开均显示“总览”，说明各自的背景、设计选择、职责与后续演进：[V1 总览](v1/README.md) 建立确定的验收契约，[V2 总览](v2/README.md) 解释正式代码用例的开发归属，[V3 总览](v3/README.md) 解释时间压力、分阶段编码与逐步验证。三版均按八页组织，先看全流程，再学习方法和字段；编码页在 V1/V2 称“切片与编码”，在 V3 称“工作包与编码”。
 
 版本：v1.0（评审修订）· 更新日期：2026-12-21 · 状态：依据已对齐原则形成的规范，供团队评审与试点。
 
 本规范以语义级验收契约连接需求、设计、开发和测试。开发依据已基线化的语义用例开展 AI TDD loop；测试同步编写代码用例，并在真实系统上完成验证。所有层级用例的输入、过程和预期均禁止可选分支。
 
 **核心映射：ATDD → BDD → TDD 逐层细化和补充；每条上层用例由一条或多条下层用例覆盖，允许跨层共享关联；最终 TDD 语义用例与代码测试实例严格一对一。**
+
+## 用例生成 Skills
+
+V1、V2、V3 网页的工具栏均有 **下载 Skills**，支持三个单独 ZIP 与合集。源码与输入契约：
+
+- [generate-atdd](skills/generate-atdd/SKILL.md)：必需用户需求文档，输出 ATDD Markdown。
+- [generate-bdd](skills/generate-bdd/SKILL.md)：必需系统需求；缺少可选用户需求或 ATDD 时先确认。
+- [generate-tdd](skills/generate-tdd/SKILL.md)：必需方案设计；缺少可选 BDD 或系统需求时先确认。
+
+各 Skill 可独立安装，包含规则、简洁的 Markdown 输出模板和本层完整写法示例。ATDD 默认展示业务场景与验收结果；BDD 可采用 Gherkin 或行为表；TDD 按函数、接口、状态或复杂故障链路选择形式。六问按需展示，生成复查和工程记录放附录。[下载完整合集](https://oabao.github.io/knowledge/develop/downloads/semantic-case-skills.zip)。三个 Skill 的交付产物均为标准 Markdown；用户选择不补上游材料时，输出会保留溯源限制与待决事项。Skill 不自动生成测试代码或确认验收基线。
+
+`skills/` 为源文件，`downloads/` 为可直接发布的 ZIP。修改后运行 `python3 develop/build_skills.py`，或通过页面构建命令一并更新。打包脚本只包含 Skill 的公开资源，不包含本机隐藏文件。
 
 ## 阅读入口
 
@@ -51,17 +65,19 @@
 
 建议先阅读 01、02，再用 05 走通一个真实需求。评审通过后，用 06 建立团队模板，并将 03 的一致性检查和 04 的执行证据要求接入日常工具。
 
-V1 页面保存在 `v1.html`，保留历史流程正文和原有流程图；V2 为默认 `index.html`，两版均支持页签、搜索、打印与右上角返回首页。顶部下拉列表切换版本，保留当前章节，页面停留在顶部。
+V1 页面保存在 `v1.html`，V2 在 `v2.html`，默认 `index.html` 为 V3。三版均支持页签、搜索、打印、Skills 下载和右上角返回首页。首次打开显示总览，带章节或小节的链接直接进入对应内容。模板页默认展示业务可读示例；复杂 TDD、生成复查和工程记录按需展开。小节链接会自动展开目标记录，搜索和打印包含折叠内容。八个章节在三版之间一一对应，顶部下拉切换保留当前章节并停留页首。
 
-V2 源文档位于 `v2/`，复用本目录的 `02-semantic-standard.md`。在仓库根目录运行：
+三版源文档分别在 `v1/`、`v2/`、`v3/`，共享 `02-semantic-standard.md` 的规则。在仓库根目录运行：
 
 ```sh
 python3 develop/build_html.py
 ```
 
-该命令只使用 Python 标准库，以 `v1.html` 作为页面外壳，生成 V2 `index.html` 和 `assets/development-lifecycle-v2.svg`。V1 正文不会被重写；共享导航或样式需要修改外壳后重新构建 V2。
+命令仅使用 Python 标准库，以 `v1.html` 为公共外壳生成三版全部章节、流程 SVG 和 Skills ZIP。根目录原 01～06 文档保留为历史原文，新阅读结构以版本目录为准。共享导航或样式修改外壳后重新构建。各版独立质量页对应各自的 `07-quality.md`。
 
-两版 HTML 均内嵌各自流程图。V1 [原流程大图](assets/development-lifecycle.svg) 和 V2 [新流程大图](assets/development-lifecycle-v2.svg) 可独立打开。
+`build_reading_standard.py` 从共享规则源生成 `semantic-standard-guide.md`，先展示完整用例和写作顺序，再展示 38 项标准，构建检查规则行逐字一致。修改规范时应修改共享源，再统一构建。
+
+三版 HTML 各自内嵌流程图，可离线阅读。独立大图：[V1](assets/development-lifecycle.svg)、[V2](assets/development-lifecycle-v2.svg)、[V3](assets/development-lifecycle-v3.svg)。V3 图形源为 `build_diagram_v3.py`。示例与下载包保持一致：修改模板时同步 `v1/06-templates.md`、`v2/06-templates.md`、`v3/06-templates.md` 及相关 Skill 的 `assets/output-template.md`、`references/writing-examples.md`；用例标准的 38 项规则不因展示简化而删减。新增版本的网页与下载验证记录见 [V3 校验记录](v3/VALIDATION.md)。
 
 历史说明和校验记录曾引用 `examples/` 及其他构建、验证脚本，这些配套文件未包含在当前站点仓库中，不能按旧命令直接运行；V2 示例仅作为流程与代码写法说明，不宣称产品测试已经执行。历史 [校验记录](VALIDATION.md) 不代表新增 V2 已验收。
 
